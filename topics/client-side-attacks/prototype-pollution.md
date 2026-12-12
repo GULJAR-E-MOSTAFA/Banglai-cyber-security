@@ -148,6 +148,8 @@ Altered marker:  __proto__[polluted]=true
 
 
 
+
+
 ## Detection / Review
 
 - Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।

@@ -148,6 +148,8 @@ Altered marker:  http://169.254.169.254/
 
 
 
+
+
 ## Detection / Review
 
 - Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।

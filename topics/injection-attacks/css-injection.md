@@ -147,6 +147,8 @@ Altered marker:  {{7*7}}
 50. `bsref://lab/CSSINJECTION/40`
 
 
+
+
 ## CSS Injection Payload Types
 
 - [CSS Selectors](#css-selectors)

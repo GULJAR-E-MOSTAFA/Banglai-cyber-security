@@ -148,6 +148,8 @@ Altered marker:  Origin/Referer যাচাই এবং SameSite cookie behavi
 
 
 
+
+
 ## Detection / Review
 
 - Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।

@@ -148,6 +148,8 @@ Altered marker:  Transfer-Encoding: chunked
 
 
 
+
+
 ## Detection / Review
 
 - Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।
