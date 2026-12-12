@@ -22,45 +22,92 @@
     <div class="sidebar-heading">বিষয়শ্রেণি</div>
     <nav><a class="nav-item" href="../../categories/injection-attacks.html"><span>💉 Injection Attacks</span></a><a class="nav-item" href="../../categories/authentication-access.html"><span>🔐 Authentication & Access Control</span></a><a class="nav-item" href="../../categories/client-side-attacks.html"><span>🖥️ Client-Side Attacks</span></a><a class="nav-item active" href="../../categories/server-side-attacks.html"><span>🌐 Server-Side Attacks</span></a><a class="nav-item" href="../../categories/api-data-exposure.html"><span>🔑 API & Data Exposure</span></a><a class="nav-item" href="../../categories/infrastructure-misconfiguration.html"><span>☁️ Infrastructure Misconfiguration</span></a><a class="nav-item" href="../../categories/file-upload-attacks.html"><span>📁 File & Upload Attacks</span></a><a class="nav-item" href="../../categories/methodology-resources.html"><span>🧭 Methodology & Resources</span></a><a class="nav-item" href="../../categories/misc-advanced.html"><span>🧩 Misc / Advanced</span></a></nav>
   </aside>
-  <main class="main"><article class="doc"><div class="breadcrumbs"><a href="../../index.html">হোম</a><span>/</span><a href="../../categories/server-side-attacks.html">🌐 Server-Side Attacks</a></div><h1 class="doc-title">Denial of Service (DoS)</h1><h2>সংক্ষিপ্ত পরিচিতি</h2>
-<p>Denial of Service (DoS) তখন গুরুত্বপূর্ণ হয় যখন application-এর যাচাইকৃত আউটপুট, authorization, parsing বা execution boundary-এর বাইরে data চলে যায়। নিজের lab, staging বা লিখিত অনুমোদিত পরীক্ষায় এই বিষয়টি সীমাবদ্ধ রাখুন।</p>
-<h2>কী পরীক্ষা করবেন</h2>
+  <main class="main"><article class="doc"><div class="breadcrumbs"><a href="../../index.html">হোম</a><span>/</span><a href="../../categories/server-side-attacks.html">🌐 Server-Side Attacks</a></div><h1 class="doc-title">Denial of Service (DoS)</h1><h2>Summary</h2>
+<p>Denial of Service (DoS) তখন গুরুত্বপূর্ণ হয় যখন untrusted data application-এর parsing, authorization বা execution boundary অতিক্রম করে। এখানে লক্ষ্য অপারেশনাল exploitation নয়—সুরক্ষিত lab/staging-এর মধ্যে reproducible behavior প্রমাণ, কারণ এবং remediation নির্দেশ করা।</p>
+<p><strong>এই টopic-এ যাচাই করা হবে</strong></p>
+<ul>
+<li>Control plane / data flow কোথায় ভাঙছে</li>
+<li>একক baseline থেকে আলাদা পার্থক্য কী</li>
+<li>কী evidence impact প্রমাণ করবে</li>
+<li>কীভাবে server, browser এবং edge layer থেকে প্রতিরোধ করা যায়</li>
+</ul>
+<h2>Tools</h2>
+<ul>
+<li>Burp Suite, OWASP ZAP, curl, tcpdump/Wireshark</li>
+<li><code>curl</code> বা equivalent HTTP client</li>
+<li>Browser Developer Tools</li>
+<li>Local disposable lab/staging environment</li>
+</ul>
+<h2>Methodology</h2>
 <ol>
-<li>স্বাভাবিক বৈধ request baseline সংরক্ষণ করুন।</li>
-<li>একবারে একটি মাত্র inert marker পরিবর্তন করুন।</li>
-<li>response, status, timing, logs এবং side effect তুলনা করুন।</li>
-<li>impact ঠিকভাবে প্রমাণ করুন, অতিরিক্ত data read বা destructive action করবেন না।</li>
+<li><strong>Scope ও Authorization:</strong> target, test window, account, data ও destructive-action সীমা লিখিতভাবে নিশ্চিত করুন।</li>
+<li><strong>Baseline:</strong> স্বাভাবিক request, response, headers, status এবং timing সংরক্ষণ করুন।</li>
+<li><strong>Hypothesis:</strong> কোনো একটি sink, parser বা validation rule ভাঙার অনুমান লিখুন।</li>
+<li><strong>Minimal Reproducer:</strong> একসময় একটি inert marker বা benign payload পাঠান।</li>
+<li><strong>Compare:</strong> response, server logs, timing এবং observable side effect তুলনা করুন।</li>
+<li><strong>Impact:</strong> disposable account বা synthetic data দিয়ে সর্বনিম্ন প্রমাণ সংগ্রহ করুন।</li>
+<li><strong>Clean-up:</strong> test object, session এবং temporary configuration সরান।</li>
 </ol>
-<h2>ন্যূনতম যাচাই উদাহরণ</h2>
+<h2>Payload Examples</h2>
+<p>নিচের payloadগুলো inert/reproducible lab marker হিসেবে ব্যবহার করুন। Production বা third-party service-এর বিরুদ্ধে run করবেন না।</p>
 <p>``<code>text</p>
 <p>Baseline marker: test-marker</p>
 <p>Altered marker:  baseline-vs-altered-request</p>
 <p></code>``</p>
-<p><strong>নোট:</strong> inert marker, disposable account এবং টার্গেট-নির্দিষ্ট authorized scope ব্যবহার করুন।</p>
+<p><strong>ব্যাখ্যা:</strong> inert marker, disposable account এবং টার্গেট-নির্দিষ্ট authorized scope ব্যবহার করুন।</p>
+<p><strong>নির্দেশনা</strong></p>
+<ul>
+<li>payload একবারে পুরো URL বা source পরিবর্তন না করে একটি field-এ সীমিত রাখুন।</li>
+<li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
+<li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
+</ul>
 <h2>Detection / Review</h2>
 <ul>
-<li>Application এবং edge-log থেকে অনিয়মিত input encoding, repeated requests বা unexpected sink কল correlate করুন।</li>
-<li>প্রাসঙ্গিক parameter, header, session, object ID এবং server-side trace capture করুন।</li>
-<li>Production-impactful action-এর আগে replay বা confirmation দ্বারাই তা যাচাই করুন।</li>
+<li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>
+<li>Relevant parameter, header, route, object ID, user/session এবং server-side trace সংরক্ষণ করুন।</li>
+<li>Error, timeout বা state change অনুযায়ী retry storm তৈরি না করে পর্যবেক্ষণ করুন।</li>
+<li>SIEM/WAF signature-এর জন্য payload string নয়, behavioral anomaly ও normalized request metric ব্যবহার করুন।</li>
 </ul>
 <h2>Mitigation</h2>
 <ul>
-<li>Server-side allowlist এবং context-aware encoding ব্যবহার করুন।</li>
-<li>Least privilege; parameterized API, query এবং parser configuration প্রয়োগ করুন।</li>
-<li>Sensitive action-এ authorization, CSRF, audit log এবং monitoring বাধ্যতামূলক করুন।</li>
-<li>নিরাপদ default-এ exceptions fail করুন এবং untrusted data সীমায় validation করুন।</li>
+<li>Context-aware validation এবং allowlist ব্যবহার করুন।</li>
+<li>Parameterized query/command/template API এবং least privilege लागू করুন।</li>
+<li>Browser/server-side encoding, CSP, CORS এবং security headers যথাযথভাবে configure করুন।</li>
+<li>Untrusted data-এর জন্য safe parser বা template; secret data-এর জন্য no-logging policy রাখুন।</li>
+<li>Output encoding, audit log এবং replay prevention প্রতিটি sensitive action-এ থাকুক।</li>
+</ul>
+<h2>Labs</h2>
+<ul>
+<li>localhost বা private Docker Compose lab</li>
+<li>OWASP Juice Shop / PortSwigger Web Security Academy</li>
+<li>নিজস্ব app fixture যেখানে একটিই input, একটিই sink এবং একটি benign callback</li>
+<li>Synthetic users, fake secrets এবং disposable database</li>
+</ul>
+<p><strong>Lab validation checklist</strong></p>
+<ul>
+<li>[ ] Authorization লেখা হয়েছে</li>
+<li>[ ] Baseline response সংরক্ষিত</li>
+<li>[ ] একটি inert marker ব্যবহৃত</li>
+<li>[ ] No destructive action</li>
+<li>[ ] Logs ও screenshots collected</li>
+<li>[ ] Test artifacts cleaned</li>
+</ul>
+<h2>References</h2>
+<ul>
+<li><a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP Testing Guide</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/">OWASP Cheat Sheet Series</a></li>
+<li><a href="https://portswigger.net/web-security">PortSwigger Web Security Academy</a></li>
+<li><a href="https://developer.mozilla.org/">MDN Web Docs</a></li>
 </ul>
 <h2>রিপোর্টে কী লিখবেন</h2>
 <ul>
-<li>সঠিক endpoint বা component</li>
-<li>reproducible request sequence</li>
-<li>baseline এবং একক perubahan</li>
-<li>evidence ও impact</li>
-<li>remediation এবং re-test result</li>
-<li>scope/authorization context</li>
-</ul>
-<h2>নিরাপদ পুনরায় পরীক্ষা</h2>
-<p>পরীক্ষণ শেষে test data সরান, session revoke করুন এবং মূল configuration/feature flag ফিরে আনুন। শুধুমাত্র reproducer বা marker ব্যবহার করুন; production data বা user account দিয়ে পরীক্ষার চেষ্টা করবেন না।</p></article></main>
+<li>Endpoint, parameter ও component</li>
+<li>Exact baseline এবং minimal reproducer</li>
+<li>Request/response evidence</li>
+<li>Security impact and affected scope</li>
+<li>Root cause ও recommended remediation</li>
+<li>Re-test instructions এবং cleanup status</li>
+</ul></article></main>
   <div class="search-overlay" id="search-overlay" hidden>
     <div class="search-modal">
       <div class="search-input-wrap">

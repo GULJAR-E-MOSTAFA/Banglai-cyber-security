@@ -2,50 +2,98 @@
 
 > **Category:** 🌐 Server-Side Attacks
 
-## সংক্ষিপ্ত পরিচিতি
+## Summary
 
-Reverse Proxy Misconfiguration তখন গুরুত্বপূর্ণ হয় যখন application-এর যাচাইকৃত আউটপুট, authorization, parsing বা execution boundary-এর বাইরে data চলে যায়। নিজের lab, staging বা লিখিত অনুমোদিত পরীক্ষায় এই বিষয়টি সীমাবদ্ধ রাখুন।
+Reverse Proxy Misconfiguration তখন গুরুত্বপূর্ণ হয় যখন untrusted data application-এর parsing, authorization বা execution boundary অতিক্রম করে। এখানে লক্ষ্য অপারেশনাল exploitation নয়—সুরক্ষিত lab/staging-এর মধ্যে reproducible behavior প্রমাণ, কারণ এবং remediation নির্দেশ করা।
 
-## কী পরীক্ষা করবেন
+**এই টopic-এ যাচাই করা হবে**
 
-1. স্বাভাবিক বৈধ request baseline সংরক্ষণ করুন।
-2. একবারে একটি মাত্র inert marker পরিবর্তন করুন।
-3. response, status, timing, logs এবং side effect তুলনা করুন।
-4. impact ঠিকভাবে প্রমাণ করুন, অতিরিক্ত data read বা destructive action করবেন না।
+- Control plane / data flow কোথায় ভাঙছে
+- একক baseline থেকে আলাদা পার্থক্য কী
+- কী evidence impact প্রমাণ করবে
+- কীভাবে server, browser এবং edge layer থেকে প্রতিরোধ করা যায়
 
-## ন্যূনতম যাচাই উদাহরণ
+## Tools
+
+- Burp Suite, OWASP ZAP, curl, tcpdump/Wireshark
+- `curl` বা equivalent HTTP client
+- Browser Developer Tools
+- Local disposable lab/staging environment
+
+## Methodology
+
+1. **Scope ও Authorization:** target, test window, account, data ও destructive-action সীমা লিখিতভাবে নিশ্চিত করুন।
+2. **Baseline:** স্বাভাবিক request, response, headers, status এবং timing সংরক্ষণ করুন।
+3. **Hypothesis:** কোনো একটি sink, parser বা validation rule ভাঙার অনুমান লিখুন।
+4. **Minimal Reproducer:** একসময় একটি inert marker বা benign payload পাঠান।
+5. **Compare:** response, server logs, timing এবং observable side effect তুলনা করুন।
+6. **Impact:** disposable account বা synthetic data দিয়ে সর্বনিম্ন প্রমাণ সংগ্রহ করুন।
+7. **Clean-up:** test object, session এবং temporary configuration সরান।
+
+## Payload Examples
+
+নিচের payloadগুলো inert/reproducible lab marker হিসেবে ব্যবহার করুন। Production বা third-party service-এর বিরুদ্ধে run করবেন না।
 
 ```text
 Baseline marker: nc -lvnp 4444
 Altered marker:  authorized test listener
 ```
 
-**নোট:** শুধু আপনার own lab host-এ controlled listener এবং written authorization-এ সীমিত রাখুন।
+**ব্যাখ্যা:** শুধু আপনার own lab host-এ controlled listener এবং written authorization-এ সীমিত রাখুন।
+
+**নির্দেশনা**
+
+- payload একবারে পুরো URL বা source পরিবর্তন না করে একটি field-এ সীমিত রাখুন।
+- secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
+- WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
+
+
 
 ## Detection / Review
 
-- Application এবং edge-log থেকে অনিয়মিত input encoding, repeated requests বা unexpected sink কল correlate করুন।
-- প্রাসঙ্গিক parameter, header, session, object ID এবং server-side trace capture করুন।
-- Production-impactful action-এর আগে replay বা confirmation দ্বারাই তা যাচাই করুন।
+- Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।
+- Relevant parameter, header, route, object ID, user/session এবং server-side trace সংরক্ষণ করুন।
+- Error, timeout বা state change অনুযায়ী retry storm তৈরি না করে পর্যবেক্ষণ করুন।
+- SIEM/WAF signature-এর জন্য payload string নয়, behavioral anomaly ও normalized request metric ব্যবহার করুন।
 
 ## Mitigation
 
-- Server-side allowlist এবং context-aware encoding ব্যবহার করুন।
-- Least privilege; parameterized API, query এবং parser configuration প্রয়োগ করুন।
-- Sensitive action-এ authorization, CSRF, audit log এবং monitoring বাধ্যতামূলক করুন।
-- নিরাপদ default-এ exceptions fail করুন এবং untrusted data সীমায় validation করুন।
+- Context-aware validation এবং allowlist ব্যবহার করুন।
+- Parameterized query/command/template API এবং least privilege लागू করুন।
+- Browser/server-side encoding, CSP, CORS এবং security headers যথাযথভাবে configure করুন।
+- Untrusted data-এর জন্য safe parser বা template; secret data-এর জন্য no-logging policy রাখুন।
+- Output encoding, audit log এবং replay prevention প্রতিটি sensitive action-এ থাকুক।
+
+## Labs
+
+- localhost বা private Docker Compose lab
+- OWASP Juice Shop / PortSwigger Web Security Academy
+- নিজস্ব app fixture যেখানে একটিই input, একটিই sink এবং একটি benign callback
+- Synthetic users, fake secrets এবং disposable database
+
+**Lab validation checklist**
+
+- [ ] Authorization লেখা হয়েছে
+- [ ] Baseline response সংরক্ষিত
+- [ ] একটি inert marker ব্যবহৃত
+- [ ] No destructive action
+- [ ] Logs ও screenshots collected
+- [ ] Test artifacts cleaned
+
+## References
+
+- [OWASP Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
+- [PortSwigger Web Security Academy](https://portswigger.net/web-security)
+- [MDN Web Docs](https://developer.mozilla.org/)
 
 ## রিপোর্টে কী লিখবেন
 
-- সঠিক endpoint বা component
-- reproducible request sequence
-- baseline এবং একক perubahan
-- evidence ও impact
-- remediation এবং re-test result
-- scope/authorization context
-
-## নিরাপদ পুনরায় পরীক্ষা
-
-পরীক্ষণ শেষে test data সরান, session revoke করুন এবং মূল configuration/feature flag ফিরে আনুন। শুধুমাত্র reproducer বা marker ব্যবহার করুন; production data বা user account দিয়ে পরীক্ষার চেষ্টা করবেন না।
+- Endpoint, parameter ও component
+- Exact baseline এবং minimal reproducer
+- Request/response evidence
+- Security impact and affected scope
+- Root cause ও recommended remediation
+- Re-test instructions এবং cleanup status
 
 [← Category index](../../categories/server-side-attacks.md)

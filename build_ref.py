@@ -186,55 +186,196 @@ def write_topic(category_slug: str, title: str) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     name = slug(title)
     basic, context, note = topic_payload(title)
+    category_title = dict((k, v) for k, v, _ in CATEGORIES)[category_slug]
+
+    tool_map = {
+        "injection-attacks": "Burp Suite, OWASP ZAP, sqlmap (শুধু lab), browser DevTools",
+        "authentication-access": "Burp Suite, OWASP ZAP, jwt.io, Browser DevTools",
+        "client-side-attacks": "Browser DevTools, Burp Suite, Playwright, OWASP ZAP",
+        "server-side-attacks": "Burp Suite, OWASP ZAP, curl, tcpdump/Wireshark",
+        "api-data-exposure": "Burp Suite, Postman, jq, OWASP ZAP",
+        "infrastructure-misconfiguration": "curl, DNS tools, Burp Suite, Browser DevTools",
+        "file-upload-attacks": "Burp Suite, exiftool, file, browser DevTools",
+        "methodology-resources": "Nmap, Burp Suite, ffuf/feroxbuster, BloodHound (lab)",
+        "misc-advanced": "Browser/CLI tools, local lab, static analyzers",
+    }
+    tools = tool_map[category_slug]
+    if title == "CSS Injection":
+        tools = "Browser DevTools, Burp Suite, OWASP ZAP, Playwright/local HTTP collector"
+
+    css_detail = ""
+    if title == "CSS Injection":
+        css_detail = r"""
+## CSS Injection Payload Types
+
+- [CSS Selectors](#css-selectors)
+- [CSS Import at-rule](#css-import-at-rule)
+- [CSS Conditionals](#css-conditionals)
+- [CSS Font-face at-rule](#css-font-face-at-rule)
+- [Attribute Extraction via attr()](#attribute-extraction-via-attr)
+- [Ligatures](#ligatures)
+
+### CSS Selectors
+
+নির্দিষ্ট DOM element বা attribute-এর উপস্থিতি শনাক্ত করতে CSS attribute/value selector ব্যবহার করা যেতে পারে।
+
+```css
+input[name="csrf"][value^="a"] { background: url(/collector?a); }
+input[name="csrf"][value$="z"] { background: url(/collector?z); }
+```
+
+**ব্যাখ্যা:** `^=` উপসর্গ, `$=` suffix এবং `=` exact match বোঝায়। Lab collector-এ request এসেছে কি না সেটাই কেবল test করার কথা।
+
+### CSS Import at-rule
+
+`@import` দিয়ে external stylesheet load করা যায়। Untrusted CSS বা user-controlled URL-এ এটি পরীক্ষা করুন।
+
+```css
+@import url("https://lab.example/test.css");
+@import "https://lab.example/test.css";
+```
+
+**বিপদ:** External request, tracking, content leakage এবং CSP bypass pattern। নিজের lab host ছাড়া অন্য domain import করবেন না।
+
+### CSS Conditional
+
+CSS media/query context অনুযায়ী নির্দিষ্ট request বা style trigger করা যায়।
+
+```css
+@media (min-width: 800px) { body { --lab-marker: 1; } }
+@supports (display: grid) { .lab-marker { display: block; } }
+```
+
+### CSS Font-face at-rule
+
+`@font-face` দিয়ে remote font request force করা যায়। ফাইল পাঠের আগে allowlist এবং CSP রাখুন।
+
+```css
+@font-face {
+  font-family: LabTest;
+  src: url("https://lab.example/font.woff2");
+}
+body { font-family: LabTest, sans-serif; }
+```
+
+### Attribute Extraction via attr()
+
+CSS-এ এমনকি text content leak হওয়া উচিত নয়। নিজের lab element-এ আচরণ যাচাই করুন।
+
+```css
+.lab-value::after { content: attr(data-marker); }
+```
+
+**গুরুত্ব:** স্টাইলিংয়ে sensitive attribute কপি বা content হিসেবে রাখবেন না। `content` শুধুমাত্র UI text-এর জন্য সীমিত রাখুন।
+
+### Ligatures
+
+Ligature বা font fallback ব্যবহার করে কোনো renderer-ভিত্তিক অস্বাভাবিক আচরণ শনাক্ত করুন।
+
+```css
+.lab-ligature { font-variant-ligatures: common-ligatures; }
+```
+
+এটি বাস্তব data exfiltration বা secret extraction হিসেবে ব্যবহার না করে rendering regression test হিসেবে চালান।
+"""
+
     text = f"""# {title}
 
-> **Category:** {dict((k, v) for k, v, _ in CATEGORIES)[category_slug]}
+> **Category:** {category_title}
 
-## সংক্ষিপ্ত পরিচিতি
+## Summary
 
-{title} তখন গুরুত্বপূর্ণ হয় যখন application-এর যাচাইকৃত আউটপুট, authorization, parsing বা execution boundary-এর বাইরে data চলে যায়। নিজের lab, staging বা লিখিত অনুমোদিত পরীক্ষায় এই বিষয়টি সীমাবদ্ধ রাখুন।
+{title} তখন গুরুত্বপূর্ণ হয় যখন untrusted data application-এর parsing, authorization বা execution boundary অতিক্রম করে। এখানে লক্ষ্য অপারেশনাল exploitation নয়—সুরক্ষিত lab/staging-এর মধ্যে reproducible behavior প্রমাণ, কারণ এবং remediation নির্দেশ করা।
 
-## কী পরীক্ষা করবেন
+**এই টopic-এ যাচাই করা হবে**
 
-1. স্বাভাবিক বৈধ request baseline সংরক্ষণ করুন।
-2. একবারে একটি মাত্র inert marker পরিবর্তন করুন।
-3. response, status, timing, logs এবং side effect তুলনা করুন।
-4. impact ঠিকভাবে প্রমাণ করুন, অতিরিক্ত data read বা destructive action করবেন না।
+- Control plane / data flow কোথায় ভাঙছে
+- একক baseline থেকে আলাদা পার্থক্য কী
+- কী evidence impact প্রমাণ করবে
+- কীভাবে server, browser এবং edge layer থেকে প্রতিরোধ করা যায়
 
-## ন্যূনতম যাচাই উদাহরণ
+## Tools
+
+- {tools}
+- `curl` বা equivalent HTTP client
+- Browser Developer Tools
+- Local disposable lab/staging environment
+
+## Methodology
+
+1. **Scope ও Authorization:** target, test window, account, data ও destructive-action সীমা লিখিতভাবে নিশ্চিত করুন।
+2. **Baseline:** স্বাভাবিক request, response, headers, status এবং timing সংরক্ষণ করুন।
+3. **Hypothesis:** কোনো একটি sink, parser বা validation rule ভাঙার অনুমান লিখুন।
+4. **Minimal Reproducer:** একসময় একটি inert marker বা benign payload পাঠান।
+5. **Compare:** response, server logs, timing এবং observable side effect তুলনা করুন।
+6. **Impact:** disposable account বা synthetic data দিয়ে সর্বনিম্ন প্রমাণ সংগ্রহ করুন।
+7. **Clean-up:** test object, session এবং temporary configuration সরান।
+
+## Payload Examples
+
+নিচের payloadগুলো inert/reproducible lab marker হিসেবে ব্যবহার করুন। Production বা third-party service-এর বিরুদ্ধে run করবেন না।
 
 ```text
 Baseline marker: {basic}
 Altered marker:  {context}
 ```
 
-**নোট:** {note}।
+**ব্যাখ্যা:** {note}।
+
+**নির্দেশনা**
+
+- payload একবারে পুরো URL বা source পরিবর্তন না করে একটি field-এ সীমিত রাখুন।
+- secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
+- WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
+
+{css_detail}
 
 ## Detection / Review
 
-- Application এবং edge-log থেকে অনিয়মিত input encoding, repeated requests বা unexpected sink কল correlate করুন।
-- প্রাসঙ্গিক parameter, header, session, object ID এবং server-side trace capture করুন।
-- Production-impactful action-এর আগে replay বা confirmation দ্বারাই তা যাচাই করুন।
+- Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।
+- Relevant parameter, header, route, object ID, user/session এবং server-side trace সংরক্ষণ করুন।
+- Error, timeout বা state change অনুযায়ী retry storm তৈরি না করে পর্যবেক্ষণ করুন।
+- SIEM/WAF signature-এর জন্য payload string নয়, behavioral anomaly ও normalized request metric ব্যবহার করুন।
 
 ## Mitigation
 
-- Server-side allowlist এবং context-aware encoding ব্যবহার করুন।
-- Least privilege; parameterized API, query এবং parser configuration প্রয়োগ করুন।
-- Sensitive action-এ authorization, CSRF, audit log এবং monitoring বাধ্যতামূলক করুন।
-- নিরাপদ default-এ exceptions fail করুন এবং untrusted data সীমায় validation করুন।
+- Context-aware validation এবং allowlist ব্যবহার করুন।
+- Parameterized query/command/template API এবং least privilege लागू করুন।
+- Browser/server-side encoding, CSP, CORS এবং security headers যথাযথভাবে configure করুন।
+- Untrusted data-এর জন্য safe parser বা template; secret data-এর জন্য no-logging policy রাখুন।
+- Output encoding, audit log এবং replay prevention প্রতিটি sensitive action-এ থাকুক।
+
+## Labs
+
+- localhost বা private Docker Compose lab
+- OWASP Juice Shop / PortSwigger Web Security Academy
+- নিজস্ব app fixture যেখানে একটিই input, একটিই sink এবং একটি benign callback
+- Synthetic users, fake secrets এবং disposable database
+
+**Lab validation checklist**
+
+- [ ] Authorization লেখা হয়েছে
+- [ ] Baseline response সংরক্ষিত
+- [ ] একটি inert marker ব্যবহৃত
+- [ ] No destructive action
+- [ ] Logs ও screenshots collected
+- [ ] Test artifacts cleaned
+
+## References
+
+- [OWASP Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
+- [PortSwigger Web Security Academy](https://portswigger.net/web-security)
+- [MDN Web Docs](https://developer.mozilla.org/)
 
 ## রিপোর্টে কী লিখবেন
 
-- সঠিক endpoint বা component
-- reproducible request sequence
-- baseline এবং একক perubahan
-- evidence ও impact
-- remediation এবং re-test result
-- scope/authorization context
-
-## নিরাপদ পুনরায় পরীক্ষা
-
-পরীক্ষণ শেষে test data সরান, session revoke করুন এবং মূল configuration/feature flag ফিরে আনুন। শুধুমাত্র reproducer বা marker ব্যবহার করুন; production data বা user account দিয়ে পরীক্ষার চেষ্টা করবেন না।
+- Endpoint, parameter ও component
+- Exact baseline এবং minimal reproducer
+- Request/response evidence
+- Security impact and affected scope
+- Root cause ও recommended remediation
+- Re-test instructions এবং cleanup status
 
 [← Category index](../../categories/{category_slug}.md)
 """
@@ -268,6 +409,8 @@ def build_readme() -> None:
         "![Progress](https://img.shields.io/badge/Progress-95%2F95%20Topics-brightgreen?style=for-the-badge)",
         "",
         "সব 9টি category এবং 95টি প্রধান topic-এর জন্য বাংলা reference entry তৈরি করা হয়েছে।",
+        "",
+        "প্রতিটি topic-এ **Summary, Tools, Methodology, Payload Examples, Detection, Mitigation, Labs এবং References** রাখা হয়েছে।",
         "",
         "## 🤝 Contribute",
         "",
@@ -369,6 +512,7 @@ SOFTWARE.
 
 def markdown_to_html(text: str) -> str:
     text = re.sub(r'^# (.+)$', r'<h1>\1</h1>', text, flags=re.M)
+    text = re.sub(r'^### (.+)$', r'<h3>\1</h3>', text, flags=re.M)
     text = re.sub(r'^## (.+)$', r'<h2>\1</h2>', text, flags=re.M)
     text = re.sub(r'^> (.+)$', r'<blockquote>\1</blockquote>', text, flags=re.M)
     text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)

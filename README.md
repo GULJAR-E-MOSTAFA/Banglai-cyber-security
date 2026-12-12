@@ -28,6 +28,8 @@
 
 সব 9টি category এবং 95টি প্রধান topic-এর জন্য বাংলা reference entry তৈরি করা হয়েছে।
 
+প্রতিটি topic-এ **Summary, Tools, Methodology, Payload Examples, Detection, Mitigation, Labs এবং References** রাখা হয়েছে।
+
 ## 🤝 Contribute
 
 নিরাপদ, reproduce করা যায় এমন contribution পাঠাতে `CONTRIBUTING.md` দেখুন।
