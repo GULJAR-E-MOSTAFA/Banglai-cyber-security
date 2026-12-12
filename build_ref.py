@@ -525,11 +525,16 @@ def build_readme() -> None:
         "",
         "> ⚠️ এই repository-এর সব payload এবং পরীক্ষণ অবশ্যই নিজস্ব lab, staging বা লিখিত অনুমোদিত scope-এ ব্যবহার করুন।",
         "",
-        "## 📚 Categories",
+        "## 📚 95টি Security Topic",
         "",
     ]
+    serial = 1
     for slug_name, title, description in CATEGORIES:
-        lines.append(f"- [x] [{title}](categories/{slug_name}.md) — {description}")
+        lines.append(f"### {title}")
+        for topic in TOPICS[slug_name]:
+            topic_slug = slug(topic)
+            lines.append(f"{serial:02d}. [x] [{topic}](topics/{slug_name}/{topic_slug}.md)")
+            serial += 1
     lines += [
         "",
         "## 🗺️ Cheat Sheets",
@@ -545,7 +550,7 @@ def build_readme() -> None:
         "",
         "![Progress](https://img.shields.io/badge/Progress-95%2F95%20Topics-brightgreen?style=for-the-badge)",
         "",
-        "সব 9টি category এবং 95টি প্রধান topic-এর জন্য বাংলা reference entry তৈরি করা হয়েছে।",
+        "৯টি প্রান্তিক grouping বাদ দিয়ে সব 95টি topic সরাসরি সাজানো হয়েছে।",
         "",
         "প্রতিটি topic-এ **Summary, Tools, Methodology, Payload Examples, Detection, Mitigation, Labs এবং References** রাখা হয়েছে।",
         "",
@@ -923,12 +928,6 @@ def site_layout(title: str, content: str, current_slug: str = "", prefix: str = 
         f'<a class="nav-item cheatsheet-nav" href="{prefix}/cheatsheets/attack-surface-analysis.html">'
         f'<span>🗺️ Attack Surface Analysis</span></a>'
     )
-    for slug_name, category_title, _ in CATEGORIES:
-        active = " active" if slug_name == current_slug else ""
-        nav.append(
-            f'<a class="nav-item{active}" href="{prefix}/categories/{slug_name}.html">'
-            f'<span>{category_title}</span></a>'
-        )
     return f"""<!doctype html>
 <html lang="bn">
 <head>
@@ -975,18 +974,10 @@ def build_site() -> None:
     (docs / "categories").mkdir(parents=True, exist_ok=True)
     (docs / "topics").mkdir(parents=True, exist_ok=True)
 
-    category_cards = []
+    topic_cards = []
     search_items = []
     for slug_name, title, description in CATEGORIES:
         count = len(TOPICS[slug_name])
-        category_cards.append(
-            f'<article class="category-card">'
-            f'<a href="categories/{slug_name}.html">'
-            f'<div class="category-icon">{title.split()[0]}</div>'
-            f'<div><h2>{html.escape(title)}</h2><p>{html.escape(description)}</p></div>'
-            f'<span class="topic-count">{count}টি টপিক</span>'
-            f'</a></article>'
-        )
 
         topic_links = []
         for topic in TOPICS[slug_name]:
@@ -1002,6 +993,14 @@ def build_site() -> None:
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(page, encoding="utf-8")
             topic_links.append(f'<a class="topic-row" href="../topics/{slug_name}/{topic_slug}.html"><span>{html.escape(topic)}</span><span>›</span></a>')
+            topic_cards.append(
+                '<article class="topic-card">'
+                f'<a href="topics/{slug_name}/{topic_slug}.html">'
+                f'<span class="topic-card-category">{html.escape(title)}</span>'
+                f'<h2>{html.escape(topic)}</h2>'
+                '<span class="topic-card-link">বিস্তারিত দেখুন →</span>'
+                '</a></article>'
+            )
             search_items.append({"title": topic, "category": title, "url": f"topics/{slug_name}/{topic_slug}.html"})
 
         category_body = (
@@ -1020,7 +1019,7 @@ def build_site() -> None:
         '<p>Web application security-এর payload, যাচাই কৌশল, detection ও mitigation—বাংলায়, নিরাপদ lab-context সহ।</p>'
         '<div class="hero-actions"><button class="primary" id="hero-search">টপিক খুঁজুন <kbd>/</kbd></button>'
         '<a class="secondary" href="cheatsheets/index.html">সব Cheat Sheets</a>'
-        '<a class="secondary" href="#categories">সব বিভাগ দেখুন</a></div></div>'
+        '<a class="secondary" href="#topics">সব 95টি topic</a></div></div>'
         '<div class="hero-visual" aria-hidden="true"><div class="terminal"><div class="terminal-bar"><i></i><i></i><i></i></div>'
         '<div class="terminal-line"><b>$</b> bangla-secref --list</div>'
         '<div class="terminal-line green">✓ 9টি category লোড হয়েছে</div>'
@@ -1029,8 +1028,8 @@ def build_site() -> None:
         '</section>'
         '<section class="stats"><div><strong>95+</strong><span>টপিক</span></div><div><strong>9</strong><span>ক্যাটাগরি</span></div>'
         '<div><strong>100%</strong><span>বাংলা রেফারেন্স</span></div><div><strong>Lab</strong><span>নিরাপদ যাচাই</span></div></section>'
-        '<section id="categories" class="categories"><div class="section-heading"><div><span>বিষয়শ্রেণি</span><h2>কী শিখতে চান?</h2></div></div>'
-        f'<div class="category-grid">{''.join(category_cards)}</div></section>'
+        '<section id="topics" class="categories topic-directory"><div class="section-heading"><div><span>সব 95টি topic</span><h2>কোন বিষয়টা শিখতে চান?</h2></div></div>'
+        f'<div class="topic-grid">{''.join(topic_cards)}</div></section>'
     )
     (docs / "index.html").write_text(site_layout("বাংলা ওয়েব সিকিউরিটি রেফারেন্স", home), encoding="utf-8")
     (docs / "search.json").write_text(json.dumps(search_items, ensure_ascii=False), encoding="utf-8")
@@ -1121,6 +1120,12 @@ body{line-height:1.65;background-image:radial-gradient(ellipse at 82% 4%,rgba(22
 .item-index{color:#78a5ca;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.cheatsheet-list-item strong{font-size:14px}.item-arrow{color:var(--green);font-size:12px}
 @media(max-width:900px){.cheatsheet-index .cheatsheet-layout{grid-template-columns:1fr}.cheatsheet-toc{max-height:none}.cheatsheet-list{grid-template-columns:1fr}}
 @media(max-width:600px){.cheatsheet-list-item>a{grid-template-columns:1fr auto}.item-index{display:none}}
+.topic-directory{max-width:none}.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.topic-card>a{min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:15px 16px;border:1px solid #22364d;border-radius:9px;background:linear-gradient(135deg,#0e1b2b,#0b1726);transition:.16s}
+.topic-card>a:hover{transform:translateY(-3px);border-color:rgba(83,208,150,.46);background:#102139;box-shadow:0 14px 28px rgba(0,0,0,.18)}
+.topic-card-category{color:#78a9c9;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.topic-card h2{margin:0;font-size:15px;line-height:1.35}.topic-card-link{color:var(--green);font-size:12px}
+@media(max-width:1100px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.topic-grid{grid-template-columns:1fr}.topic-card>a{min-height:96px}}
 """
     (docs / "assets" / "style.css").write_text(css, encoding="utf-8")
 
