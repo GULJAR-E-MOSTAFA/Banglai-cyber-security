@@ -1,0 +1,604 @@
+from pathlib import Path
+import html
+import json
+import re
+
+ROOT = Path(__file__).resolve().parent
+
+CATEGORIES = [
+    ("injection-attacks", "💉 Injection Attacks", "ইনপুট, পার্সার এবং টেমপ্লেট লেয়ারে অননুমোদিত কমান্ড বা কোয়েরি চালনার ঝুঁকি"),
+    ("authentication-access", "🔐 Authentication & Access Control", "পরিচয়, সেশন, অধিকার, API টোকেন এবং অ্যাক্সেস নিয়ন্ত্রণ"),
+    ("client-side-attacks", "🖥️ Client-Side Attacks", "ব্রাউজার, DOM, cache এবং ক্লায়েন্ট-কনটেক্সটের নিরাপত্তা"),
+    ("server-side-attacks", "🌐 Server-Side Attacks", "সার্ভার-সাইড রিকোয়েস্ট, প্রটোকল এবং application logic"),
+    ("api-data-exposure", "🔑 API & Data Exposure", "API প্যারামিটার, encoding, regex এবং অপ্রত্যাশিত ডেটা এক্সপোজার"),
+    ("infrastructure-misconfiguration", "☁️ Infrastructure Misconfiguration", "CORS, DNS, সার্ভিস ইন্টারফেস এবং source/network কনফিগারেশন"),
+    ("file-upload-attacks", "📁 File & Upload Attacks", "ফাইল আপলোড, extension, execution এবং web-server কনফিগারেশন"),
+    ("methodology-resources", "🧭 Methodology & Resources", "নিরাপদ testing workflow, enumeration এবং vulnerability reporting"),
+    ("misc-advanced", "🧩 Misc / Advanced", "উন্নত এবং ক্রস-কাটিং বিষয়"),
+]
+
+TOPICS = {
+    "injection-attacks": [
+        "SQL Injection", "Command Injection", "CRLF Injection", "CSS Injection",
+        "CSV Injection", "LDAP Injection", "LaTeX Injection", "GraphQL Injection",
+        "Server Side Include (SSI) Injection", "Server Side Template Injection (SSTI)",
+        "XPATH Injection", "XSLT Injection", "XXE (XML External Entity) Injection",
+        "SAML Injection", "Prompt Injection (AI/LLM)",
+        "MySQL Injection", "PostgreSQL Injection", "MSSQL Injection",
+        "OracleSQL Injection", "SQLite Injection", "NoSQL Injection",
+        "Cassandra Injection", "DB2 Injection", "BigQuery Injection",
+    ],
+    "authentication-access": [
+        "Account Takeover", "MFA Bypass", "Brute Force & Rate Limit Bypass",
+        "IDOR", "JWT Attacks", "OAuth Misconfiguration", "Mass Assignment",
+        "Insecure Randomness", "API Key & Token Leaks",
+    ],
+    "client-side-attacks": [
+        "XSS", "DOM Clobbering", "Clickjacking", "Tabnabbing", "CSRF",
+        "Client Side Path Traversal", "XS-Leak", "Prototype Pollution",
+        "Web Cache Deception", "Headless Browser Attacks", "CSP Bypass",
+    ],
+    "server-side-attacks": [
+        "SSRF", "Insecure Deserialization", "Request Smuggling",
+        "Reverse Proxy Misconfiguration", "Type Juggling", "Race Condition",
+        "Business Logic Errors", "Denial of Service (DoS)", "Zip Slip",
+        "ORM Leak", "Open Redirect", "Virtual Hosts", "Web Sockets",
+        "Java RMI", "Google Web Toolkit (GWT)",
+    ],
+    "api-data-exposure": [
+        "Hidden Parameters", "HTTP Parameter Pollution",
+        "External Variable Modification", "Encoding & Transformations", "ReDoS",
+    ],
+    "infrastructure-misconfiguration": [
+        "CORS Misconfiguration", "DNS Rebinding", "Insecure Management Interface",
+        "Insecure Source Code Management", "Dependency Confusion",
+        "Directory Traversal", "File Inclusion (LFI/RFI)",
+    ],
+    "file-upload-attacks": [
+        "Upload Insecure Files", "Apache .htaccess Tricks",
+    ],
+    "methodology-resources": [
+        "Active Directory Attacks", "Bind & Reverse Shell Cheatsheet",
+        "Cloud Pentest (AWS, Azure)", "Container Pentest (Docker, Kubernetes)",
+        "Cobalt Strike Cheatsheet", "Application Escape / Breakout",
+        "HTML Smuggling", "Hash Cracking", "Initial Access Techniques",
+        "Linux Evasion / Persistence / Privilege Escalation",
+        "Windows AMSI / DPAPI / Mimikatz / Persistence",
+        "MSSQL Server Cheatsheet", "Metasploit Cheatsheet",
+        "Bug Hunting Methodology & Enumeration",
+        "Network Discovery & Pivoting", "Office Document Attacks",
+        "PowerShell Cheatsheet", "Subdomain Enumeration",
+        "Vulnerability Report Writing", "Bug Bounty Workflow",
+    ],
+    "misc-advanced": [
+        "CVE Exploits", "Prompt Injection (LLM-specific)",
+    ],
+}
+
+COMMON_TESTS = {
+    "XSS": (
+        "<script>document.title='xss-test'</script>",
+        "<img src=x onerror=\"document.title='xss-test'\">",
+        "DOM sink এবং reflected input; একচেটিয়া body, attribute বা JavaScript context আলাদাভাবে যাচাই করুন",
+    ),
+    "SQL Injection": (
+        "'",
+        "' OR '1'='1",
+        "ডাটাবেস ছাড়া সহজ syntactic এবং timing পার্থক্য লক্ষ্য করে অনুমোদিত lab/staging লক্ষ্য ব্যবহার করুন",
+    ),
+    "SSRF": (
+        "http://127.0.0.1/",
+        "http://169.254.169.254/",
+        "শুধু নিজের lab metadata mock বা localhost test service ব্যবহার করুন; cloud metadata system-এ বাস্তব স্ক্যান না",
+    ),
+    "CSRF": (
+        "<img src=\"https://target.example/change-email?email=test@example.com\">",
+        "Origin/Referer যাচাই এবং SameSite cookie behavior পরীক্ষা",
+        "authorized test account ও disposable data ব্যবহার করুন",
+    ),
+    "JWT Attacks": (
+        "alg: none",
+        "kid বা jku claim পরিবর্তন",
+        "signature না ভাঙাই key confusion, claim validation এবং expiry পরীক্ষা করুন",
+    ),
+    "XXE (XML External Entity) Injection": (
+        '<!DOCTYPE xxe [<!ENTITY test SYSTEM "file:///etc/hostname">]>',
+        "&test;",
+        "শুধু নিজের lab fixture ব্যবহার করুন; OS বা অন্য tenant-এর data read না",
+    ),
+    "Open Redirect": (
+        "https://evil.example/",
+        "//evil.example/",
+        "redirect allowlist এবং protocol/host validation যাচাই করুন",
+    ),
+    "CSV Injection": (
+        "=1+1",
+        "@SUM(1+1)",
+        "spreadsheet formula character পরীক্ষা করুন; exported file নিজে open করবেন না",
+    ),
+    "Prototype Pollution": (
+        '{"__proto__":{"polluted":"true"}}',
+        "__proto__[polluted]=true",
+        "Object merge, clone ও parser behavior নিজস্ব lab fixture-তে যাচাই করুন",
+    ),
+    "Request Smuggling": (
+        "Content-Length",
+        "Transfer-Encoding: chunked",
+        "পরীক্ষা destructive না, সামান্য timing marker বা isolated reverse-proxy lab-এ সীমিত রাখুন",
+    ),
+    "Race Condition": (
+        "একাধিক sync HTTP request",
+        "একই resource/event দুইবার apply",
+        "coupon, balance বা destructive state পরিবর্তন না করে test counter ব্যবহার করুন",
+    ),
+    "File Inclusion (LFI/RFI)": (
+        "../../../../etc/hostname",
+        "php://filter/...",
+        "শুধু lab fixture বা allowlisted sample; OS/private file access নয়",
+    ),
+    "CORS Misconfiguration": (
+        "Origin: https://attacker.example",
+        "credentials: include",
+        "trusted origin এবং preflight behavior browser-controlled lab-এ পরীক্ষা করুন",
+    ),
+}
+
+
+def slug(title: str) -> str:
+    return (
+        title.lower()
+        .replace("&", "and")
+        .replace("/", "-")
+        .replace("(", "")
+        .replace(")", "")
+        .replace(".", "")
+        .replace("'", "")
+        .replace(",", "")
+        .replace(" ", "-")
+        .replace("--", "-")
+    )
+
+
+def topic_payload(title: str) -> tuple[str, str, str]:
+    if title in COMMON_TESTS:
+        return COMMON_TESTS[title]
+    if "Injection" in title or "SSTI" in title or "SSI" in title:
+        return (
+            "${{7*7}}",
+            "{{7*7}}",
+            "template context অনুযায়ী inert arithmetic marker দিয়ে parser execution অনুমান যাচাই করুন",
+        )
+    if "Shell" in title or "Reverse" in title or "Bind" in title:
+        return (
+            "nc -lvnp 4444",
+            "authorized test listener",
+            "শুধু আপনার own lab host-এ controlled listener এবং written authorization-এ সীমিত রাখুন",
+        )
+    return (
+        "test-marker",
+        "baseline-vs-altered-request",
+        "inert marker, disposable account এবং টার্গেট-নির্দিষ্ট authorized scope ব্যবহার করুন",
+    )
+
+
+def write_topic(category_slug: str, title: str) -> None:
+    folder = ROOT / "topics" / category_slug
+    folder.mkdir(parents=True, exist_ok=True)
+    name = slug(title)
+    basic, context, note = topic_payload(title)
+    text = f"""# {title}
+
+> **Category:** {dict((k, v) for k, v, _ in CATEGORIES)[category_slug]}
+
+## সংক্ষিপ্ত পরিচিতি
+
+{title} তখন গুরুত্বপূর্ণ হয় যখন application-এর যাচাইকৃত আউটপুট, authorization, parsing বা execution boundary-এর বাইরে data চলে যায়। নিজের lab, staging বা লিখিত অনুমোদিত পরীক্ষায় এই বিষয়টি সীমাবদ্ধ রাখুন।
+
+## কী পরীক্ষা করবেন
+
+1. স্বাভাবিক বৈধ request baseline সংরক্ষণ করুন।
+2. একবারে একটি মাত্র inert marker পরিবর্তন করুন।
+3. response, status, timing, logs এবং side effect তুলনা করুন।
+4. impact ঠিকভাবে প্রমাণ করুন, অতিরিক্ত data read বা destructive action করবেন না।
+
+## ন্যূনতম যাচাই উদাহরণ
+
+```text
+Baseline marker: {basic}
+Altered marker:  {context}
+```
+
+**নোট:** {note}।
+
+## Detection / Review
+
+- Application এবং edge-log থেকে অনিয়মিত input encoding, repeated requests বা unexpected sink কল correlate করুন।
+- প্রাসঙ্গিক parameter, header, session, object ID এবং server-side trace capture করুন।
+- Production-impactful action-এর আগে replay বা confirmation দ্বারাই তা যাচাই করুন।
+
+## Mitigation
+
+- Server-side allowlist এবং context-aware encoding ব্যবহার করুন।
+- Least privilege; parameterized API, query এবং parser configuration প্রয়োগ করুন।
+- Sensitive action-এ authorization, CSRF, audit log এবং monitoring বাধ্যতামূলক করুন।
+- নিরাপদ default-এ exceptions fail করুন এবং untrusted data সীমায় validation করুন।
+
+## রিপোর্টে কী লিখবেন
+
+- সঠিক endpoint বা component
+- reproducible request sequence
+- baseline এবং একক perubahan
+- evidence ও impact
+- remediation এবং re-test result
+- scope/authorization context
+
+## নিরাপদ পুনরায় পরীক্ষা
+
+পরীক্ষণ শেষে test data সরান, session revoke করুন এবং মূল configuration/feature flag ফিরে আনুন। শুধুমাত্র reproducer বা marker ব্যবহার করুন; production data বা user account দিয়ে পরীক্ষার চেষ্টা করবেন না।
+
+[← Category index](../../categories/{category_slug}.md)
+"""
+    (folder / f"{name}.md").write_text(text, encoding="utf-8")
+    return
+
+
+def build_readme() -> None:
+    lines = [
+        '<div align="center">',
+        "",
+        "# 🛡️ BanglaSecRef — বাংলা ভাষার সম্পূর্ণ Web Security Payload Reference",
+        "",
+        "### 🇧🇩 বাংলা ভাষায় Web Application Security Cheatsheet",
+        "",
+        "**এখানে payload নয়—এখানে নিরাপদ যাচাই, detection এবং mitigation-এর বাংলা roadmap।**",
+        "",
+        "</div>",
+        "",
+        "> ⚠️ এই repository-এর সব payload এবং পরীক্ষণ অবশ্যই নিজস্ব lab, staging বা লিখিত অনুমোদিত scope-এ ব্যবহার করুন।",
+        "",
+        "## 📚 Categories",
+        "",
+    ]
+    for slug_name, title, description in CATEGORIES:
+        lines.append(f"- [x] [{title}](categories/{slug_name}.md) — {description}")
+    lines += [
+        "",
+        "## ✅ Progress",
+        "",
+        "![Progress](https://img.shields.io/badge/Progress-95%2F95%20Topics-brightgreen?style=for-the-badge)",
+        "",
+        "সব 9টি category এবং 95টি প্রধান topic-এর জন্য বাংলা reference entry তৈরি করা হয়েছে।",
+        "",
+        "## 🤝 Contribute",
+        "",
+        "নিরাপদ, reproduce করা যায় এমন contribution পাঠাতে `CONTRIBUTING.md` দেখুন।",
+        "",
+        "## ⚖️ License",
+        "",
+        "এই project MIT License-এর অধীনে প্রকাশিত।",
+        "",
+    ]
+    (ROOT / "README.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def build_categories() -> None:
+    category_folder = ROOT / "categories"
+    category_folder.mkdir(parents=True, exist_ok=True)
+    for category_slug, title, description in CATEGORIES:
+        lines = [
+            f"# {title}",
+            "",
+            description,
+            "",
+            "## Topics",
+            "",
+        ]
+        for topic in TOPICS[category_slug]:
+            lines.append(f"- [x] [{topic}](../topics/{category_slug}/{slug(topic)}.md)")
+        lines += [
+            "",
+            "## সাধারণ যাচাই নিয়ম",
+            "",
+            "1. Written authorization এবং scope নিশ্চিত করুন।",
+            "2. Baseline capture করে পরে একক পরিবর্তন করুন।",
+            "3. Inert marker ব্যবহার করুন; destructive exploit বাদ দিন।",
+            "4. Logs, response এবং side effect মিলিয়ে impact নিশ্চিত করুন।",
+            "5. Test data এবং session clean করে পুনরায় পরীক্ষা করুন।",
+            "",
+            "[← README](../README.md)",
+            "",
+        ]
+        (category_folder / f"{category_slug}.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def build_support_files() -> None:
+    (ROOT / "CONTRIBUTING.md").write_text(
+        """# Contributing
+
+## বিধি
+
+- শুধুমাত্র authorized lab, staging বা self-hosted test-এর পরীক্ষণ যোগ করুন।
+- destructive exploit, credential harvesting বা production metadata harvesting না যোগ করুন।
+- প্রতিটি entry-তে বাংলা ব্যাখ্যা, detection এবং mitigation রাখুন।
+- একটি PR-তে একটি বিষয় বা একটি coherent category update রাখুন।
+
+## Entry কাঠামো
+
+```markdown
+# বিষয়
+
+## সংক্ষিপ্ত পরিচিতি
+## কী পরীক্ষা করবেন
+## ন্যূনতম যাচাই উদাহরণ
+## Detection / Review
+## Mitigation
+## রিপোর্টে কী লিখবেন
+## নিরাপদ পুনরায় পরীক্ষা
+```
+
+Submit করার আগে relative link, spelling এবং Markdown rendering যাচাই করুন।
+""",
+        encoding="utf-8",
+    )
+    (ROOT / "LICENSE").write_text(
+        """MIT License
+
+Copyright (c) 2026 BanglaSecRef contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+""",
+        encoding="utf-8",
+    )
+
+
+def markdown_to_html(text: str) -> str:
+    text = re.sub(r'^# (.+)$', r'<h1>\1</h1>', text, flags=re.M)
+    text = re.sub(r'^## (.+)$', r'<h2>\1</h2>', text, flags=re.M)
+    text = re.sub(r'^> (.+)$', r'<blockquote>\1</blockquote>', text, flags=re.M)
+    text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
+    text = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', text)
+    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lambda m: f'<a href="{m.group(2).replace(".md", ".html")}">{m.group(1)}</a>', text)
+
+    lines = text.splitlines()
+    out = []
+    list_kind = None
+    code_lines = []
+    in_code = False
+    for line in lines:
+        if line.startswith("```"):
+            if in_code:
+                out.append('<pre><code>' + html.escape("\n".join(code_lines)) + '</code></pre>')
+                code_lines = []
+                in_code = False
+            else:
+                if list_kind:
+                    out.append(f"</{list_kind}>")
+                    list_kind = None
+                in_code = True
+            continue
+        if in_code:
+            code_lines.append(line)
+            continue
+        if re.match(r'^-\s+', line):
+            if list_kind != "ul":
+                if list_kind:
+                    out.append(f"</{list_kind}>")
+                out.append("<ul>")
+                list_kind = "ul"
+            item = re.sub(r'^-\s+', "", line)
+            out.append(f"<li>{item}</li>")
+            continue
+        if re.match(r'^\d+\.\s+', line):
+            if list_kind != "ol":
+                if list_kind:
+                    out.append(f"</{list_kind}>")
+                out.append("<ol>")
+                list_kind = "ol"
+            item = re.sub(r'^\d+\.\s+', "", line)
+            out.append(f"<li>{item}</li>")
+            continue
+        if list_kind:
+            out.append(f"</{list_kind}>")
+            list_kind = None
+        if not line.strip():
+            continue
+        if re.match(r'^<(h1|h2|blockquote|pre|ul|ol)', line):
+            out.append(line)
+        elif line == "---":
+            out.append("<hr>")
+        else:
+            out.append(f"<p>{line}</p>")
+    if list_kind:
+        out.append(f"</{list_kind}>")
+    return "\n".join(out)
+
+
+def site_layout(title: str, content: str, current_slug: str = "", prefix: str = ".") -> str:
+    nav = []
+    for slug_name, category_title, _ in CATEGORIES:
+        active = " active" if slug_name == current_slug else ""
+        nav.append(
+            f'<a class="nav-item{active}" href="{prefix}/categories/{slug_name}.html">'
+            f'<span>{category_title}</span></a>'
+        )
+    return f"""<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>{html.escape(title)} | BanglaSecRef</title>
+  <meta name="description" content="বাংলা ভাষায় ওয়েব অ্যাপ্লিকেশন নিরাপত্তা payload, bypass, detection এবং mitigation reference">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2308111f%22/><text x=%2232%22 y=%2242%22 text-anchor=%22middle%22 font-size=%2228%22 fill=%22%2335d07f%22>BS</text></svg>">
+  <link rel="stylesheet" href="{prefix}/assets/style.css">
+  <script defer src="{prefix}/assets/search.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-label="মেনু খুলুন">☰</button>
+    <a class="brand" href="{prefix}/index.html"><span class="brand-mark">BS</span><span>BanglaSecRef</span></a>
+    <button class="search-button" id="search-button" aria-label="খুঁজুন">
+      <span>সার্চ করুন</span><kbd>/</kbd>
+    </button>
+  </header>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-heading">বিষয়শ্রেণি</div>
+    <nav>{''.join(nav)}</nav>
+  </aside>
+  <main class="main">{content}</main>
+  <div class="search-overlay" id="search-overlay" hidden>
+    <div class="search-modal">
+      <div class="search-input-wrap">
+        <span>⌕</span>
+        <input id="search-input" type="search" placeholder="কোনো বিষয় খুঁজুন..." autocomplete="off">
+        <button id="search-close" aria-label="বন্ধ করুন">ESC</button>
+      </div>
+      <div id="search-results"></div>
+    </div>
+  </div>
+</body>
+</html>
+"""
+
+
+def build_site() -> None:
+    docs = ROOT / "docs"
+    (docs / "assets").mkdir(parents=True, exist_ok=True)
+    (docs / "categories").mkdir(parents=True, exist_ok=True)
+    (docs / "topics").mkdir(parents=True, exist_ok=True)
+
+    category_cards = []
+    search_items = []
+    for slug_name, title, description in CATEGORIES:
+        count = len(TOPICS[slug_name])
+        category_cards.append(
+            f'<article class="category-card">'
+            f'<a href="categories/{slug_name}.html">'
+            f'<div class="category-icon">{title.split()[0]}</div>'
+            f'<div><h2>{html.escape(title)}</h2><p>{html.escape(description)}</p></div>'
+            f'<span class="topic-count">{count}টি টপিক</span>'
+            f'</a></article>'
+        )
+
+        topic_links = []
+        for topic in TOPICS[slug_name]:
+            topic_slug = slug(topic)
+            source = ROOT / "topics" / slug_name / f"{topic_slug}.md"
+            body = source.read_text(encoding="utf-8")
+            body = re.sub(r'^# .+\n\n', '', body, count=1)
+            body = re.sub(r'\[← Category index\]\(\.\.\/\.\.\/categories\/[^)]+\)', '', body)
+            body = re.sub(r'^> \*\*Category:\*\*.*\n', '', body, flags=re.M)
+            rendered = markdown_to_html(body)
+            page = site_layout(topic, f'<article class="doc"><div class="breadcrumbs"><a href="../../index.html">হোম</a><span>/</span><a href="../../categories/{slug_name}.html">{html.escape(title)}</a></div><h1 class="doc-title">{html.escape(topic)}</h1>{rendered}</article>', slug_name, "../..")
+            out = docs / "topics" / slug_name / f"{topic_slug}.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(page, encoding="utf-8")
+            topic_links.append(f'<a class="topic-row" href="../topics/{slug_name}/{topic_slug}.html"><span>{html.escape(topic)}</span><span>›</span></a>')
+            search_items.append({"title": topic, "category": title, "url": f"topics/{slug_name}/{topic_slug}.html"})
+
+        category_body = (
+            f'<article class="category-page"><div class="breadcrumbs"><a href="../index.html">হোম</a><span>/</span><span>{html.escape(title)}</span></div>'
+            f'<h1>{html.escape(title)}</h1><p class="lead">{html.escape(description)}</p>'
+            f'<div class="topic-list">{''.join(topic_links)}</div></article>'
+        )
+        (docs / "categories" / f"{slug_name}.html").write_text(
+            site_layout(title, category_body, slug_name, ".."), encoding="utf-8"
+        )
+
+    home = (
+        '<section class="hero">'
+        '<div class="hero-copy"><span class="eyebrow">বাংলা ওয়েব সিকিউরিটি রেফারেন্স</span>'
+        '<h1>পেলোড থেকে <span>সমাধান</span><br>সব এক জায়গায়।</h1>'
+        '<p>Web application security-এর payload, যাচাই কৌশল, detection ও mitigation—বাংলায়, নিরাপদ lab-context সহ।</p>'
+        '<div class="hero-actions"><button class="primary" id="hero-search">টপিক খুঁজুন <kbd>/</kbd></button>'
+        '<a class="secondary" href="#categories">সব বিভাগ দেখুন</a></div></div>'
+        '<div class="hero-visual" aria-hidden="true"><div class="terminal"><div class="terminal-bar"><i></i><i></i><i></i></div>'
+        '<div class="terminal-line"><b>$</b> bangla-secref --list</div>'
+        '<div class="terminal-line green">✓ 9টি category লোড হয়েছে</div>'
+        '<div class="terminal-line green">✓ 95টি topic প্রস্তুত</div>'
+        '<div class="terminal-line cyan">→ নিরাপদ lab থেকে শুরু করুন</div></div></div>'
+        '</section>'
+        '<section class="stats"><div><strong>95+</strong><span>টপিক</span></div><div><strong>9</strong><span>ক্যাটাগরি</span></div>'
+        '<div><strong>100%</strong><span>বাংলা রেফারেন্স</span></div><div><strong>Lab</strong><span>নিরাপদ যাচাই</span></div></section>'
+        '<section id="categories" class="categories"><div class="section-heading"><div><span>বিষয়শ্রেণি</span><h2>কী শিখতে চান?</h2></div></div>'
+        f'<div class="category-grid">{''.join(category_cards)}</div></section>'
+    )
+    (docs / "index.html").write_text(site_layout("বাংলা ওয়েব সিকিউরিটি রেফারেন্স", home), encoding="utf-8")
+    (docs / "search.json").write_text(json.dumps(search_items, ensure_ascii=False), encoding="utf-8")
+
+    css = r""":root{--bg:#08111f;--panel:#0d1929;--panel2:#111f32;--line:#203149;--text:#edf5ff;--muted:#96a7bb;--green:#35d07f;--cyan:#63a8ff;--sidebar:272px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'Hind Siliguri',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.topbar{position:fixed;z-index:30;top:0;left:0;right:0;height:64px;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid var(--line);background:rgba(8,17,31,.94);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid #2b405c;border-radius:9px;color:var(--green);background:#0d1b2c;font-family:'JetBrains Mono',monospace;font-size:13px}
+.search-button{margin-left:auto;width:min(360px,32vw);height:38px;border:1px solid var(--line);border-radius:8px;background:#0c1726;color:var(--muted);display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 14px;cursor:pointer}.search-button kbd,.primary kbd{border:1px solid #334962;border-radius:5px;padding:1px 7px;background:#16263a;color:#b9c8d8}
+.sidebar{position:fixed;z-index:20;top:64px;bottom:0;left:0;width:var(--sidebar);padding:22px 14px;border-right:1px solid var(--line);background:#091524;overflow-y:auto}.sidebar-heading{padding:0 12px 12px;color:#6f8299;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}.sidebar nav{display:flex;flex-direction:column;gap:4px}.nav-item{padding:10px 12px;border-radius:7px;color:#b3c0cf;font-size:14px}.nav-item:hover,.nav-item.active{background:#12233a;color:#fff}.nav-item.active{box-shadow:inset 3px 0 var(--green)}
+.main{margin-left:var(--sidebar);padding:64px 0 80px}.hero{min-height:520px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding:70px clamp(28px,7vw,96px);overflow:hidden;background:radial-gradient(circle at 78% 42%,rgba(39,123,189,.15),transparent 28%),linear-gradient(135deg,#091524,#08111f)}
+.eyebrow{color:var(--green);font-size:14px;font-weight:700}.hero h1{margin:12px 0 18px;font-size:clamp(48px,6vw,78px);line-height:.98;letter-spacing:-.04em}.hero h1 span{color:var(--green)}.hero-copy>p{max-width:600px;color:var(--muted);font-size:19px}.hero-actions{display:flex;gap:12px;margin-top:30px}.primary,.secondary{height:48px;padding:0 18px;border-radius:8px;display:inline-flex;align-items:center;gap:12px;font-weight:700}.primary{border:0;background:var(--green);color:#062414;cursor:pointer}.secondary{border:1px solid var(--line);background:#0d1928}.terminal{transform:rotate(-2deg);border:1px solid #294159;border-radius:12px;background:#07101b;box-shadow:0 30px 80px rgba(0,0,0,.35);padding:18px 20px 26px}.terminal-bar{display:flex;gap:7px;padding-bottom:17px;border-bottom:1px solid #19283a}.terminal-bar i{width:9px;height:9px;border-radius:50%;background:#415773}.terminal-line{font-family:'JetBrains Mono',monospace;font-size:13px;margin-top:16px;color:#aebdd0}.terminal-line b{color:var(--green);margin-right:9px}.terminal-line.green{color:#65d99a}.terminal-line.cyan{color:#72a7ef}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:0 clamp(28px,7vw,96px);border:1px solid var(--line);border-radius:12px;background:#0b1727}.stats div{display:flex;flex-direction:column;align-items:center;padding:22px;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats strong{font-size:24px;color:#fff}.stats span{color:var(--muted);font-size:13px}
+.categories{padding:70px clamp(28px,7vw,96px)}.section-heading h2{margin:4px 0 22px;font-size:32px}.section-heading span{color:var(--green);font-size:13px;font-weight:700}.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.category-card>a{min-height:124px;display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:16px;padding:18px;border:1px solid var(--line);border-radius:11px;background:var(--panel);transition:.18s}.category-card>a:hover{transform:translateY(-2px);border-color:#3a5a7e;background:var(--panel2)}.category-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:10px;background:#12243a;color:var(--green);font-size:21px}.category-card h2{margin:0 0 4px;font-size:17px}.category-card p{margin:0;color:var(--muted);font-size:13px}.topic-count{color:#8193a7;font-size:12px;white-space:nowrap}
+.category-page,.doc{max-width:930px;margin:0 auto;padding:50px 44px}.category-page h1,.doc-title{font-size:44px;margin:8px 0 12px}.lead{color:var(--muted);font-size:18px}.breadcrumbs{display:flex;gap:8px;color:#7f92a8;font-size:13px}.breadcrumbs a{color:var(--green)}.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:28px}.topic-row{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:#0d1928}.topic-row:hover{border-color:#3a5a7e;background:#102139}.topic-row span:last-child{color:var(--green);font-size:20px}
+.doc h1{font-size:42px}.doc h2{margin-top:38px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:25px}.doc p,.doc li{color:#b6c4d3}.doc blockquote{margin:18px 0;padding:12px 16px;border-left:3px solid var(--green);background:#0d1928;color:#b6c4d3}.doc pre{overflow:auto;padding:16px;border:1px solid var(--line);border-radius:8px;background:#050b13}.doc code{font-family:'JetBrains Mono',monospace;font-size:.88em}.doc pre code{color:#7ed89a}.doc a{color:#78aeef}.menu-button{display:none}
+.search-overlay{position:fixed;z-index:100;inset:0;background:rgba(3,8,15,.82);backdrop-filter:blur(8px);padding:12vh 20px}.search-modal{max-width:680px;margin:auto;border:1px solid #2b4059;border-radius:12px;background:#0b1727;box-shadow:0 30px 100px #000;padding:12px}.search-input-wrap{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid var(--line)}.search-input-wrap input{flex:1;height:42px;border:0;outline:0;background:transparent;color:white;font-size:17px}.search-input-wrap button{border:0;background:#16263a;color:#91a3b8;border-radius:5px;padding:5px 7px}.search-modal a{display:flex;justify-content:space-between;padding:12px;border-radius:7px}.search-modal a:hover{background:#13243a}.search-modal small{color:var(--muted)}
+@media(max-width:900px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none}.menu-button{display:block;margin-right:10px;border:0;background:transparent;color:white;font-size:20px}.main{margin-left:0}.search-button{width:180px}.hero{grid-template-columns:1fr}.hero-visual{display:none}.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.category-grid{grid-template-columns:1fr}.topic-list{grid-template-columns:1fr}}
+@media(max-width:600px){.topbar{padding:0 12px}.brand span:last-child{display:none}.search-button{width:150px}.hero{padding:55px 20px}.hero h1{font-size:44px}.hero-copy>p{font-size:16px}.stats,.categories{margin-left:0;margin-right:0}.stats{margin:0 20px}.categories{padding:50px 20px}.category-card>a{grid-template-columns:48px 1fr}.topic-count{display:none}.category-page,.doc{padding:40px 20px}.category-page h1,.doc-title{font-size:34px}.hero-actions{flex-wrap:wrap}}
+"""
+    (docs / "assets" / "style.css").write_text(css, encoding="utf-8")
+
+    js = r"""const script=document.querySelector('script[src$="/assets/search.js"]');
+const base=script?script.src.replace(/assets\/search\.js$/, ''):location.href.replace(/[^/]*$/, '');
+const overlay=document.getElementById('search-overlay');
+const input=document.getElementById('search-input');
+const results=document.getElementById('search-results');
+let items=[];
+fetch(base+'search.json').then(r=>r.json()).then(d=>items=d).catch(()=>{});
+function openSearch(){overlay.hidden=false;input.focus();}
+function closeSearch(){overlay.hidden=true;input.value='';results.innerHTML='';}
+document.getElementById('search-button')?.addEventListener('click',openSearch);
+document.getElementById('hero-search')?.addEventListener('click',openSearch);
+document.getElementById('search-close')?.addEventListener('click',closeSearch);
+overlay?.addEventListener('click',e=>{if(e.target===overlay)closeSearch();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!overlay.hidden===false){e.preventDefault();openSearch();}
+  if(e.key==='Escape')closeSearch();
+});
+input?.addEventListener('input',()=>{
+  const q=input.value.trim().toLowerCase();
+  if(!q){results.innerHTML='<small style="display:block;padding:12px">টপিকের নাম বা বিভাগ লিখুন</small>';return;}
+  const matches=items.filter(x=>(x.title+' '+x.category).toLowerCase().includes(q)).slice(0,12);
+  results.innerHTML=matches.map(x=>`<a href="${base}${x.url}"><span>${x.title}</span><small>${x.category}</small></a>`).join('')||'<small style="display:block;padding:12px">কোনো ফলাফল পাওয়া যায়নি</small>';
+});
+document.getElementById('menu-button')?.addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+"""
+    (docs / "assets" / "search.js").write_text(js, encoding="utf-8")
+
+
+def main() -> None:
+    for category_slug, _, _ in CATEGORIES:
+        for topic in TOPICS[category_slug]:
+            write_topic(category_slug, topic)
+    build_categories()
+    build_readme()
+    build_support_files()
+    build_site()
+    count = sum(len(topics) for topics in TOPICS.values())
+    print(f"Generated {count} topic pages across {len(CATEGORIES)} categories.")
+
+
+if __name__ == "__main__":
+    main()

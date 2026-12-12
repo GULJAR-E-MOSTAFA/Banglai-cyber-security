@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>Server Side Include (SSI) Injection | BanglaSecRef</title>
+  <meta name="description" content="বাংলা ভাষায় ওয়েব অ্যাপ্লিকেশন নিরাপত্তা payload, bypass, detection এবং mitigation reference">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2308111f%22/><text x=%2232%22 y=%2242%22 text-anchor=%22middle%22 font-size=%2228%22 fill=%22%2335d07f%22>BS</text></svg>">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-label="মেনু খুলুন">☰</button>
+    <a class="brand" href="../../index.html"><span class="brand-mark">BS</span><span>BanglaSecRef</span></a>
+    <button class="search-button" id="search-button" aria-label="খুঁজুন">
+      <span>সার্চ করুন</span><kbd>/</kbd>
+    </button>
+  </header>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-heading">বিষয়শ্রেণি</div>
+    <nav><a class="nav-item active" href="../../categories/injection-attacks.html"><span>💉 Injection Attacks</span></a><a class="nav-item" href="../../categories/authentication-access.html"><span>🔐 Authentication & Access Control</span></a><a class="nav-item" href="../../categories/client-side-attacks.html"><span>🖥️ Client-Side Attacks</span></a><a class="nav-item" href="../../categories/server-side-attacks.html"><span>🌐 Server-Side Attacks</span></a><a class="nav-item" href="../../categories/api-data-exposure.html"><span>🔑 API & Data Exposure</span></a><a class="nav-item" href="../../categories/infrastructure-misconfiguration.html"><span>☁️ Infrastructure Misconfiguration</span></a><a class="nav-item" href="../../categories/file-upload-attacks.html"><span>📁 File & Upload Attacks</span></a><a class="nav-item" href="../../categories/methodology-resources.html"><span>🧭 Methodology & Resources</span></a><a class="nav-item" href="../../categories/misc-advanced.html"><span>🧩 Misc / Advanced</span></a></nav>
+  </aside>
+  <main class="main"><article class="doc"><div class="breadcrumbs"><a href="../../index.html">হোম</a><span>/</span><a href="../../categories/injection-attacks.html">💉 Injection Attacks</a></div><h1 class="doc-title">Server Side Include (SSI) Injection</h1><h2>সংক্ষিপ্ত পরিচিতি</h2>
+<p>Server Side Include (SSI) Injection তখন গুরুত্বপূর্ণ হয় যখন application-এর যাচাইকৃত আউটপুট, authorization, parsing বা execution boundary-এর বাইরে data চলে যায়। নিজের lab, staging বা লিখিত অনুমোদিত পরীক্ষায় এই বিষয়টি সীমাবদ্ধ রাখুন।</p>
+<h2>কী পরীক্ষা করবেন</h2>
+<ol>
+<li>স্বাভাবিক বৈধ request baseline সংরক্ষণ করুন।</li>
+<li>একবারে একটি মাত্র inert marker পরিবর্তন করুন।</li>
+<li>response, status, timing, logs এবং side effect তুলনা করুন।</li>
+<li>impact ঠিকভাবে প্রমাণ করুন, অতিরিক্ত data read বা destructive action করবেন না।</li>
+</ol>
+<h2>ন্যূনতম যাচাই উদাহরণ</h2>
+<p>``<code>text</p>
+<p>Baseline marker: ${{7*7}}</p>
+<p>Altered marker:  {{7*7}}</p>
+<p></code>``</p>
+<p><strong>নোট:</strong> template context অনুযায়ী inert arithmetic marker দিয়ে parser execution অনুমান যাচাই করুন।</p>
+<h2>Detection / Review</h2>
+<ul>
+<li>Application এবং edge-log থেকে অনিয়মিত input encoding, repeated requests বা unexpected sink কল correlate করুন।</li>
+<li>প্রাসঙ্গিক parameter, header, session, object ID এবং server-side trace capture করুন।</li>
+<li>Production-impactful action-এর আগে replay বা confirmation দ্বারাই তা যাচাই করুন।</li>
+</ul>
+<h2>Mitigation</h2>
+<ul>
+<li>Server-side allowlist এবং context-aware encoding ব্যবহার করুন।</li>
+<li>Least privilege; parameterized API, query এবং parser configuration প্রয়োগ করুন।</li>
+<li>Sensitive action-এ authorization, CSRF, audit log এবং monitoring বাধ্যতামূলক করুন।</li>
+<li>নিরাপদ default-এ exceptions fail করুন এবং untrusted data সীমায় validation করুন।</li>
+</ul>
+<h2>রিপোর্টে কী লিখবেন</h2>
+<ul>
+<li>সঠিক endpoint বা component</li>
+<li>reproducible request sequence</li>
+<li>baseline এবং একক perubahan</li>
+<li>evidence ও impact</li>
+<li>remediation এবং re-test result</li>
+<li>scope/authorization context</li>
+</ul>
+<h2>নিরাপদ পুনরায় পরীক্ষা</h2>
+<p>পরীক্ষণ শেষে test data সরান, session revoke করুন এবং মূল configuration/feature flag ফিরে আনুন। শুধুমাত্র reproducer বা marker ব্যবহার করুন; production data বা user account দিয়ে পরীক্ষার চেষ্টা করবেন না।</p></article></main>
+  <div class="search-overlay" id="search-overlay" hidden>
+    <div class="search-modal">
+      <div class="search-input-wrap">
+        <span>⌕</span>
+        <input id="search-input" type="search" placeholder="কোনো বিষয় খুঁজুন..." autocomplete="off">
+        <button id="search-close" aria-label="বন্ধ করুন">ESC</button>
+      </div>
+      <div id="search-results"></div>
+    </div>
+  </div>
+</body>
+</html>
