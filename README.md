@@ -136,6 +136,18 @@
 
 প্রতিটি topic-এ আরও রয়েছে **৫০টি inert lab validation vector**—copy-paste করে শুধুমাত্র authorized fixture/lab-এ ব্যবহারযোগ্য।
 
+## 🌐 Live Demo
+
+**GitHub Pages:** https://guljar-e-mostafa.github.io/Banglai-cyber-security/
+
+Pages enable করতে repository-এর **Settings → Pages → Source: GitHub Actions** নির্বাচন করুন।
+
+## ⚙️ GitHub Setup
+
+- GitHub Pages: Settings → Pages → GitHub Actions
+- Project board: name `banglasecref`
+- Repository topics: `bangla`, `cybersecurity`, `web-security`, `payloads`, `cheat-sheet`, `pentest`
+
 ## 🤝 Contribute
 
 নিরাপদ, reproduce করা যায় এমন contribution পাঠাতে `CONTRIBUTING.md` দেখুন।
