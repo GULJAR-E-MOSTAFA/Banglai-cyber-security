@@ -143,6 +143,78 @@ COMMON_TESTS = {
     ),
 }
 
+ACADEMY_PATHS = {
+    "SQL Injection": "sql-injection",
+    "Command Injection": "os-command-injection",
+    "GraphQL Injection": "graphql",
+    "Server Side Template Injection (SSTI)": "server-side-template-injection",
+    "XXE (XML External Entity) Injection": "xxe",
+    "IDOR": "access-control",
+    "Account Takeover": "authentication",
+    "MFA Bypass": "authentication",
+    "Brute Force & Rate Limit Bypass": "authentication",
+    "JWT Attacks": "jwt",
+    "OAuth Misconfiguration": "oauth",
+    "XSS": "cross-site-scripting",
+    "CSP Bypass": "cross-site-scripting/content-security-policy",
+    "CSRF": "csrf",
+    "Clickjacking": "clickjacking",
+    "Prototype Pollution": "prototype-pollution",
+    "Web Cache Deception": "web-cache-deception",
+    "SSRF": "ssrf",
+    "Insecure Deserialization": "deserialization",
+    "Request Smuggling": "request-smuggling",
+    "Race Condition": "race-conditions",
+    "Open Redirect": "redirects",
+    "Web Sockets": "websockets",
+    "CORS Misconfiguration": "cors",
+    "Directory Traversal": "file-path-traversal",
+    "File Inclusion (LFI/RFI)": "file-path-traversal",
+    "Upload Insecure Files": "file-upload",
+}
+
+OWASP_CHEATSHEETS = {
+    "SQL Injection": "SQL_Injection_Prevention_Cheat_Sheet",
+    "XSS": "Cross_Site_Scripting_Prevention_Cheat_Sheet",
+    "CSRF": "Cross-Site_Request_Forgery_Prevention_Cheat_Sheet",
+    "SSRF": "Server_Side_Request_Forgery_Prevention_Cheat_Sheet",
+    "XXE (XML External Entity) Injection": "XML_External_Entity_Prevention_Cheat_Sheet",
+    "Upload Insecure Files": "File_Upload_Cheat_Sheet",
+    "JWT Attacks": "JSON_Web_Token_for_Java_Cheat_Sheet",
+    "OAuth Misconfiguration": "OAuth2_Cheat_Sheet",
+    "GraphQL Injection": "GraphQL_Cheat_Sheet",
+    "Insecure Deserialization": "Deserialization_Cheat_Sheet",
+    "CORS Misconfiguration": "Cross-Origin_Resource_Sharing_%28CORS%29_Cheat_Sheet",
+    "Open Redirect": "Unvalidated_Redirects_and_Forwards_Cheat_Sheet",
+}
+
+
+def topic_reference_links(title: str) -> str:
+    academy_path = ACADEMY_PATHS.get(title)
+    if academy_path:
+        academy_url = f"https://portswigger.net/web-security/{academy_path}"
+        academy_label = "PortSwigger Web Security Academy — topic guide and authorized labs"
+    else:
+        academy_url = "https://portswigger.net/web-security"
+        academy_label = "PortSwigger Web Security Academy — topic index and authorized labs"
+
+    cheat_sheet = OWASP_CHEATSHEETS.get(title)
+    if cheat_sheet:
+        owasp_url = f"https://cheatsheetseries.owasp.org/cheatsheets/{cheat_sheet}.html"
+        owasp_label = "OWASP Cheat Sheet — topic-specific prevention guidance"
+    else:
+        owasp_url = "https://cheatsheetseries.owasp.org/"
+        owasp_label = "OWASP Cheat Sheet Series — defensive guidance"
+
+    return "\n".join(
+        [
+            f"- [{academy_label}]({academy_url})",
+            f"- [{owasp_label}]({owasp_url})",
+            "- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)",
+            "- [MDN Web Docs](https://developer.mozilla.org/)",
+        ]
+    )
+
 
 def slug(title: str) -> str:
     return (
@@ -363,10 +435,7 @@ Altered marker:  {context}
 
 ## References
 
-- [OWASP Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
-- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
-- [PortSwigger Web Security Academy](https://portswigger.net/web-security)
-- [MDN Web Docs](https://developer.mozilla.org/)
+{topic_reference_links(title)}
 
 ## রিপোর্টে কী লিখবেন
 

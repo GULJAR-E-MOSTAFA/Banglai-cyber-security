@@ -82,9 +82,9 @@ Altered marker:  Origin/Referer যাচাই এবং SameSite cookie behavi
 
 ## References
 
-- [OWASP Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
-- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
-- [PortSwigger Web Security Academy](https://portswigger.net/web-security)
+- [PortSwigger Web Security Academy — topic guide and authorized labs](https://portswigger.net/web-security/csrf)
+- [OWASP Cheat Sheet — topic-specific prevention guidance](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
 - [MDN Web Docs](https://developer.mozilla.org/)
 
 ## রিপোর্টে কী লিখবেন

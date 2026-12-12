@@ -82,9 +82,9 @@ Altered marker:  {{7*7}}
 
 ## References
 
-- [OWASP Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
-- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
-- [PortSwigger Web Security Academy](https://portswigger.net/web-security)
+- [PortSwigger Web Security Academy — topic guide and authorized labs](https://portswigger.net/web-security/server-side-template-injection)
+- [OWASP Cheat Sheet Series — defensive guidance](https://cheatsheetseries.owasp.org/)
+- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
 - [MDN Web Docs](https://developer.mozilla.org/)
 
 ## রিপোর্টে কী লিখবেন
