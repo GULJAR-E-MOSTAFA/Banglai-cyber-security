@@ -90,3 +90,122 @@ body{line-height:1.65;background-image:radial-gradient(ellipse at 82% 4%,rgba(22
 .topic-card-category{color:#78a9c9;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.topic-card h2{margin:0;font-size:15px;line-height:1.35}.topic-card-link{color:var(--green);font-size:12px}
 @media(max-width:1100px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.topic-grid{grid-template-columns:1fr}.topic-card>a{min-height:96px}}
+:root{
+  --text:#f4f8ff;
+  --muted:#aebbd0;
+  --body:#cbd6e6;
+  --heading:#ffffff;
+  --green:#47dda0;
+  --cyan:#76b6ff;
+}
+body{
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.main,.doc,.cheatsheet,.cheatsheet-content{
+  color:var(--body);
+}
+.doc-title,.doc h1,.doc h2,.doc h3,
+.category-page h1,.cheatsheet-header h1,
+.topic-card h2,.index-section-heading h2{
+  color:var(--heading);
+}
+.doc h1{font-size:44px;line-height:1.25}
+.doc h2{
+  color:#eaf7ff;
+  font-size:27px;
+  line-height:1.35;
+  border-bottom-color:#31506b;
+}
+.doc h3{
+  color:#8fc4ff;
+  font-size:20px;
+  line-height:1.45;
+}
+.doc p,.doc li,.cheatsheet-content p,.cheatsheet-content li{
+  color:var(--body);
+  font-size:16px;
+  line-height:1.9;
+}
+.doc strong,.cheatsheet-content strong{
+  color:#f7fbff;
+  font-weight:700;
+}
+.doc blockquote{
+  color:#d4e1ef;
+  border-left-color:var(--green);
+  background:linear-gradient(90deg,rgba(71,221,160,.10),rgba(13,25,40,.86));
+}
+.doc a,.cheatsheet-content a{
+  color:#82baff;
+  text-decoration:underline;
+  text-decoration-color:rgba(130,186,255,.5);
+  text-underline-offset:4px;
+}
+.doc a:hover,.cheatsheet-content a:hover{
+  color:#aad1ff;
+  text-decoration-color:#aad1ff;
+}
+.doc code{
+  color:#9ce9bd;
+  background:rgba(8,17,31,.72);
+  border-radius:4px;
+  padding:.12em .32em;
+}
+.doc pre{
+  background:#050c16;
+  border:1px solid #29445f;
+  box-shadow:0 12px 30px rgba(0,0,0,.22);
+}
+.doc pre code{
+  color:#d0f1df;
+  background:transparent;
+  padding:0;
+  line-height:1.75;
+}
+.breadcrumbs,.lead,.hero-copy>p,.cheatsheet-header p{
+  color:var(--muted);
+}
+.topic-card-category,.item-index,.on-this-page strong{
+  color:#78c2d8;
+}
+.topic-card h2{
+  color:#f1f6ff;
+}
+.topic-card-link,.item-arrow{
+  color:#63e5a9;
+  font-weight:700;
+}
+.cheat-table th{
+  color:#f4f8ff;
+  background:#15304a;
+  font-weight:700;
+}
+.cheat-table td{
+  color:#cad6e5;
+  background:#0b1726;
+}
+.cheat-table tbody tr:nth-child(even) td{
+  background:#0e1d2e;
+}
+.checklist li{
+  color:#d2ddeb;
+}
+.callout{
+  color:#d5e5ef;
+  background:linear-gradient(90deg,rgba(71,221,160,.12),rgba(13,25,40,.88));
+}
+.callout strong{
+  color:#71e7b3;
+}
+.search-modal a span{
+  color:#edf5ff;
+}
+.search-modal small{
+  color:#b1bed0;
+}
+::selection{
+  color:#08111f;
+  background:#75dda8;
+}
