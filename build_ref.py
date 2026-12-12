@@ -536,6 +536,11 @@ def build_readme() -> None:
         "",
         "- [x] [Attack Surface Analysis](attack-surface-analysis.md) — OWASP-style Bangla analysis guide",
         "",
+        "## 🗺️ Cheat Sheet Index",
+        "",
+        "- [সব 95টি Cheat Sheet দেখুন](docs/cheatsheets/index.html)",
+        "- [Attack Surface Analysis](docs/cheatsheets/attack-surface-analysis.html)",
+        "",
         "## ✅ Progress",
         "",
         "![Progress](https://img.shields.io/badge/Progress-95%2F95%20Topics-brightgreen?style=for-the-badge)",
@@ -586,6 +591,58 @@ def build_categories() -> None:
             "",
         ]
         (category_folder / f"{category_slug}.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def build_cheatsheet_index() -> None:
+    docs = ROOT / "docs"
+    output_dir = docs / "cheatsheets"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    category_sections = []
+    toc_items = []
+    for slug_name, category_title, description in CATEGORIES:
+        category_id = slug_name
+        toc_items.append(
+            f'<a href="#{category_id}">{html.escape(category_title)}</a>'
+        )
+        topic_rows = []
+        for topic in TOPICS[slug_name]:
+            topic_slug = slug(topic)
+            topic_rows.append(
+                '<div class="cheatsheet-list-item">'
+                f'<a href="../topics/{slug_name}/{topic_slug}.html">'
+                f'<span class="item-index">Cheat Sheet</span>'
+                f'<strong>{html.escape(topic)}</strong>'
+                '<span class="item-arrow">Read guide →</span>'
+                '</a></div>'
+            )
+        category_sections.append(
+            f'<section id="{category_id}" class="cheatsheet-index-section">'
+            f'<div class="index-section-heading"><span>{len(TOPICS[slug_name]):02d}টি topic</span>'
+            f'<h2>{html.escape(category_title)}</h2><p>{html.escape(description)}</p></div>'
+            f'<div class="cheatsheet-list">{"".join(topic_rows)}</div></section>'
+        )
+
+    content = (
+        '<article class="doc cheatsheet cheatsheet-index">'
+        '<div class="breadcrumbs"><a href="../index.html">হোম</a><span>/</span><span>Cheat Sheets</span></div>'
+        '<div class="cheatsheet-header">'
+        '<span class="eyebrow">Complete Collection</span>'
+        '<h1 class="doc-title">BanglaSecRef Cheat Sheets</h1>'
+        '<p>সব 95টি security topic—OWASP-style Bengali reference হিসেবে category ও serial অনুযায়ী সাজানো। প্রতিটি topic-এর Tools, Methodology, Payload Examples, Labs, Detection ও Mitigation আলাদা পেজে আছে।</p>'
+        '</div>'
+        '<div class="cheatsheet-layout">'
+        '<aside class="on-this-page cheatsheet-toc">'
+        '<strong>Categories</strong>'
+        f'{"".join(toc_items)}'
+        '</aside>'
+        f'<div class="cheatsheet-content index-content>{"".join(category_sections)}</div>'
+        '</div></article>'
+    )
+    (output_dir / "index.html").write_text(
+        site_layout("BanglaSecRef Cheat Sheets", content, "", ".."),
+        encoding="utf-8",
+    )
 
 
 def build_attack_surface_cheatsheet() -> None:
@@ -859,6 +916,10 @@ def markdown_to_html(text: str) -> str:
 def site_layout(title: str, content: str, current_slug: str = "", prefix: str = ".") -> str:
     nav = []
     nav.append(
+        f'<a class="nav-item cheatsheet-nav" href="{prefix}/cheatsheets/index.html">'
+        f'<span>📚 সব Cheat Sheets</span></a>'
+    )
+    nav.append(
         f'<a class="nav-item cheatsheet-nav" href="{prefix}/cheatsheets/attack-surface-analysis.html">'
         f'<span>🗺️ Attack Surface Analysis</span></a>'
     )
@@ -958,6 +1019,7 @@ def build_site() -> None:
         '<h1>পেলোড থেকে <span>সমাধান</span><br>সব এক জায়গায়।</h1>'
         '<p>Web application security-এর payload, যাচাই কৌশল, detection ও mitigation—বাংলায়, নিরাপদ lab-context সহ।</p>'
         '<div class="hero-actions"><button class="primary" id="hero-search">টপিক খুঁজুন <kbd>/</kbd></button>'
+        '<a class="secondary" href="cheatsheets/index.html">সব Cheat Sheets</a>'
         '<a class="secondary" href="#categories">সব বিভাগ দেখুন</a></div></div>'
         '<div class="hero-visual" aria-hidden="true"><div class="terminal"><div class="terminal-bar"><i></i><i></i><i></i></div>'
         '<div class="terminal-line"><b>$</b> bangla-secref --list</div>'
@@ -1048,6 +1110,17 @@ body{line-height:1.65;background-image:radial-gradient(ellipse at 82% 4%,rgba(22
 .checklist input{accent-color:var(--green)}
 @media(max-width:900px){.cheatsheet-layout{grid-template-columns:1fr}.on-this-page{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-right:0;border-bottom:1px solid var(--line);padding:0 0 14px}.on-this-page strong{grid-column:1/-1}.cheatsheet{padding:40px 24px}}
 @media(max-width:600px){.cheatsheet-layout{gap:22px}.on-this-page{grid-template-columns:1fr}.cheat-table{display:block;overflow-x:auto;white-space:nowrap}.cheatsheet-header p{font-size:16px}}
+.cheatsheet-index{max-width:1180px}.cheatsheet-index .cheatsheet-layout{grid-template-columns:210px minmax(0,840px)}
+.cheatsheet-toc{max-height:calc(100vh - 112px);overflow-y:auto}.cheatsheet-toc a{padding:3px 0;border-bottom:1px solid transparent}.cheatsheet-toc a:hover{border-bottom-color:rgba(53,208,127,.25)}
+.index-content{min-width:0}.cheatsheet-index-section{scroll-margin-top:84px;margin-bottom:58px!important}
+.index-section-heading{padding:15px 18px;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;background:linear-gradient(90deg,rgba(53,208,127,.06),rgba(13,25,40,.45))}
+.index-section-heading span{color:var(--green);font-size:12px;font-weight:700}.index-section-heading h2{margin:3px 0 2px;border:0;padding:0}.index-section-heading p{margin:0;color:var(--muted)}
+.cheatsheet-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.cheatsheet-list-item>a{min-height:72px;display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#0d1928;transition:.16s}
+.cheatsheet-list-item>a:hover{transform:translateY(-2px);border-color:rgba(83,208,150,.45);background:#102139}
+.item-index{color:#78a5ca;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.cheatsheet-list-item strong{font-size:14px}.item-arrow{color:var(--green);font-size:12px}
+@media(max-width:900px){.cheatsheet-index .cheatsheet-layout{grid-template-columns:1fr}.cheatsheet-toc{max-height:none}.cheatsheet-list{grid-template-columns:1fr}}
+@media(max-width:600px){.cheatsheet-list-item>a{grid-template-columns:1fr auto}.item-index{display:none}}
 """
     (docs / "assets" / "style.css").write_text(css, encoding="utf-8")
 
@@ -1087,6 +1160,7 @@ def main() -> None:
     build_readme()
     build_support_files()
     build_attack_surface_cheatsheet()
+    build_cheatsheet_index()
     build_site()
     count = sum(len(topics) for topics in TOPICS.values())
     print(f"Generated {count} topic pages across {len(CATEGORIES)} categories.")

@@ -73,3 +73,14 @@ body{line-height:1.65;background-image:radial-gradient(ellipse at 82% 4%,rgba(22
 .checklist input{accent-color:var(--green)}
 @media(max-width:900px){.cheatsheet-layout{grid-template-columns:1fr}.on-this-page{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-right:0;border-bottom:1px solid var(--line);padding:0 0 14px}.on-this-page strong{grid-column:1/-1}.cheatsheet{padding:40px 24px}}
 @media(max-width:600px){.cheatsheet-layout{gap:22px}.on-this-page{grid-template-columns:1fr}.cheat-table{display:block;overflow-x:auto;white-space:nowrap}.cheatsheet-header p{font-size:16px}}
+.cheatsheet-index{max-width:1180px}.cheatsheet-index .cheatsheet-layout{grid-template-columns:210px minmax(0,840px)}
+.cheatsheet-toc{max-height:calc(100vh - 112px);overflow-y:auto}.cheatsheet-toc a{padding:3px 0;border-bottom:1px solid transparent}.cheatsheet-toc a:hover{border-bottom-color:rgba(53,208,127,.25)}
+.index-content{min-width:0}.cheatsheet-index-section{scroll-margin-top:84px;margin-bottom:58px!important}
+.index-section-heading{padding:15px 18px;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;background:linear-gradient(90deg,rgba(53,208,127,.06),rgba(13,25,40,.45))}
+.index-section-heading span{color:var(--green);font-size:12px;font-weight:700}.index-section-heading h2{margin:3px 0 2px;border:0;padding:0}.index-section-heading p{margin:0;color:var(--muted)}
+.cheatsheet-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.cheatsheet-list-item>a{min-height:72px;display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#0d1928;transition:.16s}
+.cheatsheet-list-item>a:hover{transform:translateY(-2px);border-color:rgba(83,208,150,.45);background:#102139}
+.item-index{color:#78a5ca;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.cheatsheet-list-item strong{font-size:14px}.item-arrow{color:var(--green);font-size:12px}
+@media(max-width:900px){.cheatsheet-index .cheatsheet-layout{grid-template-columns:1fr}.cheatsheet-toc{max-height:none}.cheatsheet-list{grid-template-columns:1fr}}
+@media(max-width:600px){.cheatsheet-list-item>a{grid-template-columns:1fr auto}.item-index{display:none}}
