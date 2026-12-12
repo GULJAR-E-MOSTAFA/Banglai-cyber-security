@@ -302,6 +302,122 @@ def safe_lab_payloads(category_slug: str, title: str) -> list[str]:
     return payloads[:50]
 
 
+def tool_usage_steps(category_slug: str, title: str) -> str:
+    category_commands = {
+        "injection-attacks": (
+            "OWASP ZAP/Burp proxy চালু করুন",
+            'curl -i --get --data-urlencode "q=bsref-inert-marker" "http://lab.example/search"',
+            "Proxy থেকে শুধু `/search?q=...` request-টি Repeater-এ পাঠান",
+            "একটি marker পাঠানোর পরে response/status/log compare করুন",
+        ),
+        "authentication-access": (
+            "Disposable account ও local/auth lab চালু করুন",
+            'curl -i -H "Authorization: Bearer LAB_TOKEN" "http://lab.example/api/profile"',
+            "Burp Repeater/Postman-এ একই request ও একটি benign second account ব্যবহার করুন",
+            "401/403, role, expiry এবং object ownership compare করুন",
+        ),
+        "client-side-attacks": (
+            "Browser DevTools এবং local Playwright lab চালু করুন",
+            'python3 -m http.server 8000',
+            'node -e "const {chromium}=require(\'playwright\'); (async()=>{const b=await chromium.launch({headless:true}); const p=await b.newPage(); await p.goto(\'http://127.0.0.1:8000\'); console.log(await p.title()); await b.close();})();"',
+            "DevTools → Network/Console/Application থেকে marker ও DOM state verify করুন",
+        ),
+        "server-side-attacks": (
+            "Local vulnerable service বা reverse-proxy lab চালু করুন",
+            'curl -i --get --data-urlencode "target=http://127.0.0.1:8080/marker" "http://lab.example/forward"',
+            "Burp Repeater-এ request, body এবং timing পৃথক করে পাঠান",
+            "Application, proxy এবং loopback log correlate করুন",
+        ),
+        "api-data-exposure": (
+            "Local API এবং Proxy/Postman configuration প্রস্তুত করুন",
+            'curl -s "http://lab.example/api/v1/users/me" | jq .',
+            "Burp Repeater-এ parameter ও method বেছে এক সময় একটি marker দিন",
+            "response key, hidden field এবং normalization compare করুন",
+        ),
+        "infrastructure-misconfiguration": (
+            "শুধু নিজের lab domain/IP-এর inventory প্রস্তুত করুন",
+            'curl -I "http://lab.example/"',
+            'dig lab.example +noall +answer',
+            "Burp/Browser DevTools থেকে headers, CORS ও redirect chain verify করুন",
+        ),
+        "file-upload-attacks": (
+            "সকল test file `/tmp/banglasecref-lab/`-এ রাখা হবে",
+            'mkdir -p /tmp/banglasecref-lab && printf "LAB_INERT_MARKER" > /tmp/banglasecref-lab/test.txt',
+            'file /tmp/banglasecref-lab/test.txt',
+            'curl -F "file=@/tmp/banglasecref-lab/test.txt" "http://lab.example/upload"',
+        ),
+        "methodology-resources": (
+            "Written scope-এর ভিতরে শুধু lab hostname/IP লিখুন",
+            'nmap -sV -p 80,443 lab.example',
+            'ffuf -u "http://lab.example/FUZZ" -w /usr/share/wordlists/dirb/common.txt -mc 200,204,301,302',
+            "Burp/ffuf result-কে application log এবং route inventory-এর সঙ্গে মিলান",
+        ),
+        "misc-advanced": (
+            "Source, deployment এবং lab fixture সংগ্রহ করুন",
+            'git grep -n "LAB_INERT_MARKER" .',
+            "Browser/CLI বা local static analyzer দিয়ে একটি marker trace করুন",
+            "Evidence, scope এবং remediation লিখে temporary artifact সরান",
+        ),
+    }
+
+    first, command, proxy_step, verify_step = category_commands[category_slug]
+    tool_name = {
+        "injection-attacks": "Burp Suite + OWASP ZAP",
+        "authentication-access": "Burp Suite + Postman",
+        "client-side-attacks": "Browser DevTools + Playwright",
+        "server-side-attacks": "Burp Suite + curl",
+        "api-data-exposure": "Postman + jq",
+        "infrastructure-misconfiguration": "curl + dig + Browser DevTools",
+        "file-upload-attacks": "Burp Suite + file/exiftool",
+        "methodology-resources": "nmap + ffuf + Burp Suite",
+        "misc-advanced": "CLI + static analyzer",
+    }[category_slug]
+
+    return f"""## Tools কীভাবে ব্যবহার করবেন
+
+### ১. Tool ও Lab প্রস্তুত
+
+- Primary tool: **{tool_name}**
+- **{first}**
+- `lab.example` ও `127.0.0.1`—শুধু local/self-hosted lab অনুমোদিত।
+- পরীক্ষার আগে scope, account, endpoint এবং cleanup location লিখে রাখুন।
+
+### ২. Baseline সংগ্রহ
+
+```bash
+curl -i "http://lab.example/"
+```
+
+Baseline-এ status code, `Content-Type`, `Set-Cookie`, headers, response length এবং application log সংরক্ষণ করুন। কোনো একক request পরিবর্তন করার আগে এই ফলাফল রেখে দিন।
+
+### ৩. Topic-নির্দিষ্ট কমান্ড
+
+```bash
+{command}
+```
+
+**পরের ধাপ:** {proxy_step}।
+
+### ৪. Proxy বা Browser দিয়ে Re-test
+
+- Burp বা ZAP proxy browser-এর traffic-এর মাধ্যমে চালান।
+- Request-এর একটিই field/parameter পরিবর্তন করুন।
+- Response, redirect, timing ও side effect রেকর্ড করুন।
+- `{title}`-এর জন্য inert marker হিসাবে একাধিক 50-vector section ব্যবহার করুন।
+
+### ৫. Evidence ও Cleanup
+
+```bash
+{verify_step}
+rm -rf /tmp/banglasecref-lab
+```
+
+- অন্য কোনো target, user বা data স্পর্শ না করে ফলাফল সংরক্ষণ করুন।
+- Temporary proxy history, test account, lab files এবং session token সরান।
+- `curl`, `nmap`, `ffuf` বা অন্য scanner চালানো আগেও target-টির written authorization নিশ্চিত করুন।
+"""
+
+
 def write_topic(category_slug: str, title: str) -> None:
     folder = ROOT / "topics" / category_slug
     folder.mkdir(parents=True, exist_ok=True)
@@ -425,6 +541,8 @@ Ligature বা font fallback ব্যবহার করে কোনো rende
 - `curl` বা equivalent HTTP client
 - Browser Developer Tools
 - Local disposable lab/staging environment
+
+{tool_usage_steps(category_slug, title)}
 
 ## Methodology
 

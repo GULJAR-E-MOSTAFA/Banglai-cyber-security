@@ -38,6 +38,41 @@
 <li>Browser Developer Tools</li>
 <li>Local disposable lab/staging environment</li>
 </ul>
+<h2>Tools কীভাবে ব্যবহার করবেন</h2>
+<p><h3>১. Tool ও Lab প্রস্তুত</h3></p>
+<ul>
+<li>Primary tool: <strong>nmap + ffuf + Burp Suite</strong></li>
+<li><strong>Written scope-এর ভিতরে শুধু lab hostname/IP লিখুন</strong></li>
+<li><code>lab.example</code> ও <code>127.0.0.1</code>—শুধু local/self-hosted lab অনুমোদিত।</li>
+<li>পরীক্ষার আগে scope, account, endpoint এবং cleanup location লিখে রাখুন।</li>
+</ul>
+<p><h3>২. Baseline সংগ্রহ</h3></p>
+<p>``<code>bash</p>
+<p>curl -i "http://lab.example/"</p>
+<p></code>`<code></p>
+<p>Baseline-এ status code, </code>Content-Type<code>, </code>Set-Cookie<code>, headers, response length এবং application log সংরক্ষণ করুন। কোনো একক request পরিবর্তন করার আগে এই ফলাফল রেখে দিন।</p>
+<p><h3>৩. Topic-নির্দিষ্ট কমান্ড</h3></p>
+<p></code>`<code>bash</p>
+<p>nmap -sV -p 80,443 lab.example</p>
+<p></code>`<code></p>
+<p><strong>পরের ধাপ:</strong> ffuf -u "http://lab.example/FUZZ" -w /usr/share/wordlists/dirb/common.txt -mc 200,204,301,302।</p>
+<p><h3>৪. Proxy বা Browser দিয়ে Re-test</h3></p>
+<ul>
+<li>Burp বা ZAP proxy browser-এর traffic-এর মাধ্যমে চালান।</li>
+<li>Request-এর একটিই field/parameter পরিবর্তন করুন।</li>
+<li>Response, redirect, timing ও side effect রেকর্ড করুন।</li>
+<li></code>Linux Evasion / Persistence / Privilege Escalation<code>-এর জন্য inert marker হিসাবে একাধিক 50-vector section ব্যবহার করুন।</li>
+</ul>
+<p><h3>৫. Evidence ও Cleanup</h3></p>
+<p></code>`<code>bash</p>
+<p>Burp/ffuf result-কে application log এবং route inventory-এর সঙ্গে মিলান</p>
+<p>rm -rf /tmp/banglasecref-lab</p>
+<p></code>`<code></p>
+<ul>
+<li>অন্য কোনো target, user বা data স্পর্শ না করে ফলাফল সংরক্ষণ করুন।</li>
+<li>Temporary proxy history, test account, lab files এবং session token সরান।</li>
+<li></code>curl<code>, </code>nmap<code>, </code>ffuf<code> বা অন্য scanner চালানো আগেও target-টির written authorization নিশ্চিত করুন।</li>
+</ul>
 <h2>Methodology</h2>
 <ol>
 <li><strong>Scope ও Authorization:</strong> target, test window, account, data ও destructive-action সীমা লিখিতভাবে নিশ্চিত করুন।</li>
@@ -50,7 +85,7 @@
 </ol>
 <h2>Payload Examples</h2>
 <p>নিচের payloadগুলো inert/reproducible lab marker হিসেবে ব্যবহার করুন। Production বা third-party service-এর বিরুদ্ধে run করবেন না।</p>
-<p>``<code>text</p>
+<p></code>`<code>text</p>
 <p>Baseline marker: test-marker</p>
 <p>Altered marker:  baseline-vs-altered-request</p>
 <p></code>`<code></p>

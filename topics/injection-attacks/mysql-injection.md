@@ -20,6 +20,50 @@ MySQL Injection তখন গুরুত্বপূর্ণ হয় যখ�
 - Browser Developer Tools
 - Local disposable lab/staging environment
 
+## Tools কীভাবে ব্যবহার করবেন
+
+### ১. Tool ও Lab প্রস্তুত
+
+- Primary tool: **Burp Suite + OWASP ZAP**
+- **OWASP ZAP/Burp proxy চালু করুন**
+- `lab.example` ও `127.0.0.1`—শুধু local/self-hosted lab অনুমোদিত।
+- পরীক্ষার আগে scope, account, endpoint এবং cleanup location লিখে রাখুন।
+
+### ২. Baseline সংগ্রহ
+
+```bash
+curl -i "http://lab.example/"
+```
+
+Baseline-এ status code, `Content-Type`, `Set-Cookie`, headers, response length এবং application log সংরক্ষণ করুন। কোনো একক request পরিবর্তন করার আগে এই ফলাফল রেখে দিন।
+
+### ৩. Topic-নির্দিষ্ট কমান্ড
+
+```bash
+curl -i --get --data-urlencode "q=bsref-inert-marker" "http://lab.example/search"
+```
+
+**পরের ধাপ:** Proxy থেকে শুধু `/search?q=...` request-টি Repeater-এ পাঠান।
+
+### ৪. Proxy বা Browser দিয়ে Re-test
+
+- Burp বা ZAP proxy browser-এর traffic-এর মাধ্যমে চালান।
+- Request-এর একটিই field/parameter পরিবর্তন করুন।
+- Response, redirect, timing ও side effect রেকর্ড করুন।
+- `MySQL Injection`-এর জন্য inert marker হিসাবে একাধিক 50-vector section ব্যবহার করুন।
+
+### ৫. Evidence ও Cleanup
+
+```bash
+একটি marker পাঠানোর পরে response/status/log compare করুন
+rm -rf /tmp/banglasecref-lab
+```
+
+- অন্য কোনো target, user বা data স্পর্শ না করে ফলাফল সংরক্ষণ করুন।
+- Temporary proxy history, test account, lab files এবং session token সরান।
+- `curl`, `nmap`, `ffuf` বা অন্য scanner চালানো আগেও target-টির written authorization নিশ্চিত করুন।
+
+
 ## Methodology
 
 1. **Scope ও Authorization:** target, test window, account, data ও destructive-action সীমা লিখিতভাবে নিশ্চিত করুন।
