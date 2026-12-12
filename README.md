@@ -22,6 +22,10 @@
 - [x] [🧭 Methodology & Resources](categories/methodology-resources.md) — নিরাপদ testing workflow, enumeration এবং vulnerability reporting
 - [x] [🧩 Misc / Advanced](categories/misc-advanced.md) — উন্নত এবং ক্রস-কাটিং বিষয়
 
+## 🗺️ Cheat Sheets
+
+- [x] [Attack Surface Analysis](attack-surface-analysis.md) — OWASP-style Bangla analysis guide
+
 ## ✅ Progress
 
 ![Progress](https://img.shields.io/badge/Progress-95%2F95%20Topics-brightgreen?style=for-the-badge)

@@ -532,6 +532,10 @@ def build_readme() -> None:
         lines.append(f"- [x] [{title}](categories/{slug_name}.md) — {description}")
     lines += [
         "",
+        "## 🗺️ Cheat Sheets",
+        "",
+        "- [x] [Attack Surface Analysis](attack-surface-analysis.md) — OWASP-style Bangla analysis guide",
+        "",
         "## ✅ Progress",
         "",
         "![Progress](https://img.shields.io/badge/Progress-95%2F95%20Topics-brightgreen?style=for-the-badge)",
@@ -582,6 +586,155 @@ def build_categories() -> None:
             "",
         ]
         (category_folder / f"{category_slug}.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def build_attack_surface_cheatsheet() -> None:
+    docs = ROOT / "docs"
+    output_dir = docs / "cheatsheets"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    title = "Attack Surface Analysis Cheat Sheet"
+    content = r"""
+<article class="doc cheatsheet">
+  <div class="breadcrumbs"><a href="../index.html">হোম</a><span>/</span><span>Cheat Sheets</span></div>
+  <div class="cheatsheet-header">
+    <span class="eyebrow">BanglaSecRef Cheat Sheet</span>
+    <h1 class="doc-title">অ্যাটাক সারফেস এনালাইসিস</h1>
+    <p>Application-এর বাহ্যিক ও অভ্যন্তরীণ attack surface ম্যাপ করা, পরিবর্তন ট্র্যাক করা এবং প্রতিরক্ষা priority নির্ধারণের টেকনিক্যাল checklist।</p>
+  </div>
+
+  <div class="cheatsheet-layout">
+    <aside class="on-this-page">
+      <strong>এই পেজে</strong>
+      <a href="#summary">Summary</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#entry-points">Entry Points</a>
+      <a href="#data-flows">Data Flow Analysis</a>
+      <a href="#checklist">Attack Surface Checklist</a>
+      <a href="#tools">Tools</a>
+      <a href="#lab">Lab Notes</a>
+      <a href="#references">References</a>
+    </aside>
+    <div class="cheatsheet-content">
+      <section id="summary">
+        <h2>Summary</h2>
+        <p>অ্যাটাক সারফেস হলো application-এর নিরাপত্তা সীমার ভেতরে untrusted input গ্রহণ, secret/process ব্যবহার, privileged action সম্পাদন বা external service-এ যোগাযোগ করার সব পথ। সারফেস যত ছোট এবং পরিচিত, ঝুঁকি ধরার ও প্রতিরোধ করার সুযোগ তত ভালো।</p>
+        <div class="callout"><strong>লক্ষ্য:</strong> একবারে exploit করা নয়; endpoint, component, trust boundary, privilege এবং data exposure চিহ্নিত করা।</div>
+      </section>
+
+      <section id="methodology">
+        <h2>Methodology</h2>
+        <ol>
+          <li><strong>Assets চিহ্নিত করুন:</strong> domain, API, service, database, secrets, queue এবং admin interface।</li>
+          <li><strong>Entry points সংগ্রহ করুন:</strong> HTTP route, GraphQL operation, WebSocket, message queue, upload, callback এবং scheduled job।</li>
+          <li><strong>Trust boundaries আঁকুন:</strong> browser→gateway, gateway→service, service→database এবং service→cloud API।</li>
+          <li><strong>Data sensitivity নিন:</strong> public, internal, confidential ও regulated data আলাদা করুন।</li>
+          <li><strong>Privilege map করুন:</strong> anonymous, authenticated, administrator এবং service account-এর ক্ষমতা।</li>
+          <li><strong>Change tracking করুন:</strong> নতুন route, dependency, port, secret, account বা third-party integration যুক্ত হলে নতুন surface তালিকায় রাখুন।</li>
+        </ol>
+      </section>
+
+      <section id="entry-points">
+        <h2>Entry Points</h2>
+        <table class="cheat-table">
+          <thead><tr><th>Entry point</th><th>যা পরীক্ষা করবেন</th><th>সর্বনিম্ন প্রমাণ</th></tr></thead>
+          <tbody>
+            <tr><td>HTTP endpoints</td><td>routes, methods, params, headers, cookies</td><td>route inventory ও authorization matrix</td></tr>
+            <tr><td>File upload</td><td>size, MIME, extension, storage, execution</td><td>synthetic inert file</td></tr>
+            <tr><td>WebSockets</td><td>origin, auth, message schema, rate limit</td><td>lab account + local server</td></tr>
+            <tr><td>External callbacks</td><td>URL validation, redirect, SSRF, replay</td><td>controlled callback collector</td></tr>
+            <tr><td>Admin interfaces</td><td>exposure, MFA, network allowlist, IP filtering</td><td>access policy result</td></tr>
+            <tr><td>Jobs &amp; queues</td><td>trigger, tenant ID, signing, replay</td><td>synthetic queue event</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="data-flows">
+        <h2>Data Flow Analysis</h2>
+        <p>প্রত্যেকটি untrusted input-এর জন্য <strong>source → validation → transformation → sink → side effect</strong> trace করুন। Secret, credentials এবং sensitive response token যেন নতুন log বা external sink-এ পড়ছে কি না দেখে নিন।</p>
+        <pre><code>source: HTTP parameter
+  ↓
+validation: type/length/allowlist
+  ↓
+transformation: decode/normalize/parse
+  ↓
+sink: SQL/template/filesystem/network
+  ↓
+side effect: read/write/forward/log/alert</code></pre>
+      </section>
+
+      <section id="checklist">
+        <h2>Attack Surface Checklist</h2>
+        <ul class="checklist">
+          <li><input type="checkbox"> সব public ও private route inventory আছে</li>
+          <li><input type="checkbox"> প্রতিটি route-এর HTTP method ও required role আছে</li>
+          <li><input type="checkbox"> Admin/debug/management interface internet-exposed নয়</li>
+          <li><input type="checkbox"> Upload ও callback-এর allowlist রয়েছে</li>
+          <li><input type="checkbox"> Secrets source control, logs ও browser bundle-এ নেই</li>
+          <li><input type="checkbox"> Third-party integrations ও webhooks inventoried</li>
+          <li><input type="checkbox"> Object ID ও tenant isolation geprüft</li>
+          <li><input type="checkbox"> Dependency, container ও cloud permissions documented</li>
+          <li><input type="checkbox"> New feature/route-এ threat review বাধ্যতামূলক</li>
+        </ul>
+      </section>
+
+      <section id="tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><strong>Route discovery:</strong> Browser DevTools, Burp Suite, OWASP ZAP</li>
+          <li><strong>Inventory:</strong> architecture diagram, OpenAPI/GraphQL schema, gateway logs</li>
+          <li><strong>Network:</strong> <code>curl</code>, <code>dig</code>, <code>nmap</code>—শুধু authorized lab/environment</li>
+          <li><strong>Monitoring:</strong> application logs, SIEM, reverse-proxy access logs</li>
+          <li><strong>Cloud:</strong> provider IAM inventory এবং asset inventory export</li>
+        </ul>
+      </section>
+
+      <section id="lab">
+        <h2>Lab Notes</h2>
+        <p>নিজস্ব বা authorized lab-এ ডায়াগ্রাম-চালিত asset inventory তৈরি করুন। Synthetic tenant, fake secret ও disposable account ব্যবহার করুন। কোনো live credential, customer data বা production callback ব্যবহার করবেন না।</p>
+        <pre><code># উদাহরণ: শুধু authorized lab-এর জন্য
+curl -I https://lab.example/
+curl -s https://lab.example/openapi.json | jq '.paths | keys[]'</code></pre>
+      </section>
+
+      <section id="references">
+        <h2>References</h2>
+        <ul>
+          <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html">OWASP Attack Surface Analysis Cheat Sheet</a></li>
+          <li><a href="https://owasp.org/www-project-threat-modeling/">OWASP Threat Modeling</a></li>
+          <li><a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP Web Security Testing Guide</a></li>
+          <li><a href="https://cheatsheetseries.owasp.org/">OWASP Cheat Sheet Series</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</article>
+"""
+    (output_dir / "attack-surface-analysis.html").write_text(
+        site_layout(title, content, "", ".."),
+        encoding="utf-8",
+    )
+
+    markdown = r"""# Attack Surface Analysis Cheat Sheet
+
+## Summary
+
+অ্যাটাক সারফেস হলো application-এর external ও internal trust boundary-তে untrusted input গ্রহণ, privilege ব্যবহার বা sensitive data প্রক্রিয়াকরণের সব পথ।
+
+## Methodology
+
+1. assets এবং entry points inventory করুন
+2. trust boundaries এবং data flow map করুন
+3. privilege ও sensitivity level নির্ধারণ করুন
+4. third-party integration ও change tracking লিখুন
+5. smallest fix priority থেকে remediation করুন
+
+## References
+
+- [OWASP Attack Surface Analysis Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html)
+- [OWASP Threat Modeling](https://owasp.org/www-project-threat-modeling/)
+"""
+    (ROOT / "attack-surface-analysis.md").write_text(markdown, encoding="utf-8")
 
 
 def build_support_files() -> None:
@@ -705,6 +858,10 @@ def markdown_to_html(text: str) -> str:
 
 def site_layout(title: str, content: str, current_slug: str = "", prefix: str = ".") -> str:
     nav = []
+    nav.append(
+        f'<a class="nav-item cheatsheet-nav" href="{prefix}/cheatsheets/attack-surface-analysis.html">'
+        f'<span>🗺️ Attack Surface Analysis</span></a>'
+    )
     for slug_name, category_title, _ in CATEGORIES:
         active = " active" if slug_name == current_slug else ""
         nav.append(
@@ -872,6 +1029,25 @@ body{line-height:1.65;background-image:radial-gradient(ellipse at 82% 4%,rgba(22
 @media(max-width:900px){.hero{min-height:440px}.categories{padding-top:56px}}
 @media(max-width:600px){.hero{min-height:unset}.hero h1{line-height:1.18}.section-heading h2{font-size:30px}.category-card>a{min-height:120px}.doc h2{margin-top:34px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.cheatsheet-nav{margin-bottom:8px;border-bottom:1px solid var(--line);border-radius:0}
+.cheatsheet{max-width:1120px;padding:48px 30px 80px}
+.cheatsheet-header{max-width:760px;margin-bottom:34px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.cheatsheet-header .eyebrow{margin-bottom:8px}.cheatsheet-header p{font-size:18px;color:var(--muted)}
+.cheatsheet-layout{display:grid;grid-template-columns:190px minmax(0,760px);gap:36px;align-items:start}
+.on-this-page{position:sticky;top:92px;display:flex;flex-direction:column;gap:7px;padding-right:16px;border-right:1px solid var(--line)}
+.on-this-page strong{margin-bottom:5px;font-size:13px;color:#788da3;text-transform:uppercase;letter-spacing:.08em}
+.on-this-page a{font-size:13px;color:#9fb0c2}.on-this-page a:hover{color:var(--green)}
+.cheatsheet-content section{scroll-margin-top:84px;margin-bottom:38px}
+.cheatsheet-content h2{margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:25px}
+.cheatsheet-content p,.cheatsheet-content li{color:#b6c4d3;line-height:1.85}
+.callout{margin:18px 0;padding:14px 16px;border-left:3px solid var(--green);border-radius:0 8px 8px 0;background:rgba(53,208,127,.07)}
+.cheat-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+.cheat-table th,.cheat-table td{padding:11px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.cheat-table th{background:#102139;color:#dfeaf5}.cheat-table td{color:#afbdd0}.cheat-table tbody tr:nth-child(even){background:rgba(14,27,43,.55)}
+.checklist{list-style:none;padding:0}.checklist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(32,49,73,.7)}
+.checklist input{accent-color:var(--green)}
+@media(max-width:900px){.cheatsheet-layout{grid-template-columns:1fr}.on-this-page{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-right:0;border-bottom:1px solid var(--line);padding:0 0 14px}.on-this-page strong{grid-column:1/-1}.cheatsheet{padding:40px 24px}}
+@media(max-width:600px){.cheatsheet-layout{gap:22px}.on-this-page{grid-template-columns:1fr}.cheat-table{display:block;overflow-x:auto;white-space:nowrap}.cheatsheet-header p{font-size:16px}}
 """
     (docs / "assets" / "style.css").write_text(css, encoding="utf-8")
 
@@ -910,6 +1086,7 @@ def main() -> None:
     build_categories()
     build_readme()
     build_support_files()
+    build_attack_surface_cheatsheet()
     build_site()
     count = sum(len(topics) for topics in TOPICS.values())
     print(f"Generated {count} topic pages across {len(CATEGORIES)} categories.")
