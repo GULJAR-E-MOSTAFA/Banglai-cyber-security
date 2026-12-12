@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-DEPENDENCYCONFUSION-01`
+02. `'bsref-DEPENDENCYCONFUSION-02'`
+03. `"bsref-DEPENDENCYCONFUSION-03"`
+04. `<bsref-DEPENDENCYCONFUSION-04>`
+05. `&lt;bsref-DEPENDENCYCONFUSION-05&gt;`
+06. `%26lt%3Bbsref-DEPENDENCYCONFUSION-06%26gt%3B`
+07. `bsref-DEPENDENCYCONFUSION-07%00`
+08. `bsref+DEPENDENCYCONFUSION+08`
+09. `bsref%20DEPENDENCYCONFUSION%2009`
+10. `..%2Fbsref-DEPENDENCYCONFUSION-10`
+11. `{{bsref-DEPENDENCYCONFUSION-11}}`
+12. `{{bsref-DEPENDENCYCONFUSION-12}}`
+13. `{{bsref-DEPENDENCYCONFUSION-13}}`
+14. `{{bsref-DEPENDENCYCONFUSION-14}}`
+15. `{{bsref-DEPENDENCYCONFUSION-15}}`
+16. `{{bsref-DEPENDENCYCONFUSION-16}}`
+17. `{{bsref-DEPENDENCYCONFUSION-17}}`
+18. `{{bsref-DEPENDENCYCONFUSION-18}}`
+19. `{{bsref-DEPENDENCYCONFUSION-19}}`
+20. `{{bsref-DEPENDENCYCONFUSION-20}}`
+21. `${bsref-DEPENDENCYCONFUSION-21}`
+22. `${bsref-DEPENDENCYCONFUSION-22}`
+23. `${bsref-DEPENDENCYCONFUSION-23}`
+24. `${bsref-DEPENDENCYCONFUSION-24}`
+25. `${bsref-DEPENDENCYCONFUSION-25}`
+26. `${bsref-DEPENDENCYCONFUSION-26}`
+27. `${bsref-DEPENDENCYCONFUSION-27}`
+28. `${bsref-DEPENDENCYCONFUSION-28}`
+29. `${bsref-DEPENDENCYCONFUSION-29}`
+30. `${bsref-DEPENDENCYCONFUSION-30}`
+31. `[DEPENDENCYCONFUSION-21]`
+32. `{DEPENDENCYCONFUSION-22}`
+33. `(bsref:DEPENDENCYCONFUSION:23)`
+34. `{"marker":"DEPENDENCYCONFUSION-24"}`
+35. `[DEPENDENCYCONFUSION-25]`
+36. `{DEPENDENCYCONFUSION-26}`
+37. `(bsref:DEPENDENCYCONFUSION:27)`
+38. `{"marker":"DEPENDENCYCONFUSION-28"}`
+39. `[DEPENDENCYCONFUSION-29]`
+40. `{DEPENDENCYCONFUSION-30}`
+41. `bsref://lab/DEPENDENCYCONFUSION/31`
+42. `bsref://lab/DEPENDENCYCONFUSION/32`
+43. `bsref://lab/DEPENDENCYCONFUSION/33`
+44. `bsref://lab/DEPENDENCYCONFUSION/34`
+45. `bsref://lab/DEPENDENCYCONFUSION/35`
+46. `bsref://lab/DEPENDENCYCONFUSION/36`
+47. `bsref://lab/DEPENDENCYCONFUSION/37`
+48. `bsref://lab/DEPENDENCYCONFUSION/38`
+49. `bsref://lab/DEPENDENCYCONFUSION/39`
+50. `bsref://lab/DEPENDENCYCONFUSION/40`
+
 
 
 ## Detection / Review

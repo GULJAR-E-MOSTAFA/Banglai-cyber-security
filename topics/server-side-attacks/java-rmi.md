@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-JAVARMI-01`
+02. `'bsref-JAVARMI-02'`
+03. `"bsref-JAVARMI-03"`
+04. `<bsref-JAVARMI-04>`
+05. `&lt;bsref-JAVARMI-05&gt;`
+06. `%26lt%3Bbsref-JAVARMI-06%26gt%3B`
+07. `bsref-JAVARMI-07%00`
+08. `bsref+JAVARMI+08`
+09. `bsref%20JAVARMI%2009`
+10. `..%2Fbsref-JAVARMI-10`
+11. `{{bsref-JAVARMI-11}}`
+12. `{{bsref-JAVARMI-12}}`
+13. `{{bsref-JAVARMI-13}}`
+14. `{{bsref-JAVARMI-14}}`
+15. `{{bsref-JAVARMI-15}}`
+16. `{{bsref-JAVARMI-16}}`
+17. `{{bsref-JAVARMI-17}}`
+18. `{{bsref-JAVARMI-18}}`
+19. `{{bsref-JAVARMI-19}}`
+20. `{{bsref-JAVARMI-20}}`
+21. `${bsref-JAVARMI-21}`
+22. `${bsref-JAVARMI-22}`
+23. `${bsref-JAVARMI-23}`
+24. `${bsref-JAVARMI-24}`
+25. `${bsref-JAVARMI-25}`
+26. `${bsref-JAVARMI-26}`
+27. `${bsref-JAVARMI-27}`
+28. `${bsref-JAVARMI-28}`
+29. `${bsref-JAVARMI-29}`
+30. `${bsref-JAVARMI-30}`
+31. `[JAVARMI-21]`
+32. `{JAVARMI-22}`
+33. `(bsref:JAVARMI:23)`
+34. `{"marker":"JAVARMI-24"}`
+35. `[JAVARMI-25]`
+36. `{JAVARMI-26}`
+37. `(bsref:JAVARMI:27)`
+38. `{"marker":"JAVARMI-28"}`
+39. `[JAVARMI-29]`
+40. `{JAVARMI-30}`
+41. `bsref://lab/JAVARMI/31`
+42. `bsref://lab/JAVARMI/32`
+43. `bsref://lab/JAVARMI/33`
+44. `bsref://lab/JAVARMI/34`
+45. `bsref://lab/JAVARMI/35`
+46. `bsref://lab/JAVARMI/36`
+47. `bsref://lab/JAVARMI/37`
+48. `bsref://lab/JAVARMI/38`
+49. `bsref://lab/JAVARMI/39`
+50. `bsref://lab/JAVARMI/40`
+
 
 
 ## Detection / Review

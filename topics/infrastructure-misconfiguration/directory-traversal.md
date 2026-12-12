@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-DIRECTORYTRAVERSAL-01`
+02. `'bsref-DIRECTORYTRAVERSAL-02'`
+03. `"bsref-DIRECTORYTRAVERSAL-03"`
+04. `<bsref-DIRECTORYTRAVERSAL-04>`
+05. `&lt;bsref-DIRECTORYTRAVERSAL-05&gt;`
+06. `%26lt%3Bbsref-DIRECTORYTRAVERSAL-06%26gt%3B`
+07. `bsref-DIRECTORYTRAVERSAL-07%00`
+08. `bsref+DIRECTORYTRAVERSAL+08`
+09. `bsref%20DIRECTORYTRAVERSAL%2009`
+10. `..%2Fbsref-DIRECTORYTRAVERSAL-10`
+11. `{{bsref-DIRECTORYTRAVERSAL-11}}`
+12. `{{bsref-DIRECTORYTRAVERSAL-12}}`
+13. `{{bsref-DIRECTORYTRAVERSAL-13}}`
+14. `{{bsref-DIRECTORYTRAVERSAL-14}}`
+15. `{{bsref-DIRECTORYTRAVERSAL-15}}`
+16. `{{bsref-DIRECTORYTRAVERSAL-16}}`
+17. `{{bsref-DIRECTORYTRAVERSAL-17}}`
+18. `{{bsref-DIRECTORYTRAVERSAL-18}}`
+19. `{{bsref-DIRECTORYTRAVERSAL-19}}`
+20. `{{bsref-DIRECTORYTRAVERSAL-20}}`
+21. `${bsref-DIRECTORYTRAVERSAL-21}`
+22. `${bsref-DIRECTORYTRAVERSAL-22}`
+23. `${bsref-DIRECTORYTRAVERSAL-23}`
+24. `${bsref-DIRECTORYTRAVERSAL-24}`
+25. `${bsref-DIRECTORYTRAVERSAL-25}`
+26. `${bsref-DIRECTORYTRAVERSAL-26}`
+27. `${bsref-DIRECTORYTRAVERSAL-27}`
+28. `${bsref-DIRECTORYTRAVERSAL-28}`
+29. `${bsref-DIRECTORYTRAVERSAL-29}`
+30. `${bsref-DIRECTORYTRAVERSAL-30}`
+31. `[DIRECTORYTRAVERSAL-21]`
+32. `{DIRECTORYTRAVERSAL-22}`
+33. `(bsref:DIRECTORYTRAVERSAL:23)`
+34. `{"marker":"DIRECTORYTRAVERSAL-24"}`
+35. `[DIRECTORYTRAVERSAL-25]`
+36. `{DIRECTORYTRAVERSAL-26}`
+37. `(bsref:DIRECTORYTRAVERSAL:27)`
+38. `{"marker":"DIRECTORYTRAVERSAL-28"}`
+39. `[DIRECTORYTRAVERSAL-29]`
+40. `{DIRECTORYTRAVERSAL-30}`
+41. `bsref://lab/DIRECTORYTRAVERSAL/31`
+42. `bsref://lab/DIRECTORYTRAVERSAL/32`
+43. `bsref://lab/DIRECTORYTRAVERSAL/33`
+44. `bsref://lab/DIRECTORYTRAVERSAL/34`
+45. `bsref://lab/DIRECTORYTRAVERSAL/35`
+46. `bsref://lab/DIRECTORYTRAVERSAL/36`
+47. `bsref://lab/DIRECTORYTRAVERSAL/37`
+48. `bsref://lab/DIRECTORYTRAVERSAL/38`
+49. `bsref://lab/DIRECTORYTRAVERSAL/39`
+50. `bsref://lab/DIRECTORYTRAVERSAL/40`
+
 
 
 ## Detection / Review

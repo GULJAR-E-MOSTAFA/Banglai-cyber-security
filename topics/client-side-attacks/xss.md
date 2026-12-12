@@ -47,6 +47,61 @@ Altered marker:  <img src=x onerror="document.title='xss-test'">
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-XSS-01`
+02. `'bsref-XSS-02'`
+03. `"bsref-XSS-03"`
+04. `<bsref-XSS-04>`
+05. `&lt;bsref-XSS-05&gt;`
+06. `%26lt%3Bbsref-XSS-06%26gt%3B`
+07. `bsref-XSS-07%00`
+08. `bsref+XSS+08`
+09. `bsref%20XSS%2009`
+10. `..%2Fbsref-XSS-10`
+11. `{{bsref-XSS-11}}`
+12. `{{bsref-XSS-12}}`
+13. `{{bsref-XSS-13}}`
+14. `{{bsref-XSS-14}}`
+15. `{{bsref-XSS-15}}`
+16. `{{bsref-XSS-16}}`
+17. `{{bsref-XSS-17}}`
+18. `{{bsref-XSS-18}}`
+19. `{{bsref-XSS-19}}`
+20. `{{bsref-XSS-20}}`
+21. `${bsref-XSS-21}`
+22. `${bsref-XSS-22}`
+23. `${bsref-XSS-23}`
+24. `${bsref-XSS-24}`
+25. `${bsref-XSS-25}`
+26. `${bsref-XSS-26}`
+27. `${bsref-XSS-27}`
+28. `${bsref-XSS-28}`
+29. `${bsref-XSS-29}`
+30. `${bsref-XSS-30}`
+31. `[XSS-21]`
+32. `{XSS-22}`
+33. `(bsref:XSS:23)`
+34. `{"marker":"XSS-24"}`
+35. `[XSS-25]`
+36. `{XSS-26}`
+37. `(bsref:XSS:27)`
+38. `{"marker":"XSS-28"}`
+39. `[XSS-29]`
+40. `{XSS-30}`
+41. `bsref://lab/XSS/31`
+42. `bsref://lab/XSS/32`
+43. `bsref://lab/XSS/33`
+44. `bsref://lab/XSS/34`
+45. `bsref://lab/XSS/35`
+46. `bsref://lab/XSS/36`
+47. `bsref://lab/XSS/37`
+48. `bsref://lab/XSS/38`
+49. `bsref://lab/XSS/39`
+50. `bsref://lab/XSS/40`
+
 
 
 ## Detection / Review

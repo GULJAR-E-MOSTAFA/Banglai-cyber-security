@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: nc -lvnp 4444</p>
 <p>Altered marker:  authorized test listener</p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> শুধু আপনার own lab host-এ controlled listener এবং written authorization-এ সীমিত রাখুন।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-POWERSHELLCHEATSHEET-01<code></li>
+<li></code>'bsref-POWERSHELLCHEATSHEET-02'<code></li>
+<li></code>"bsref-POWERSHELLCHEATSHEET-03"<code></li>
+<li></code><bsref-POWERSHELLCHEATSHEET-04><code></li>
+<li></code>&lt;bsref-POWERSHELLCHEATSHEET-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-POWERSHELLCHEATSHEET-06%26gt%3B<code></li>
+<li></code>bsref-POWERSHELLCHEATSHEET-07%00<code></li>
+<li></code>bsref+POWERSHELLCHEATSHEET+08<code></li>
+<li></code>bsref%20POWERSHELLCHEATSHEET%2009<code></li>
+<li></code>..%2Fbsref-POWERSHELLCHEATSHEET-10<code></li>
+<li></code>{{bsref-POWERSHELLCHEATSHEET-11}}<code></li>
+<li></code>{{bsref-POWERSHELLCHEATSHEET-12}}<code></li>
+<li></code>{{bsref-POWERSHELLCHEATSHEET-13}}<code></li>
+<li></code>{{bsref-POWERSHELLCHEATSHEET-14}}<code></li>
+<li></code>{{bsref-POWERSHELLCHEATSHEET-15}}<code></li>
+<li></code>{{bsref-POWERSHELLCHEATSHEET-16}}<code></li>
+<li></code>{{bsref-POWERSHELLCHEATSHEET-17}}<code></li>
+<li></code>{{bsref-POWERSHELLCHEATSHEET-18}}<code></li>
+<li></code>{{bsref-POWERSHELLCHEATSHEET-19}}<code></li>
+<li></code>{{bsref-POWERSHELLCHEATSHEET-20}}<code></li>
+<li></code>${bsref-POWERSHELLCHEATSHEET-21}<code></li>
+<li></code>${bsref-POWERSHELLCHEATSHEET-22}<code></li>
+<li></code>${bsref-POWERSHELLCHEATSHEET-23}<code></li>
+<li></code>${bsref-POWERSHELLCHEATSHEET-24}<code></li>
+<li></code>${bsref-POWERSHELLCHEATSHEET-25}<code></li>
+<li></code>${bsref-POWERSHELLCHEATSHEET-26}<code></li>
+<li></code>${bsref-POWERSHELLCHEATSHEET-27}<code></li>
+<li></code>${bsref-POWERSHELLCHEATSHEET-28}<code></li>
+<li></code>${bsref-POWERSHELLCHEATSHEET-29}<code></li>
+<li></code>${bsref-POWERSHELLCHEATSHEET-30}<code></li>
+<li></code>[POWERSHELLCHEATSHEET-21]<code></li>
+<li></code>{POWERSHELLCHEATSHEET-22}<code></li>
+<li></code>(bsref:POWERSHELLCHEATSHEET:23)<code></li>
+<li></code>{"marker":"POWERSHELLCHEATSHEET-24"}<code></li>
+<li></code>[POWERSHELLCHEATSHEET-25]<code></li>
+<li></code>{POWERSHELLCHEATSHEET-26}<code></li>
+<li></code>(bsref:POWERSHELLCHEATSHEET:27)<code></li>
+<li></code>{"marker":"POWERSHELLCHEATSHEET-28"}<code></li>
+<li></code>[POWERSHELLCHEATSHEET-29]<code></li>
+<li></code>{POWERSHELLCHEATSHEET-30}<code></li>
+<li></code>bsref://lab/POWERSHELLCHEATSHEET/31<code></li>
+<li></code>bsref://lab/POWERSHELLCHEATSHEET/32<code></li>
+<li></code>bsref://lab/POWERSHELLCHEATSHEET/33<code></li>
+<li></code>bsref://lab/POWERSHELLCHEATSHEET/34<code></li>
+<li></code>bsref://lab/POWERSHELLCHEATSHEET/35<code></li>
+<li></code>bsref://lab/POWERSHELLCHEATSHEET/36<code></li>
+<li></code>bsref://lab/POWERSHELLCHEATSHEET/37<code></li>
+<li></code>bsref://lab/POWERSHELLCHEATSHEET/38<code></li>
+<li></code>bsref://lab/POWERSHELLCHEATSHEET/39<code></li>
+<li></code>bsref://lab/POWERSHELLCHEATSHEET/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

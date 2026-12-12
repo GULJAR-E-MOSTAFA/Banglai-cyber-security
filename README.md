@@ -30,6 +30,8 @@
 
 প্রতিটি topic-এ **Summary, Tools, Methodology, Payload Examples, Detection, Mitigation, Labs এবং References** রাখা হয়েছে।
 
+প্রতিটি topic-এ আরও রয়েছে **৫০টি inert lab validation vector**—copy-paste করে শুধুমাত্র authorized fixture/lab-এ ব্যবহারযোগ্য।
+
 ## 🤝 Contribute
 
 নিরাপদ, reproduce করা যায় এমন contribution পাঠাতে `CONTRIBUTING.md` দেখুন।

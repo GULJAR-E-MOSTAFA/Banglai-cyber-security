@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: ${{7*7}}</p>
 <p>Altered marker:  {{7*7}}</p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> template context অনুযায়ী inert arithmetic marker দিয়ে parser execution অনুমান যাচাই করুন।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-BIGQUERYINJECTION-01<code></li>
+<li></code>'bsref-BIGQUERYINJECTION-02'<code></li>
+<li></code>"bsref-BIGQUERYINJECTION-03"<code></li>
+<li></code><bsref-BIGQUERYINJECTION-04><code></li>
+<li></code>&lt;bsref-BIGQUERYINJECTION-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-BIGQUERYINJECTION-06%26gt%3B<code></li>
+<li></code>bsref-BIGQUERYINJECTION-07%00<code></li>
+<li></code>bsref+BIGQUERYINJECTION+08<code></li>
+<li></code>bsref%20BIGQUERYINJECTION%2009<code></li>
+<li></code>..%2Fbsref-BIGQUERYINJECTION-10<code></li>
+<li></code>{{bsref-BIGQUERYINJECTION-11}}<code></li>
+<li></code>{{bsref-BIGQUERYINJECTION-12}}<code></li>
+<li></code>{{bsref-BIGQUERYINJECTION-13}}<code></li>
+<li></code>{{bsref-BIGQUERYINJECTION-14}}<code></li>
+<li></code>{{bsref-BIGQUERYINJECTION-15}}<code></li>
+<li></code>{{bsref-BIGQUERYINJECTION-16}}<code></li>
+<li></code>{{bsref-BIGQUERYINJECTION-17}}<code></li>
+<li></code>{{bsref-BIGQUERYINJECTION-18}}<code></li>
+<li></code>{{bsref-BIGQUERYINJECTION-19}}<code></li>
+<li></code>{{bsref-BIGQUERYINJECTION-20}}<code></li>
+<li></code>${bsref-BIGQUERYINJECTION-21}<code></li>
+<li></code>${bsref-BIGQUERYINJECTION-22}<code></li>
+<li></code>${bsref-BIGQUERYINJECTION-23}<code></li>
+<li></code>${bsref-BIGQUERYINJECTION-24}<code></li>
+<li></code>${bsref-BIGQUERYINJECTION-25}<code></li>
+<li></code>${bsref-BIGQUERYINJECTION-26}<code></li>
+<li></code>${bsref-BIGQUERYINJECTION-27}<code></li>
+<li></code>${bsref-BIGQUERYINJECTION-28}<code></li>
+<li></code>${bsref-BIGQUERYINJECTION-29}<code></li>
+<li></code>${bsref-BIGQUERYINJECTION-30}<code></li>
+<li></code>[BIGQUERYINJECTION-21]<code></li>
+<li></code>{BIGQUERYINJECTION-22}<code></li>
+<li></code>(bsref:BIGQUERYINJECTION:23)<code></li>
+<li></code>{"marker":"BIGQUERYINJECTION-24"}<code></li>
+<li></code>[BIGQUERYINJECTION-25]<code></li>
+<li></code>{BIGQUERYINJECTION-26}<code></li>
+<li></code>(bsref:BIGQUERYINJECTION:27)<code></li>
+<li></code>{"marker":"BIGQUERYINJECTION-28"}<code></li>
+<li></code>[BIGQUERYINJECTION-29]<code></li>
+<li></code>{BIGQUERYINJECTION-30}<code></li>
+<li></code>bsref://lab/BIGQUERYINJECTION/31<code></li>
+<li></code>bsref://lab/BIGQUERYINJECTION/32<code></li>
+<li></code>bsref://lab/BIGQUERYINJECTION/33<code></li>
+<li></code>bsref://lab/BIGQUERYINJECTION/34<code></li>
+<li></code>bsref://lab/BIGQUERYINJECTION/35<code></li>
+<li></code>bsref://lab/BIGQUERYINJECTION/36<code></li>
+<li></code>bsref://lab/BIGQUERYINJECTION/37<code></li>
+<li></code>bsref://lab/BIGQUERYINJECTION/38<code></li>
+<li></code>bsref://lab/BIGQUERYINJECTION/39<code></li>
+<li></code>bsref://lab/BIGQUERYINJECTION/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

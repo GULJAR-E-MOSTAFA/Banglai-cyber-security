@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-DB2INJECTION-01`
+02. `'bsref-DB2INJECTION-02'`
+03. `"bsref-DB2INJECTION-03"`
+04. `<bsref-DB2INJECTION-04>`
+05. `&lt;bsref-DB2INJECTION-05&gt;`
+06. `%26lt%3Bbsref-DB2INJECTION-06%26gt%3B`
+07. `bsref-DB2INJECTION-07%00`
+08. `bsref+DB2INJECTION+08`
+09. `bsref%20DB2INJECTION%2009`
+10. `..%2Fbsref-DB2INJECTION-10`
+11. `{{bsref-DB2INJECTION-11}}`
+12. `{{bsref-DB2INJECTION-12}}`
+13. `{{bsref-DB2INJECTION-13}}`
+14. `{{bsref-DB2INJECTION-14}}`
+15. `{{bsref-DB2INJECTION-15}}`
+16. `{{bsref-DB2INJECTION-16}}`
+17. `{{bsref-DB2INJECTION-17}}`
+18. `{{bsref-DB2INJECTION-18}}`
+19. `{{bsref-DB2INJECTION-19}}`
+20. `{{bsref-DB2INJECTION-20}}`
+21. `${bsref-DB2INJECTION-21}`
+22. `${bsref-DB2INJECTION-22}`
+23. `${bsref-DB2INJECTION-23}`
+24. `${bsref-DB2INJECTION-24}`
+25. `${bsref-DB2INJECTION-25}`
+26. `${bsref-DB2INJECTION-26}`
+27. `${bsref-DB2INJECTION-27}`
+28. `${bsref-DB2INJECTION-28}`
+29. `${bsref-DB2INJECTION-29}`
+30. `${bsref-DB2INJECTION-30}`
+31. `[DB2INJECTION-21]`
+32. `{DB2INJECTION-22}`
+33. `(bsref:DB2INJECTION:23)`
+34. `{"marker":"DB2INJECTION-24"}`
+35. `[DB2INJECTION-25]`
+36. `{DB2INJECTION-26}`
+37. `(bsref:DB2INJECTION:27)`
+38. `{"marker":"DB2INJECTION-28"}`
+39. `[DB2INJECTION-29]`
+40. `{DB2INJECTION-30}`
+41. `bsref://lab/DB2INJECTION/31`
+42. `bsref://lab/DB2INJECTION/32`
+43. `bsref://lab/DB2INJECTION/33`
+44. `bsref://lab/DB2INJECTION/34`
+45. `bsref://lab/DB2INJECTION/35`
+46. `bsref://lab/DB2INJECTION/36`
+47. `bsref://lab/DB2INJECTION/37`
+48. `bsref://lab/DB2INJECTION/38`
+49. `bsref://lab/DB2INJECTION/39`
+50. `bsref://lab/DB2INJECTION/40`
+
 
 
 ## Detection / Review

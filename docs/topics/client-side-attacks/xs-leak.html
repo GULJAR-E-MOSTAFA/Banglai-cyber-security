@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: test-marker</p>
 <p>Altered marker:  baseline-vs-altered-request</p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> inert marker, disposable account এবং টার্গেট-নির্দিষ্ট authorized scope ব্যবহার করুন।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-XSLEAK-01<code></li>
+<li></code>'bsref-XSLEAK-02'<code></li>
+<li></code>"bsref-XSLEAK-03"<code></li>
+<li></code><bsref-XSLEAK-04><code></li>
+<li></code>&lt;bsref-XSLEAK-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-XSLEAK-06%26gt%3B<code></li>
+<li></code>bsref-XSLEAK-07%00<code></li>
+<li></code>bsref+XSLEAK+08<code></li>
+<li></code>bsref%20XSLEAK%2009<code></li>
+<li></code>..%2Fbsref-XSLEAK-10<code></li>
+<li></code>{{bsref-XSLEAK-11}}<code></li>
+<li></code>{{bsref-XSLEAK-12}}<code></li>
+<li></code>{{bsref-XSLEAK-13}}<code></li>
+<li></code>{{bsref-XSLEAK-14}}<code></li>
+<li></code>{{bsref-XSLEAK-15}}<code></li>
+<li></code>{{bsref-XSLEAK-16}}<code></li>
+<li></code>{{bsref-XSLEAK-17}}<code></li>
+<li></code>{{bsref-XSLEAK-18}}<code></li>
+<li></code>{{bsref-XSLEAK-19}}<code></li>
+<li></code>{{bsref-XSLEAK-20}}<code></li>
+<li></code>${bsref-XSLEAK-21}<code></li>
+<li></code>${bsref-XSLEAK-22}<code></li>
+<li></code>${bsref-XSLEAK-23}<code></li>
+<li></code>${bsref-XSLEAK-24}<code></li>
+<li></code>${bsref-XSLEAK-25}<code></li>
+<li></code>${bsref-XSLEAK-26}<code></li>
+<li></code>${bsref-XSLEAK-27}<code></li>
+<li></code>${bsref-XSLEAK-28}<code></li>
+<li></code>${bsref-XSLEAK-29}<code></li>
+<li></code>${bsref-XSLEAK-30}<code></li>
+<li></code>[XSLEAK-21]<code></li>
+<li></code>{XSLEAK-22}<code></li>
+<li></code>(bsref:XSLEAK:23)<code></li>
+<li></code>{"marker":"XSLEAK-24"}<code></li>
+<li></code>[XSLEAK-25]<code></li>
+<li></code>{XSLEAK-26}<code></li>
+<li></code>(bsref:XSLEAK:27)<code></li>
+<li></code>{"marker":"XSLEAK-28"}<code></li>
+<li></code>[XSLEAK-29]<code></li>
+<li></code>{XSLEAK-30}<code></li>
+<li></code>bsref://lab/XSLEAK/31<code></li>
+<li></code>bsref://lab/XSLEAK/32<code></li>
+<li></code>bsref://lab/XSLEAK/33<code></li>
+<li></code>bsref://lab/XSLEAK/34<code></li>
+<li></code>bsref://lab/XSLEAK/35<code></li>
+<li></code>bsref://lab/XSLEAK/36<code></li>
+<li></code>bsref://lab/XSLEAK/37<code></li>
+<li></code>bsref://lab/XSLEAK/38<code></li>
+<li></code>bsref://lab/XSLEAK/39<code></li>
+<li></code>bsref://lab/XSLEAK/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

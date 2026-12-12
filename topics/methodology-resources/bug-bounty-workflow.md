@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-BUGBOUNTYWORKFLOW-01`
+02. `'bsref-BUGBOUNTYWORKFLOW-02'`
+03. `"bsref-BUGBOUNTYWORKFLOW-03"`
+04. `<bsref-BUGBOUNTYWORKFLOW-04>`
+05. `&lt;bsref-BUGBOUNTYWORKFLOW-05&gt;`
+06. `%26lt%3Bbsref-BUGBOUNTYWORKFLOW-06%26gt%3B`
+07. `bsref-BUGBOUNTYWORKFLOW-07%00`
+08. `bsref+BUGBOUNTYWORKFLOW+08`
+09. `bsref%20BUGBOUNTYWORKFLOW%2009`
+10. `..%2Fbsref-BUGBOUNTYWORKFLOW-10`
+11. `{{bsref-BUGBOUNTYWORKFLOW-11}}`
+12. `{{bsref-BUGBOUNTYWORKFLOW-12}}`
+13. `{{bsref-BUGBOUNTYWORKFLOW-13}}`
+14. `{{bsref-BUGBOUNTYWORKFLOW-14}}`
+15. `{{bsref-BUGBOUNTYWORKFLOW-15}}`
+16. `{{bsref-BUGBOUNTYWORKFLOW-16}}`
+17. `{{bsref-BUGBOUNTYWORKFLOW-17}}`
+18. `{{bsref-BUGBOUNTYWORKFLOW-18}}`
+19. `{{bsref-BUGBOUNTYWORKFLOW-19}}`
+20. `{{bsref-BUGBOUNTYWORKFLOW-20}}`
+21. `${bsref-BUGBOUNTYWORKFLOW-21}`
+22. `${bsref-BUGBOUNTYWORKFLOW-22}`
+23. `${bsref-BUGBOUNTYWORKFLOW-23}`
+24. `${bsref-BUGBOUNTYWORKFLOW-24}`
+25. `${bsref-BUGBOUNTYWORKFLOW-25}`
+26. `${bsref-BUGBOUNTYWORKFLOW-26}`
+27. `${bsref-BUGBOUNTYWORKFLOW-27}`
+28. `${bsref-BUGBOUNTYWORKFLOW-28}`
+29. `${bsref-BUGBOUNTYWORKFLOW-29}`
+30. `${bsref-BUGBOUNTYWORKFLOW-30}`
+31. `[BUGBOUNTYWORKFLOW-21]`
+32. `{BUGBOUNTYWORKFLOW-22}`
+33. `(bsref:BUGBOUNTYWORKFLOW:23)`
+34. `{"marker":"BUGBOUNTYWORKFLOW-24"}`
+35. `[BUGBOUNTYWORKFLOW-25]`
+36. `{BUGBOUNTYWORKFLOW-26}`
+37. `(bsref:BUGBOUNTYWORKFLOW:27)`
+38. `{"marker":"BUGBOUNTYWORKFLOW-28"}`
+39. `[BUGBOUNTYWORKFLOW-29]`
+40. `{BUGBOUNTYWORKFLOW-30}`
+41. `bsref://lab/BUGBOUNTYWORKFLOW/31`
+42. `bsref://lab/BUGBOUNTYWORKFLOW/32`
+43. `bsref://lab/BUGBOUNTYWORKFLOW/33`
+44. `bsref://lab/BUGBOUNTYWORKFLOW/34`
+45. `bsref://lab/BUGBOUNTYWORKFLOW/35`
+46. `bsref://lab/BUGBOUNTYWORKFLOW/36`
+47. `bsref://lab/BUGBOUNTYWORKFLOW/37`
+48. `bsref://lab/BUGBOUNTYWORKFLOW/38`
+49. `bsref://lab/BUGBOUNTYWORKFLOW/39`
+50. `bsref://lab/BUGBOUNTYWORKFLOW/40`
+
 
 
 ## Detection / Review

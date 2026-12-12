@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-CASSANDRAINJECTION-01`
+02. `'bsref-CASSANDRAINJECTION-02'`
+03. `"bsref-CASSANDRAINJECTION-03"`
+04. `<bsref-CASSANDRAINJECTION-04>`
+05. `&lt;bsref-CASSANDRAINJECTION-05&gt;`
+06. `%26lt%3Bbsref-CASSANDRAINJECTION-06%26gt%3B`
+07. `bsref-CASSANDRAINJECTION-07%00`
+08. `bsref+CASSANDRAINJECTION+08`
+09. `bsref%20CASSANDRAINJECTION%2009`
+10. `..%2Fbsref-CASSANDRAINJECTION-10`
+11. `{{bsref-CASSANDRAINJECTION-11}}`
+12. `{{bsref-CASSANDRAINJECTION-12}}`
+13. `{{bsref-CASSANDRAINJECTION-13}}`
+14. `{{bsref-CASSANDRAINJECTION-14}}`
+15. `{{bsref-CASSANDRAINJECTION-15}}`
+16. `{{bsref-CASSANDRAINJECTION-16}}`
+17. `{{bsref-CASSANDRAINJECTION-17}}`
+18. `{{bsref-CASSANDRAINJECTION-18}}`
+19. `{{bsref-CASSANDRAINJECTION-19}}`
+20. `{{bsref-CASSANDRAINJECTION-20}}`
+21. `${bsref-CASSANDRAINJECTION-21}`
+22. `${bsref-CASSANDRAINJECTION-22}`
+23. `${bsref-CASSANDRAINJECTION-23}`
+24. `${bsref-CASSANDRAINJECTION-24}`
+25. `${bsref-CASSANDRAINJECTION-25}`
+26. `${bsref-CASSANDRAINJECTION-26}`
+27. `${bsref-CASSANDRAINJECTION-27}`
+28. `${bsref-CASSANDRAINJECTION-28}`
+29. `${bsref-CASSANDRAINJECTION-29}`
+30. `${bsref-CASSANDRAINJECTION-30}`
+31. `[CASSANDRAINJECTION-21]`
+32. `{CASSANDRAINJECTION-22}`
+33. `(bsref:CASSANDRAINJECTION:23)`
+34. `{"marker":"CASSANDRAINJECTION-24"}`
+35. `[CASSANDRAINJECTION-25]`
+36. `{CASSANDRAINJECTION-26}`
+37. `(bsref:CASSANDRAINJECTION:27)`
+38. `{"marker":"CASSANDRAINJECTION-28"}`
+39. `[CASSANDRAINJECTION-29]`
+40. `{CASSANDRAINJECTION-30}`
+41. `bsref://lab/CASSANDRAINJECTION/31`
+42. `bsref://lab/CASSANDRAINJECTION/32`
+43. `bsref://lab/CASSANDRAINJECTION/33`
+44. `bsref://lab/CASSANDRAINJECTION/34`
+45. `bsref://lab/CASSANDRAINJECTION/35`
+46. `bsref://lab/CASSANDRAINJECTION/36`
+47. `bsref://lab/CASSANDRAINJECTION/37`
+48. `bsref://lab/CASSANDRAINJECTION/38`
+49. `bsref://lab/CASSANDRAINJECTION/39`
+50. `bsref://lab/CASSANDRAINJECTION/40`
+
 
 
 ## Detection / Review

@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-WEBCACHEDECEPTION-01`
+02. `'bsref-WEBCACHEDECEPTION-02'`
+03. `"bsref-WEBCACHEDECEPTION-03"`
+04. `<bsref-WEBCACHEDECEPTION-04>`
+05. `&lt;bsref-WEBCACHEDECEPTION-05&gt;`
+06. `%26lt%3Bbsref-WEBCACHEDECEPTION-06%26gt%3B`
+07. `bsref-WEBCACHEDECEPTION-07%00`
+08. `bsref+WEBCACHEDECEPTION+08`
+09. `bsref%20WEBCACHEDECEPTION%2009`
+10. `..%2Fbsref-WEBCACHEDECEPTION-10`
+11. `{{bsref-WEBCACHEDECEPTION-11}}`
+12. `{{bsref-WEBCACHEDECEPTION-12}}`
+13. `{{bsref-WEBCACHEDECEPTION-13}}`
+14. `{{bsref-WEBCACHEDECEPTION-14}}`
+15. `{{bsref-WEBCACHEDECEPTION-15}}`
+16. `{{bsref-WEBCACHEDECEPTION-16}}`
+17. `{{bsref-WEBCACHEDECEPTION-17}}`
+18. `{{bsref-WEBCACHEDECEPTION-18}}`
+19. `{{bsref-WEBCACHEDECEPTION-19}}`
+20. `{{bsref-WEBCACHEDECEPTION-20}}`
+21. `${bsref-WEBCACHEDECEPTION-21}`
+22. `${bsref-WEBCACHEDECEPTION-22}`
+23. `${bsref-WEBCACHEDECEPTION-23}`
+24. `${bsref-WEBCACHEDECEPTION-24}`
+25. `${bsref-WEBCACHEDECEPTION-25}`
+26. `${bsref-WEBCACHEDECEPTION-26}`
+27. `${bsref-WEBCACHEDECEPTION-27}`
+28. `${bsref-WEBCACHEDECEPTION-28}`
+29. `${bsref-WEBCACHEDECEPTION-29}`
+30. `${bsref-WEBCACHEDECEPTION-30}`
+31. `[WEBCACHEDECEPTION-21]`
+32. `{WEBCACHEDECEPTION-22}`
+33. `(bsref:WEBCACHEDECEPTION:23)`
+34. `{"marker":"WEBCACHEDECEPTION-24"}`
+35. `[WEBCACHEDECEPTION-25]`
+36. `{WEBCACHEDECEPTION-26}`
+37. `(bsref:WEBCACHEDECEPTION:27)`
+38. `{"marker":"WEBCACHEDECEPTION-28"}`
+39. `[WEBCACHEDECEPTION-29]`
+40. `{WEBCACHEDECEPTION-30}`
+41. `bsref://lab/WEBCACHEDECEPTION/31`
+42. `bsref://lab/WEBCACHEDECEPTION/32`
+43. `bsref://lab/WEBCACHEDECEPTION/33`
+44. `bsref://lab/WEBCACHEDECEPTION/34`
+45. `bsref://lab/WEBCACHEDECEPTION/35`
+46. `bsref://lab/WEBCACHEDECEPTION/36`
+47. `bsref://lab/WEBCACHEDECEPTION/37`
+48. `bsref://lab/WEBCACHEDECEPTION/38`
+49. `bsref://lab/WEBCACHEDECEPTION/39`
+50. `bsref://lab/WEBCACHEDECEPTION/40`
+
 
 
 ## Detection / Review

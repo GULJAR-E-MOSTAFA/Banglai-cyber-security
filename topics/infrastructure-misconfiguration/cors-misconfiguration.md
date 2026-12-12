@@ -47,6 +47,61 @@ Altered marker:  credentials: include
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-CORSMISCONFIGURATION-01`
+02. `'bsref-CORSMISCONFIGURATION-02'`
+03. `"bsref-CORSMISCONFIGURATION-03"`
+04. `<bsref-CORSMISCONFIGURATION-04>`
+05. `&lt;bsref-CORSMISCONFIGURATION-05&gt;`
+06. `%26lt%3Bbsref-CORSMISCONFIGURATION-06%26gt%3B`
+07. `bsref-CORSMISCONFIGURATION-07%00`
+08. `bsref+CORSMISCONFIGURATION+08`
+09. `bsref%20CORSMISCONFIGURATION%2009`
+10. `..%2Fbsref-CORSMISCONFIGURATION-10`
+11. `{{bsref-CORSMISCONFIGURATION-11}}`
+12. `{{bsref-CORSMISCONFIGURATION-12}}`
+13. `{{bsref-CORSMISCONFIGURATION-13}}`
+14. `{{bsref-CORSMISCONFIGURATION-14}}`
+15. `{{bsref-CORSMISCONFIGURATION-15}}`
+16. `{{bsref-CORSMISCONFIGURATION-16}}`
+17. `{{bsref-CORSMISCONFIGURATION-17}}`
+18. `{{bsref-CORSMISCONFIGURATION-18}}`
+19. `{{bsref-CORSMISCONFIGURATION-19}}`
+20. `{{bsref-CORSMISCONFIGURATION-20}}`
+21. `${bsref-CORSMISCONFIGURATION-21}`
+22. `${bsref-CORSMISCONFIGURATION-22}`
+23. `${bsref-CORSMISCONFIGURATION-23}`
+24. `${bsref-CORSMISCONFIGURATION-24}`
+25. `${bsref-CORSMISCONFIGURATION-25}`
+26. `${bsref-CORSMISCONFIGURATION-26}`
+27. `${bsref-CORSMISCONFIGURATION-27}`
+28. `${bsref-CORSMISCONFIGURATION-28}`
+29. `${bsref-CORSMISCONFIGURATION-29}`
+30. `${bsref-CORSMISCONFIGURATION-30}`
+31. `[CORSMISCONFIGURATION-21]`
+32. `{CORSMISCONFIGURATION-22}`
+33. `(bsref:CORSMISCONFIGURATION:23)`
+34. `{"marker":"CORSMISCONFIGURATION-24"}`
+35. `[CORSMISCONFIGURATION-25]`
+36. `{CORSMISCONFIGURATION-26}`
+37. `(bsref:CORSMISCONFIGURATION:27)`
+38. `{"marker":"CORSMISCONFIGURATION-28"}`
+39. `[CORSMISCONFIGURATION-29]`
+40. `{CORSMISCONFIGURATION-30}`
+41. `bsref://lab/CORSMISCONFIGURATION/31`
+42. `bsref://lab/CORSMISCONFIGURATION/32`
+43. `bsref://lab/CORSMISCONFIGURATION/33`
+44. `bsref://lab/CORSMISCONFIGURATION/34`
+45. `bsref://lab/CORSMISCONFIGURATION/35`
+46. `bsref://lab/CORSMISCONFIGURATION/36`
+47. `bsref://lab/CORSMISCONFIGURATION/37`
+48. `bsref://lab/CORSMISCONFIGURATION/38`
+49. `bsref://lab/CORSMISCONFIGURATION/39`
+50. `bsref://lab/CORSMISCONFIGURATION/40`
+
 
 
 ## Detection / Review

@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-REDOS-01`
+02. `'bsref-REDOS-02'`
+03. `"bsref-REDOS-03"`
+04. `<bsref-REDOS-04>`
+05. `&lt;bsref-REDOS-05&gt;`
+06. `%26lt%3Bbsref-REDOS-06%26gt%3B`
+07. `bsref-REDOS-07%00`
+08. `bsref+REDOS+08`
+09. `bsref%20REDOS%2009`
+10. `..%2Fbsref-REDOS-10`
+11. `{{bsref-REDOS-11}}`
+12. `{{bsref-REDOS-12}}`
+13. `{{bsref-REDOS-13}}`
+14. `{{bsref-REDOS-14}}`
+15. `{{bsref-REDOS-15}}`
+16. `{{bsref-REDOS-16}}`
+17. `{{bsref-REDOS-17}}`
+18. `{{bsref-REDOS-18}}`
+19. `{{bsref-REDOS-19}}`
+20. `{{bsref-REDOS-20}}`
+21. `${bsref-REDOS-21}`
+22. `${bsref-REDOS-22}`
+23. `${bsref-REDOS-23}`
+24. `${bsref-REDOS-24}`
+25. `${bsref-REDOS-25}`
+26. `${bsref-REDOS-26}`
+27. `${bsref-REDOS-27}`
+28. `${bsref-REDOS-28}`
+29. `${bsref-REDOS-29}`
+30. `${bsref-REDOS-30}`
+31. `[REDOS-21]`
+32. `{REDOS-22}`
+33. `(bsref:REDOS:23)`
+34. `{"marker":"REDOS-24"}`
+35. `[REDOS-25]`
+36. `{REDOS-26}`
+37. `(bsref:REDOS:27)`
+38. `{"marker":"REDOS-28"}`
+39. `[REDOS-29]`
+40. `{REDOS-30}`
+41. `bsref://lab/REDOS/31`
+42. `bsref://lab/REDOS/32`
+43. `bsref://lab/REDOS/33`
+44. `bsref://lab/REDOS/34`
+45. `bsref://lab/REDOS/35`
+46. `bsref://lab/REDOS/36`
+47. `bsref://lab/REDOS/37`
+48. `bsref://lab/REDOS/38`
+49. `bsref://lab/REDOS/39`
+50. `bsref://lab/REDOS/40`
+
 
 
 ## Detection / Review

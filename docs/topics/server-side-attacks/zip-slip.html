@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: test-marker</p>
 <p>Altered marker:  baseline-vs-altered-request</p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> inert marker, disposable account এবং টার্গেট-নির্দিষ্ট authorized scope ব্যবহার করুন।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-ZIPSLIP-01<code></li>
+<li></code>'bsref-ZIPSLIP-02'<code></li>
+<li></code>"bsref-ZIPSLIP-03"<code></li>
+<li></code><bsref-ZIPSLIP-04><code></li>
+<li></code>&lt;bsref-ZIPSLIP-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-ZIPSLIP-06%26gt%3B<code></li>
+<li></code>bsref-ZIPSLIP-07%00<code></li>
+<li></code>bsref+ZIPSLIP+08<code></li>
+<li></code>bsref%20ZIPSLIP%2009<code></li>
+<li></code>..%2Fbsref-ZIPSLIP-10<code></li>
+<li></code>{{bsref-ZIPSLIP-11}}<code></li>
+<li></code>{{bsref-ZIPSLIP-12}}<code></li>
+<li></code>{{bsref-ZIPSLIP-13}}<code></li>
+<li></code>{{bsref-ZIPSLIP-14}}<code></li>
+<li></code>{{bsref-ZIPSLIP-15}}<code></li>
+<li></code>{{bsref-ZIPSLIP-16}}<code></li>
+<li></code>{{bsref-ZIPSLIP-17}}<code></li>
+<li></code>{{bsref-ZIPSLIP-18}}<code></li>
+<li></code>{{bsref-ZIPSLIP-19}}<code></li>
+<li></code>{{bsref-ZIPSLIP-20}}<code></li>
+<li></code>${bsref-ZIPSLIP-21}<code></li>
+<li></code>${bsref-ZIPSLIP-22}<code></li>
+<li></code>${bsref-ZIPSLIP-23}<code></li>
+<li></code>${bsref-ZIPSLIP-24}<code></li>
+<li></code>${bsref-ZIPSLIP-25}<code></li>
+<li></code>${bsref-ZIPSLIP-26}<code></li>
+<li></code>${bsref-ZIPSLIP-27}<code></li>
+<li></code>${bsref-ZIPSLIP-28}<code></li>
+<li></code>${bsref-ZIPSLIP-29}<code></li>
+<li></code>${bsref-ZIPSLIP-30}<code></li>
+<li></code>[ZIPSLIP-21]<code></li>
+<li></code>{ZIPSLIP-22}<code></li>
+<li></code>(bsref:ZIPSLIP:23)<code></li>
+<li></code>{"marker":"ZIPSLIP-24"}<code></li>
+<li></code>[ZIPSLIP-25]<code></li>
+<li></code>{ZIPSLIP-26}<code></li>
+<li></code>(bsref:ZIPSLIP:27)<code></li>
+<li></code>{"marker":"ZIPSLIP-28"}<code></li>
+<li></code>[ZIPSLIP-29]<code></li>
+<li></code>{ZIPSLIP-30}<code></li>
+<li></code>bsref://lab/ZIPSLIP/31<code></li>
+<li></code>bsref://lab/ZIPSLIP/32<code></li>
+<li></code>bsref://lab/ZIPSLIP/33<code></li>
+<li></code>bsref://lab/ZIPSLIP/34<code></li>
+<li></code>bsref://lab/ZIPSLIP/35<code></li>
+<li></code>bsref://lab/ZIPSLIP/36<code></li>
+<li></code>bsref://lab/ZIPSLIP/37<code></li>
+<li></code>bsref://lab/ZIPSLIP/38<code></li>
+<li></code>bsref://lab/ZIPSLIP/39<code></li>
+<li></code>bsref://lab/ZIPSLIP/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

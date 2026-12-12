@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-GOOGLEWEBTOOLKITGWT-01`
+02. `'bsref-GOOGLEWEBTOOLKITGWT-02'`
+03. `"bsref-GOOGLEWEBTOOLKITGWT-03"`
+04. `<bsref-GOOGLEWEBTOOLKITGWT-04>`
+05. `&lt;bsref-GOOGLEWEBTOOLKITGWT-05&gt;`
+06. `%26lt%3Bbsref-GOOGLEWEBTOOLKITGWT-06%26gt%3B`
+07. `bsref-GOOGLEWEBTOOLKITGWT-07%00`
+08. `bsref+GOOGLEWEBTOOLKITGWT+08`
+09. `bsref%20GOOGLEWEBTOOLKITGWT%2009`
+10. `..%2Fbsref-GOOGLEWEBTOOLKITGWT-10`
+11. `{{bsref-GOOGLEWEBTOOLKITGWT-11}}`
+12. `{{bsref-GOOGLEWEBTOOLKITGWT-12}}`
+13. `{{bsref-GOOGLEWEBTOOLKITGWT-13}}`
+14. `{{bsref-GOOGLEWEBTOOLKITGWT-14}}`
+15. `{{bsref-GOOGLEWEBTOOLKITGWT-15}}`
+16. `{{bsref-GOOGLEWEBTOOLKITGWT-16}}`
+17. `{{bsref-GOOGLEWEBTOOLKITGWT-17}}`
+18. `{{bsref-GOOGLEWEBTOOLKITGWT-18}}`
+19. `{{bsref-GOOGLEWEBTOOLKITGWT-19}}`
+20. `{{bsref-GOOGLEWEBTOOLKITGWT-20}}`
+21. `${bsref-GOOGLEWEBTOOLKITGWT-21}`
+22. `${bsref-GOOGLEWEBTOOLKITGWT-22}`
+23. `${bsref-GOOGLEWEBTOOLKITGWT-23}`
+24. `${bsref-GOOGLEWEBTOOLKITGWT-24}`
+25. `${bsref-GOOGLEWEBTOOLKITGWT-25}`
+26. `${bsref-GOOGLEWEBTOOLKITGWT-26}`
+27. `${bsref-GOOGLEWEBTOOLKITGWT-27}`
+28. `${bsref-GOOGLEWEBTOOLKITGWT-28}`
+29. `${bsref-GOOGLEWEBTOOLKITGWT-29}`
+30. `${bsref-GOOGLEWEBTOOLKITGWT-30}`
+31. `[GOOGLEWEBTOOLKITGWT-21]`
+32. `{GOOGLEWEBTOOLKITGWT-22}`
+33. `(bsref:GOOGLEWEBTOOLKITGWT:23)`
+34. `{"marker":"GOOGLEWEBTOOLKITGWT-24"}`
+35. `[GOOGLEWEBTOOLKITGWT-25]`
+36. `{GOOGLEWEBTOOLKITGWT-26}`
+37. `(bsref:GOOGLEWEBTOOLKITGWT:27)`
+38. `{"marker":"GOOGLEWEBTOOLKITGWT-28"}`
+39. `[GOOGLEWEBTOOLKITGWT-29]`
+40. `{GOOGLEWEBTOOLKITGWT-30}`
+41. `bsref://lab/GOOGLEWEBTOOLKITGWT/31`
+42. `bsref://lab/GOOGLEWEBTOOLKITGWT/32`
+43. `bsref://lab/GOOGLEWEBTOOLKITGWT/33`
+44. `bsref://lab/GOOGLEWEBTOOLKITGWT/34`
+45. `bsref://lab/GOOGLEWEBTOOLKITGWT/35`
+46. `bsref://lab/GOOGLEWEBTOOLKITGWT/36`
+47. `bsref://lab/GOOGLEWEBTOOLKITGWT/37`
+48. `bsref://lab/GOOGLEWEBTOOLKITGWT/38`
+49. `bsref://lab/GOOGLEWEBTOOLKITGWT/39`
+50. `bsref://lab/GOOGLEWEBTOOLKITGWT/40`
+
 
 
 ## Detection / Review

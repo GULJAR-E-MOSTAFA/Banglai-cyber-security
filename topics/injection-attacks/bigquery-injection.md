@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-BIGQUERYINJECTION-01`
+02. `'bsref-BIGQUERYINJECTION-02'`
+03. `"bsref-BIGQUERYINJECTION-03"`
+04. `<bsref-BIGQUERYINJECTION-04>`
+05. `&lt;bsref-BIGQUERYINJECTION-05&gt;`
+06. `%26lt%3Bbsref-BIGQUERYINJECTION-06%26gt%3B`
+07. `bsref-BIGQUERYINJECTION-07%00`
+08. `bsref+BIGQUERYINJECTION+08`
+09. `bsref%20BIGQUERYINJECTION%2009`
+10. `..%2Fbsref-BIGQUERYINJECTION-10`
+11. `{{bsref-BIGQUERYINJECTION-11}}`
+12. `{{bsref-BIGQUERYINJECTION-12}}`
+13. `{{bsref-BIGQUERYINJECTION-13}}`
+14. `{{bsref-BIGQUERYINJECTION-14}}`
+15. `{{bsref-BIGQUERYINJECTION-15}}`
+16. `{{bsref-BIGQUERYINJECTION-16}}`
+17. `{{bsref-BIGQUERYINJECTION-17}}`
+18. `{{bsref-BIGQUERYINJECTION-18}}`
+19. `{{bsref-BIGQUERYINJECTION-19}}`
+20. `{{bsref-BIGQUERYINJECTION-20}}`
+21. `${bsref-BIGQUERYINJECTION-21}`
+22. `${bsref-BIGQUERYINJECTION-22}`
+23. `${bsref-BIGQUERYINJECTION-23}`
+24. `${bsref-BIGQUERYINJECTION-24}`
+25. `${bsref-BIGQUERYINJECTION-25}`
+26. `${bsref-BIGQUERYINJECTION-26}`
+27. `${bsref-BIGQUERYINJECTION-27}`
+28. `${bsref-BIGQUERYINJECTION-28}`
+29. `${bsref-BIGQUERYINJECTION-29}`
+30. `${bsref-BIGQUERYINJECTION-30}`
+31. `[BIGQUERYINJECTION-21]`
+32. `{BIGQUERYINJECTION-22}`
+33. `(bsref:BIGQUERYINJECTION:23)`
+34. `{"marker":"BIGQUERYINJECTION-24"}`
+35. `[BIGQUERYINJECTION-25]`
+36. `{BIGQUERYINJECTION-26}`
+37. `(bsref:BIGQUERYINJECTION:27)`
+38. `{"marker":"BIGQUERYINJECTION-28"}`
+39. `[BIGQUERYINJECTION-29]`
+40. `{BIGQUERYINJECTION-30}`
+41. `bsref://lab/BIGQUERYINJECTION/31`
+42. `bsref://lab/BIGQUERYINJECTION/32`
+43. `bsref://lab/BIGQUERYINJECTION/33`
+44. `bsref://lab/BIGQUERYINJECTION/34`
+45. `bsref://lab/BIGQUERYINJECTION/35`
+46. `bsref://lab/BIGQUERYINJECTION/36`
+47. `bsref://lab/BIGQUERYINJECTION/37`
+48. `bsref://lab/BIGQUERYINJECTION/38`
+49. `bsref://lab/BIGQUERYINJECTION/39`
+50. `bsref://lab/BIGQUERYINJECTION/40`
+
 
 
 ## Detection / Review

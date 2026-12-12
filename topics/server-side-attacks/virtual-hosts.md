@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-VIRTUALHOSTS-01`
+02. `'bsref-VIRTUALHOSTS-02'`
+03. `"bsref-VIRTUALHOSTS-03"`
+04. `<bsref-VIRTUALHOSTS-04>`
+05. `&lt;bsref-VIRTUALHOSTS-05&gt;`
+06. `%26lt%3Bbsref-VIRTUALHOSTS-06%26gt%3B`
+07. `bsref-VIRTUALHOSTS-07%00`
+08. `bsref+VIRTUALHOSTS+08`
+09. `bsref%20VIRTUALHOSTS%2009`
+10. `..%2Fbsref-VIRTUALHOSTS-10`
+11. `{{bsref-VIRTUALHOSTS-11}}`
+12. `{{bsref-VIRTUALHOSTS-12}}`
+13. `{{bsref-VIRTUALHOSTS-13}}`
+14. `{{bsref-VIRTUALHOSTS-14}}`
+15. `{{bsref-VIRTUALHOSTS-15}}`
+16. `{{bsref-VIRTUALHOSTS-16}}`
+17. `{{bsref-VIRTUALHOSTS-17}}`
+18. `{{bsref-VIRTUALHOSTS-18}}`
+19. `{{bsref-VIRTUALHOSTS-19}}`
+20. `{{bsref-VIRTUALHOSTS-20}}`
+21. `${bsref-VIRTUALHOSTS-21}`
+22. `${bsref-VIRTUALHOSTS-22}`
+23. `${bsref-VIRTUALHOSTS-23}`
+24. `${bsref-VIRTUALHOSTS-24}`
+25. `${bsref-VIRTUALHOSTS-25}`
+26. `${bsref-VIRTUALHOSTS-26}`
+27. `${bsref-VIRTUALHOSTS-27}`
+28. `${bsref-VIRTUALHOSTS-28}`
+29. `${bsref-VIRTUALHOSTS-29}`
+30. `${bsref-VIRTUALHOSTS-30}`
+31. `[VIRTUALHOSTS-21]`
+32. `{VIRTUALHOSTS-22}`
+33. `(bsref:VIRTUALHOSTS:23)`
+34. `{"marker":"VIRTUALHOSTS-24"}`
+35. `[VIRTUALHOSTS-25]`
+36. `{VIRTUALHOSTS-26}`
+37. `(bsref:VIRTUALHOSTS:27)`
+38. `{"marker":"VIRTUALHOSTS-28"}`
+39. `[VIRTUALHOSTS-29]`
+40. `{VIRTUALHOSTS-30}`
+41. `bsref://lab/VIRTUALHOSTS/31`
+42. `bsref://lab/VIRTUALHOSTS/32`
+43. `bsref://lab/VIRTUALHOSTS/33`
+44. `bsref://lab/VIRTUALHOSTS/34`
+45. `bsref://lab/VIRTUALHOSTS/35`
+46. `bsref://lab/VIRTUALHOSTS/36`
+47. `bsref://lab/VIRTUALHOSTS/37`
+48. `bsref://lab/VIRTUALHOSTS/38`
+49. `bsref://lab/VIRTUALHOSTS/39`
+50. `bsref://lab/VIRTUALHOSTS/40`
+
 
 
 ## Detection / Review

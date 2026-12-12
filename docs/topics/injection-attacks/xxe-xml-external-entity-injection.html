@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: <!DOCTYPE xxe [<!ENTITY test SYSTEM "file:///etc/hostname">]></p>
 <p>Altered marker:  &test;</p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> শুধু নিজের lab fixture ব্যবহার করুন; OS বা অন্য tenant-এর data read না।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-XXEXMLEXTERNALENTITYINJE-01<code></li>
+<li></code>'bsref-XXEXMLEXTERNALENTITYINJE-02'<code></li>
+<li></code>"bsref-XXEXMLEXTERNALENTITYINJE-03"<code></li>
+<li></code><bsref-XXEXMLEXTERNALENTITYINJE-04><code></li>
+<li></code>&lt;bsref-XXEXMLEXTERNALENTITYINJE-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-XXEXMLEXTERNALENTITYINJE-06%26gt%3B<code></li>
+<li></code>bsref-XXEXMLEXTERNALENTITYINJE-07%00<code></li>
+<li></code>bsref+XXEXMLEXTERNALENTITYINJE+08<code></li>
+<li></code>bsref%20XXEXMLEXTERNALENTITYINJE%2009<code></li>
+<li></code>..%2Fbsref-XXEXMLEXTERNALENTITYINJE-10<code></li>
+<li></code>{{bsref-XXEXMLEXTERNALENTITYINJE-11}}<code></li>
+<li></code>{{bsref-XXEXMLEXTERNALENTITYINJE-12}}<code></li>
+<li></code>{{bsref-XXEXMLEXTERNALENTITYINJE-13}}<code></li>
+<li></code>{{bsref-XXEXMLEXTERNALENTITYINJE-14}}<code></li>
+<li></code>{{bsref-XXEXMLEXTERNALENTITYINJE-15}}<code></li>
+<li></code>{{bsref-XXEXMLEXTERNALENTITYINJE-16}}<code></li>
+<li></code>{{bsref-XXEXMLEXTERNALENTITYINJE-17}}<code></li>
+<li></code>{{bsref-XXEXMLEXTERNALENTITYINJE-18}}<code></li>
+<li></code>{{bsref-XXEXMLEXTERNALENTITYINJE-19}}<code></li>
+<li></code>{{bsref-XXEXMLEXTERNALENTITYINJE-20}}<code></li>
+<li></code>${bsref-XXEXMLEXTERNALENTITYINJE-21}<code></li>
+<li></code>${bsref-XXEXMLEXTERNALENTITYINJE-22}<code></li>
+<li></code>${bsref-XXEXMLEXTERNALENTITYINJE-23}<code></li>
+<li></code>${bsref-XXEXMLEXTERNALENTITYINJE-24}<code></li>
+<li></code>${bsref-XXEXMLEXTERNALENTITYINJE-25}<code></li>
+<li></code>${bsref-XXEXMLEXTERNALENTITYINJE-26}<code></li>
+<li></code>${bsref-XXEXMLEXTERNALENTITYINJE-27}<code></li>
+<li></code>${bsref-XXEXMLEXTERNALENTITYINJE-28}<code></li>
+<li></code>${bsref-XXEXMLEXTERNALENTITYINJE-29}<code></li>
+<li></code>${bsref-XXEXMLEXTERNALENTITYINJE-30}<code></li>
+<li></code>[XXEXMLEXTERNALENTITYINJE-21]<code></li>
+<li></code>{XXEXMLEXTERNALENTITYINJE-22}<code></li>
+<li></code>(bsref:XXEXMLEXTERNALENTITYINJE:23)<code></li>
+<li></code>{"marker":"XXEXMLEXTERNALENTITYINJE-24"}<code></li>
+<li></code>[XXEXMLEXTERNALENTITYINJE-25]<code></li>
+<li></code>{XXEXMLEXTERNALENTITYINJE-26}<code></li>
+<li></code>(bsref:XXEXMLEXTERNALENTITYINJE:27)<code></li>
+<li></code>{"marker":"XXEXMLEXTERNALENTITYINJE-28"}<code></li>
+<li></code>[XXEXMLEXTERNALENTITYINJE-29]<code></li>
+<li></code>{XXEXMLEXTERNALENTITYINJE-30}<code></li>
+<li></code>bsref://lab/XXEXMLEXTERNALENTITYINJE/31<code></li>
+<li></code>bsref://lab/XXEXMLEXTERNALENTITYINJE/32<code></li>
+<li></code>bsref://lab/XXEXMLEXTERNALENTITYINJE/33<code></li>
+<li></code>bsref://lab/XXEXMLEXTERNALENTITYINJE/34<code></li>
+<li></code>bsref://lab/XXEXMLEXTERNALENTITYINJE/35<code></li>
+<li></code>bsref://lab/XXEXMLEXTERNALENTITYINJE/36<code></li>
+<li></code>bsref://lab/XXEXMLEXTERNALENTITYINJE/37<code></li>
+<li></code>bsref://lab/XXEXMLEXTERNALENTITYINJE/38<code></li>
+<li></code>bsref://lab/XXEXMLEXTERNALENTITYINJE/39<code></li>
+<li></code>bsref://lab/XXEXMLEXTERNALENTITYINJE/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

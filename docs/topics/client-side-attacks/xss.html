@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: <script>document.title='xss-test'</script></p>
 <p>Altered marker:  <img src=x onerror="document.title='xss-test'"></p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> DOM sink এবং reflected input; একচেটিয়া body, attribute বা JavaScript context আলাদাভাবে যাচাই করুন।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-XSS-01<code></li>
+<li></code>'bsref-XSS-02'<code></li>
+<li></code>"bsref-XSS-03"<code></li>
+<li></code><bsref-XSS-04><code></li>
+<li></code>&lt;bsref-XSS-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-XSS-06%26gt%3B<code></li>
+<li></code>bsref-XSS-07%00<code></li>
+<li></code>bsref+XSS+08<code></li>
+<li></code>bsref%20XSS%2009<code></li>
+<li></code>..%2Fbsref-XSS-10<code></li>
+<li></code>{{bsref-XSS-11}}<code></li>
+<li></code>{{bsref-XSS-12}}<code></li>
+<li></code>{{bsref-XSS-13}}<code></li>
+<li></code>{{bsref-XSS-14}}<code></li>
+<li></code>{{bsref-XSS-15}}<code></li>
+<li></code>{{bsref-XSS-16}}<code></li>
+<li></code>{{bsref-XSS-17}}<code></li>
+<li></code>{{bsref-XSS-18}}<code></li>
+<li></code>{{bsref-XSS-19}}<code></li>
+<li></code>{{bsref-XSS-20}}<code></li>
+<li></code>${bsref-XSS-21}<code></li>
+<li></code>${bsref-XSS-22}<code></li>
+<li></code>${bsref-XSS-23}<code></li>
+<li></code>${bsref-XSS-24}<code></li>
+<li></code>${bsref-XSS-25}<code></li>
+<li></code>${bsref-XSS-26}<code></li>
+<li></code>${bsref-XSS-27}<code></li>
+<li></code>${bsref-XSS-28}<code></li>
+<li></code>${bsref-XSS-29}<code></li>
+<li></code>${bsref-XSS-30}<code></li>
+<li></code>[XSS-21]<code></li>
+<li></code>{XSS-22}<code></li>
+<li></code>(bsref:XSS:23)<code></li>
+<li></code>{"marker":"XSS-24"}<code></li>
+<li></code>[XSS-25]<code></li>
+<li></code>{XSS-26}<code></li>
+<li></code>(bsref:XSS:27)<code></li>
+<li></code>{"marker":"XSS-28"}<code></li>
+<li></code>[XSS-29]<code></li>
+<li></code>{XSS-30}<code></li>
+<li></code>bsref://lab/XSS/31<code></li>
+<li></code>bsref://lab/XSS/32<code></li>
+<li></code>bsref://lab/XSS/33<code></li>
+<li></code>bsref://lab/XSS/34<code></li>
+<li></code>bsref://lab/XSS/35<code></li>
+<li></code>bsref://lab/XSS/36<code></li>
+<li></code>bsref://lab/XSS/37<code></li>
+<li></code>bsref://lab/XSS/38<code></li>
+<li></code>bsref://lab/XSS/39<code></li>
+<li></code>bsref://lab/XSS/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

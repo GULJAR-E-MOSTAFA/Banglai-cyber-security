@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-CSSINJECTION-01<code></li>
+<li></code>'bsref-CSSINJECTION-02'<code></li>
+<li></code>"bsref-CSSINJECTION-03"<code></li>
+<li></code><bsref-CSSINJECTION-04><code></li>
+<li></code>&lt;bsref-CSSINJECTION-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-CSSINJECTION-06%26gt%3B<code></li>
+<li></code>bsref-CSSINJECTION-07%00<code></li>
+<li></code>bsref+CSSINJECTION+08<code></li>
+<li></code>bsref%20CSSINJECTION%2009<code></li>
+<li></code>..%2Fbsref-CSSINJECTION-10<code></li>
+<li></code>{{bsref-CSSINJECTION-11}}<code></li>
+<li></code>{{bsref-CSSINJECTION-12}}<code></li>
+<li></code>{{bsref-CSSINJECTION-13}}<code></li>
+<li></code>{{bsref-CSSINJECTION-14}}<code></li>
+<li></code>{{bsref-CSSINJECTION-15}}<code></li>
+<li></code>{{bsref-CSSINJECTION-16}}<code></li>
+<li></code>{{bsref-CSSINJECTION-17}}<code></li>
+<li></code>{{bsref-CSSINJECTION-18}}<code></li>
+<li></code>{{bsref-CSSINJECTION-19}}<code></li>
+<li></code>{{bsref-CSSINJECTION-20}}<code></li>
+<li></code>${bsref-CSSINJECTION-21}<code></li>
+<li></code>${bsref-CSSINJECTION-22}<code></li>
+<li></code>${bsref-CSSINJECTION-23}<code></li>
+<li></code>${bsref-CSSINJECTION-24}<code></li>
+<li></code>${bsref-CSSINJECTION-25}<code></li>
+<li></code>${bsref-CSSINJECTION-26}<code></li>
+<li></code>${bsref-CSSINJECTION-27}<code></li>
+<li></code>${bsref-CSSINJECTION-28}<code></li>
+<li></code>${bsref-CSSINJECTION-29}<code></li>
+<li></code>${bsref-CSSINJECTION-30}<code></li>
+<li></code>[CSSINJECTION-21]<code></li>
+<li></code>{CSSINJECTION-22}<code></li>
+<li></code>(bsref:CSSINJECTION:23)<code></li>
+<li></code>{"marker":"CSSINJECTION-24"}<code></li>
+<li></code>[CSSINJECTION-25]<code></li>
+<li></code>{CSSINJECTION-26}<code></li>
+<li></code>(bsref:CSSINJECTION:27)<code></li>
+<li></code>{"marker":"CSSINJECTION-28"}<code></li>
+<li></code>[CSSINJECTION-29]<code></li>
+<li></code>{CSSINJECTION-30}<code></li>
+<li></code>bsref://lab/CSSINJECTION/31<code></li>
+<li></code>bsref://lab/CSSINJECTION/32<code></li>
+<li></code>bsref://lab/CSSINJECTION/33<code></li>
+<li></code>bsref://lab/CSSINJECTION/34<code></li>
+<li></code>bsref://lab/CSSINJECTION/35<code></li>
+<li></code>bsref://lab/CSSINJECTION/36<code></li>
+<li></code>bsref://lab/CSSINJECTION/37<code></li>
+<li></code>bsref://lab/CSSINJECTION/38<code></li>
+<li></code>bsref://lab/CSSINJECTION/39<code></li>
+<li></code>bsref://lab/CSSINJECTION/40<code></li>
+</ol>
 <h2>CSS Injection Payload Types</h2>
 <ul>
 <li><a href="#css-selectors">CSS Selectors</a></li>

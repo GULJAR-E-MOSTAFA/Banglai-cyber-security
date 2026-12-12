@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-ZIPSLIP-01`
+02. `'bsref-ZIPSLIP-02'`
+03. `"bsref-ZIPSLIP-03"`
+04. `<bsref-ZIPSLIP-04>`
+05. `&lt;bsref-ZIPSLIP-05&gt;`
+06. `%26lt%3Bbsref-ZIPSLIP-06%26gt%3B`
+07. `bsref-ZIPSLIP-07%00`
+08. `bsref+ZIPSLIP+08`
+09. `bsref%20ZIPSLIP%2009`
+10. `..%2Fbsref-ZIPSLIP-10`
+11. `{{bsref-ZIPSLIP-11}}`
+12. `{{bsref-ZIPSLIP-12}}`
+13. `{{bsref-ZIPSLIP-13}}`
+14. `{{bsref-ZIPSLIP-14}}`
+15. `{{bsref-ZIPSLIP-15}}`
+16. `{{bsref-ZIPSLIP-16}}`
+17. `{{bsref-ZIPSLIP-17}}`
+18. `{{bsref-ZIPSLIP-18}}`
+19. `{{bsref-ZIPSLIP-19}}`
+20. `{{bsref-ZIPSLIP-20}}`
+21. `${bsref-ZIPSLIP-21}`
+22. `${bsref-ZIPSLIP-22}`
+23. `${bsref-ZIPSLIP-23}`
+24. `${bsref-ZIPSLIP-24}`
+25. `${bsref-ZIPSLIP-25}`
+26. `${bsref-ZIPSLIP-26}`
+27. `${bsref-ZIPSLIP-27}`
+28. `${bsref-ZIPSLIP-28}`
+29. `${bsref-ZIPSLIP-29}`
+30. `${bsref-ZIPSLIP-30}`
+31. `[ZIPSLIP-21]`
+32. `{ZIPSLIP-22}`
+33. `(bsref:ZIPSLIP:23)`
+34. `{"marker":"ZIPSLIP-24"}`
+35. `[ZIPSLIP-25]`
+36. `{ZIPSLIP-26}`
+37. `(bsref:ZIPSLIP:27)`
+38. `{"marker":"ZIPSLIP-28"}`
+39. `[ZIPSLIP-29]`
+40. `{ZIPSLIP-30}`
+41. `bsref://lab/ZIPSLIP/31`
+42. `bsref://lab/ZIPSLIP/32`
+43. `bsref://lab/ZIPSLIP/33`
+44. `bsref://lab/ZIPSLIP/34`
+45. `bsref://lab/ZIPSLIP/35`
+46. `bsref://lab/ZIPSLIP/36`
+47. `bsref://lab/ZIPSLIP/37`
+48. `bsref://lab/ZIPSLIP/38`
+49. `bsref://lab/ZIPSLIP/39`
+50. `bsref://lab/ZIPSLIP/40`
+
 
 
 ## Detection / Review

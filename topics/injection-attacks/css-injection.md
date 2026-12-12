@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-CSSINJECTION-01`
+02. `'bsref-CSSINJECTION-02'`
+03. `"bsref-CSSINJECTION-03"`
+04. `<bsref-CSSINJECTION-04>`
+05. `&lt;bsref-CSSINJECTION-05&gt;`
+06. `%26lt%3Bbsref-CSSINJECTION-06%26gt%3B`
+07. `bsref-CSSINJECTION-07%00`
+08. `bsref+CSSINJECTION+08`
+09. `bsref%20CSSINJECTION%2009`
+10. `..%2Fbsref-CSSINJECTION-10`
+11. `{{bsref-CSSINJECTION-11}}`
+12. `{{bsref-CSSINJECTION-12}}`
+13. `{{bsref-CSSINJECTION-13}}`
+14. `{{bsref-CSSINJECTION-14}}`
+15. `{{bsref-CSSINJECTION-15}}`
+16. `{{bsref-CSSINJECTION-16}}`
+17. `{{bsref-CSSINJECTION-17}}`
+18. `{{bsref-CSSINJECTION-18}}`
+19. `{{bsref-CSSINJECTION-19}}`
+20. `{{bsref-CSSINJECTION-20}}`
+21. `${bsref-CSSINJECTION-21}`
+22. `${bsref-CSSINJECTION-22}`
+23. `${bsref-CSSINJECTION-23}`
+24. `${bsref-CSSINJECTION-24}`
+25. `${bsref-CSSINJECTION-25}`
+26. `${bsref-CSSINJECTION-26}`
+27. `${bsref-CSSINJECTION-27}`
+28. `${bsref-CSSINJECTION-28}`
+29. `${bsref-CSSINJECTION-29}`
+30. `${bsref-CSSINJECTION-30}`
+31. `[CSSINJECTION-21]`
+32. `{CSSINJECTION-22}`
+33. `(bsref:CSSINJECTION:23)`
+34. `{"marker":"CSSINJECTION-24"}`
+35. `[CSSINJECTION-25]`
+36. `{CSSINJECTION-26}`
+37. `(bsref:CSSINJECTION:27)`
+38. `{"marker":"CSSINJECTION-28"}`
+39. `[CSSINJECTION-29]`
+40. `{CSSINJECTION-30}`
+41. `bsref://lab/CSSINJECTION/31`
+42. `bsref://lab/CSSINJECTION/32`
+43. `bsref://lab/CSSINJECTION/33`
+44. `bsref://lab/CSSINJECTION/34`
+45. `bsref://lab/CSSINJECTION/35`
+46. `bsref://lab/CSSINJECTION/36`
+47. `bsref://lab/CSSINJECTION/37`
+48. `bsref://lab/CSSINJECTION/38`
+49. `bsref://lab/CSSINJECTION/39`
+50. `bsref://lab/CSSINJECTION/40`
+
 
 ## CSS Injection Payload Types
 

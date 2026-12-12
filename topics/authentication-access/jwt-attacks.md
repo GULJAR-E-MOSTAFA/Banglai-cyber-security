@@ -47,6 +47,61 @@ Altered marker:  kid বা jku claim পরিবর্তন
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-JWTATTACKS-01`
+02. `'bsref-JWTATTACKS-02'`
+03. `"bsref-JWTATTACKS-03"`
+04. `<bsref-JWTATTACKS-04>`
+05. `&lt;bsref-JWTATTACKS-05&gt;`
+06. `%26lt%3Bbsref-JWTATTACKS-06%26gt%3B`
+07. `bsref-JWTATTACKS-07%00`
+08. `bsref+JWTATTACKS+08`
+09. `bsref%20JWTATTACKS%2009`
+10. `..%2Fbsref-JWTATTACKS-10`
+11. `{{bsref-JWTATTACKS-11}}`
+12. `{{bsref-JWTATTACKS-12}}`
+13. `{{bsref-JWTATTACKS-13}}`
+14. `{{bsref-JWTATTACKS-14}}`
+15. `{{bsref-JWTATTACKS-15}}`
+16. `{{bsref-JWTATTACKS-16}}`
+17. `{{bsref-JWTATTACKS-17}}`
+18. `{{bsref-JWTATTACKS-18}}`
+19. `{{bsref-JWTATTACKS-19}}`
+20. `{{bsref-JWTATTACKS-20}}`
+21. `${bsref-JWTATTACKS-21}`
+22. `${bsref-JWTATTACKS-22}`
+23. `${bsref-JWTATTACKS-23}`
+24. `${bsref-JWTATTACKS-24}`
+25. `${bsref-JWTATTACKS-25}`
+26. `${bsref-JWTATTACKS-26}`
+27. `${bsref-JWTATTACKS-27}`
+28. `${bsref-JWTATTACKS-28}`
+29. `${bsref-JWTATTACKS-29}`
+30. `${bsref-JWTATTACKS-30}`
+31. `[JWTATTACKS-21]`
+32. `{JWTATTACKS-22}`
+33. `(bsref:JWTATTACKS:23)`
+34. `{"marker":"JWTATTACKS-24"}`
+35. `[JWTATTACKS-25]`
+36. `{JWTATTACKS-26}`
+37. `(bsref:JWTATTACKS:27)`
+38. `{"marker":"JWTATTACKS-28"}`
+39. `[JWTATTACKS-29]`
+40. `{JWTATTACKS-30}`
+41. `bsref://lab/JWTATTACKS/31`
+42. `bsref://lab/JWTATTACKS/32`
+43. `bsref://lab/JWTATTACKS/33`
+44. `bsref://lab/JWTATTACKS/34`
+45. `bsref://lab/JWTATTACKS/35`
+46. `bsref://lab/JWTATTACKS/36`
+47. `bsref://lab/JWTATTACKS/37`
+48. `bsref://lab/JWTATTACKS/38`
+49. `bsref://lab/JWTATTACKS/39`
+50. `bsref://lab/JWTATTACKS/40`
+
 
 
 ## Detection / Review

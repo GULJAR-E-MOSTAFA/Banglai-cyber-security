@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-SUBDOMAINENUMERATION-01`
+02. `'bsref-SUBDOMAINENUMERATION-02'`
+03. `"bsref-SUBDOMAINENUMERATION-03"`
+04. `<bsref-SUBDOMAINENUMERATION-04>`
+05. `&lt;bsref-SUBDOMAINENUMERATION-05&gt;`
+06. `%26lt%3Bbsref-SUBDOMAINENUMERATION-06%26gt%3B`
+07. `bsref-SUBDOMAINENUMERATION-07%00`
+08. `bsref+SUBDOMAINENUMERATION+08`
+09. `bsref%20SUBDOMAINENUMERATION%2009`
+10. `..%2Fbsref-SUBDOMAINENUMERATION-10`
+11. `{{bsref-SUBDOMAINENUMERATION-11}}`
+12. `{{bsref-SUBDOMAINENUMERATION-12}}`
+13. `{{bsref-SUBDOMAINENUMERATION-13}}`
+14. `{{bsref-SUBDOMAINENUMERATION-14}}`
+15. `{{bsref-SUBDOMAINENUMERATION-15}}`
+16. `{{bsref-SUBDOMAINENUMERATION-16}}`
+17. `{{bsref-SUBDOMAINENUMERATION-17}}`
+18. `{{bsref-SUBDOMAINENUMERATION-18}}`
+19. `{{bsref-SUBDOMAINENUMERATION-19}}`
+20. `{{bsref-SUBDOMAINENUMERATION-20}}`
+21. `${bsref-SUBDOMAINENUMERATION-21}`
+22. `${bsref-SUBDOMAINENUMERATION-22}`
+23. `${bsref-SUBDOMAINENUMERATION-23}`
+24. `${bsref-SUBDOMAINENUMERATION-24}`
+25. `${bsref-SUBDOMAINENUMERATION-25}`
+26. `${bsref-SUBDOMAINENUMERATION-26}`
+27. `${bsref-SUBDOMAINENUMERATION-27}`
+28. `${bsref-SUBDOMAINENUMERATION-28}`
+29. `${bsref-SUBDOMAINENUMERATION-29}`
+30. `${bsref-SUBDOMAINENUMERATION-30}`
+31. `[SUBDOMAINENUMERATION-21]`
+32. `{SUBDOMAINENUMERATION-22}`
+33. `(bsref:SUBDOMAINENUMERATION:23)`
+34. `{"marker":"SUBDOMAINENUMERATION-24"}`
+35. `[SUBDOMAINENUMERATION-25]`
+36. `{SUBDOMAINENUMERATION-26}`
+37. `(bsref:SUBDOMAINENUMERATION:27)`
+38. `{"marker":"SUBDOMAINENUMERATION-28"}`
+39. `[SUBDOMAINENUMERATION-29]`
+40. `{SUBDOMAINENUMERATION-30}`
+41. `bsref://lab/SUBDOMAINENUMERATION/31`
+42. `bsref://lab/SUBDOMAINENUMERATION/32`
+43. `bsref://lab/SUBDOMAINENUMERATION/33`
+44. `bsref://lab/SUBDOMAINENUMERATION/34`
+45. `bsref://lab/SUBDOMAINENUMERATION/35`
+46. `bsref://lab/SUBDOMAINENUMERATION/36`
+47. `bsref://lab/SUBDOMAINENUMERATION/37`
+48. `bsref://lab/SUBDOMAINENUMERATION/38`
+49. `bsref://lab/SUBDOMAINENUMERATION/39`
+50. `bsref://lab/SUBDOMAINENUMERATION/40`
+
 
 
 ## Detection / Review

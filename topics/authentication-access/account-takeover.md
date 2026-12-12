@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-ACCOUNTTAKEOVER-01`
+02. `'bsref-ACCOUNTTAKEOVER-02'`
+03. `"bsref-ACCOUNTTAKEOVER-03"`
+04. `<bsref-ACCOUNTTAKEOVER-04>`
+05. `&lt;bsref-ACCOUNTTAKEOVER-05&gt;`
+06. `%26lt%3Bbsref-ACCOUNTTAKEOVER-06%26gt%3B`
+07. `bsref-ACCOUNTTAKEOVER-07%00`
+08. `bsref+ACCOUNTTAKEOVER+08`
+09. `bsref%20ACCOUNTTAKEOVER%2009`
+10. `..%2Fbsref-ACCOUNTTAKEOVER-10`
+11. `{{bsref-ACCOUNTTAKEOVER-11}}`
+12. `{{bsref-ACCOUNTTAKEOVER-12}}`
+13. `{{bsref-ACCOUNTTAKEOVER-13}}`
+14. `{{bsref-ACCOUNTTAKEOVER-14}}`
+15. `{{bsref-ACCOUNTTAKEOVER-15}}`
+16. `{{bsref-ACCOUNTTAKEOVER-16}}`
+17. `{{bsref-ACCOUNTTAKEOVER-17}}`
+18. `{{bsref-ACCOUNTTAKEOVER-18}}`
+19. `{{bsref-ACCOUNTTAKEOVER-19}}`
+20. `{{bsref-ACCOUNTTAKEOVER-20}}`
+21. `${bsref-ACCOUNTTAKEOVER-21}`
+22. `${bsref-ACCOUNTTAKEOVER-22}`
+23. `${bsref-ACCOUNTTAKEOVER-23}`
+24. `${bsref-ACCOUNTTAKEOVER-24}`
+25. `${bsref-ACCOUNTTAKEOVER-25}`
+26. `${bsref-ACCOUNTTAKEOVER-26}`
+27. `${bsref-ACCOUNTTAKEOVER-27}`
+28. `${bsref-ACCOUNTTAKEOVER-28}`
+29. `${bsref-ACCOUNTTAKEOVER-29}`
+30. `${bsref-ACCOUNTTAKEOVER-30}`
+31. `[ACCOUNTTAKEOVER-21]`
+32. `{ACCOUNTTAKEOVER-22}`
+33. `(bsref:ACCOUNTTAKEOVER:23)`
+34. `{"marker":"ACCOUNTTAKEOVER-24"}`
+35. `[ACCOUNTTAKEOVER-25]`
+36. `{ACCOUNTTAKEOVER-26}`
+37. `(bsref:ACCOUNTTAKEOVER:27)`
+38. `{"marker":"ACCOUNTTAKEOVER-28"}`
+39. `[ACCOUNTTAKEOVER-29]`
+40. `{ACCOUNTTAKEOVER-30}`
+41. `bsref://lab/ACCOUNTTAKEOVER/31`
+42. `bsref://lab/ACCOUNTTAKEOVER/32`
+43. `bsref://lab/ACCOUNTTAKEOVER/33`
+44. `bsref://lab/ACCOUNTTAKEOVER/34`
+45. `bsref://lab/ACCOUNTTAKEOVER/35`
+46. `bsref://lab/ACCOUNTTAKEOVER/36`
+47. `bsref://lab/ACCOUNTTAKEOVER/37`
+48. `bsref://lab/ACCOUNTTAKEOVER/38`
+49. `bsref://lab/ACCOUNTTAKEOVER/39`
+50. `bsref://lab/ACCOUNTTAKEOVER/40`
+
 
 
 ## Detection / Review

@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-LDAPINJECTION-01`
+02. `'bsref-LDAPINJECTION-02'`
+03. `"bsref-LDAPINJECTION-03"`
+04. `<bsref-LDAPINJECTION-04>`
+05. `&lt;bsref-LDAPINJECTION-05&gt;`
+06. `%26lt%3Bbsref-LDAPINJECTION-06%26gt%3B`
+07. `bsref-LDAPINJECTION-07%00`
+08. `bsref+LDAPINJECTION+08`
+09. `bsref%20LDAPINJECTION%2009`
+10. `..%2Fbsref-LDAPINJECTION-10`
+11. `{{bsref-LDAPINJECTION-11}}`
+12. `{{bsref-LDAPINJECTION-12}}`
+13. `{{bsref-LDAPINJECTION-13}}`
+14. `{{bsref-LDAPINJECTION-14}}`
+15. `{{bsref-LDAPINJECTION-15}}`
+16. `{{bsref-LDAPINJECTION-16}}`
+17. `{{bsref-LDAPINJECTION-17}}`
+18. `{{bsref-LDAPINJECTION-18}}`
+19. `{{bsref-LDAPINJECTION-19}}`
+20. `{{bsref-LDAPINJECTION-20}}`
+21. `${bsref-LDAPINJECTION-21}`
+22. `${bsref-LDAPINJECTION-22}`
+23. `${bsref-LDAPINJECTION-23}`
+24. `${bsref-LDAPINJECTION-24}`
+25. `${bsref-LDAPINJECTION-25}`
+26. `${bsref-LDAPINJECTION-26}`
+27. `${bsref-LDAPINJECTION-27}`
+28. `${bsref-LDAPINJECTION-28}`
+29. `${bsref-LDAPINJECTION-29}`
+30. `${bsref-LDAPINJECTION-30}`
+31. `[LDAPINJECTION-21]`
+32. `{LDAPINJECTION-22}`
+33. `(bsref:LDAPINJECTION:23)`
+34. `{"marker":"LDAPINJECTION-24"}`
+35. `[LDAPINJECTION-25]`
+36. `{LDAPINJECTION-26}`
+37. `(bsref:LDAPINJECTION:27)`
+38. `{"marker":"LDAPINJECTION-28"}`
+39. `[LDAPINJECTION-29]`
+40. `{LDAPINJECTION-30}`
+41. `bsref://lab/LDAPINJECTION/31`
+42. `bsref://lab/LDAPINJECTION/32`
+43. `bsref://lab/LDAPINJECTION/33`
+44. `bsref://lab/LDAPINJECTION/34`
+45. `bsref://lab/LDAPINJECTION/35`
+46. `bsref://lab/LDAPINJECTION/36`
+47. `bsref://lab/LDAPINJECTION/37`
+48. `bsref://lab/LDAPINJECTION/38`
+49. `bsref://lab/LDAPINJECTION/39`
+50. `bsref://lab/LDAPINJECTION/40`
+
 
 
 ## Detection / Review

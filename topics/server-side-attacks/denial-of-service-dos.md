@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-DENIALOFSERVICEDOS-01`
+02. `'bsref-DENIALOFSERVICEDOS-02'`
+03. `"bsref-DENIALOFSERVICEDOS-03"`
+04. `<bsref-DENIALOFSERVICEDOS-04>`
+05. `&lt;bsref-DENIALOFSERVICEDOS-05&gt;`
+06. `%26lt%3Bbsref-DENIALOFSERVICEDOS-06%26gt%3B`
+07. `bsref-DENIALOFSERVICEDOS-07%00`
+08. `bsref+DENIALOFSERVICEDOS+08`
+09. `bsref%20DENIALOFSERVICEDOS%2009`
+10. `..%2Fbsref-DENIALOFSERVICEDOS-10`
+11. `{{bsref-DENIALOFSERVICEDOS-11}}`
+12. `{{bsref-DENIALOFSERVICEDOS-12}}`
+13. `{{bsref-DENIALOFSERVICEDOS-13}}`
+14. `{{bsref-DENIALOFSERVICEDOS-14}}`
+15. `{{bsref-DENIALOFSERVICEDOS-15}}`
+16. `{{bsref-DENIALOFSERVICEDOS-16}}`
+17. `{{bsref-DENIALOFSERVICEDOS-17}}`
+18. `{{bsref-DENIALOFSERVICEDOS-18}}`
+19. `{{bsref-DENIALOFSERVICEDOS-19}}`
+20. `{{bsref-DENIALOFSERVICEDOS-20}}`
+21. `${bsref-DENIALOFSERVICEDOS-21}`
+22. `${bsref-DENIALOFSERVICEDOS-22}`
+23. `${bsref-DENIALOFSERVICEDOS-23}`
+24. `${bsref-DENIALOFSERVICEDOS-24}`
+25. `${bsref-DENIALOFSERVICEDOS-25}`
+26. `${bsref-DENIALOFSERVICEDOS-26}`
+27. `${bsref-DENIALOFSERVICEDOS-27}`
+28. `${bsref-DENIALOFSERVICEDOS-28}`
+29. `${bsref-DENIALOFSERVICEDOS-29}`
+30. `${bsref-DENIALOFSERVICEDOS-30}`
+31. `[DENIALOFSERVICEDOS-21]`
+32. `{DENIALOFSERVICEDOS-22}`
+33. `(bsref:DENIALOFSERVICEDOS:23)`
+34. `{"marker":"DENIALOFSERVICEDOS-24"}`
+35. `[DENIALOFSERVICEDOS-25]`
+36. `{DENIALOFSERVICEDOS-26}`
+37. `(bsref:DENIALOFSERVICEDOS:27)`
+38. `{"marker":"DENIALOFSERVICEDOS-28"}`
+39. `[DENIALOFSERVICEDOS-29]`
+40. `{DENIALOFSERVICEDOS-30}`
+41. `bsref://lab/DENIALOFSERVICEDOS/31`
+42. `bsref://lab/DENIALOFSERVICEDOS/32`
+43. `bsref://lab/DENIALOFSERVICEDOS/33`
+44. `bsref://lab/DENIALOFSERVICEDOS/34`
+45. `bsref://lab/DENIALOFSERVICEDOS/35`
+46. `bsref://lab/DENIALOFSERVICEDOS/36`
+47. `bsref://lab/DENIALOFSERVICEDOS/37`
+48. `bsref://lab/DENIALOFSERVICEDOS/38`
+49. `bsref://lab/DENIALOFSERVICEDOS/39`
+50. `bsref://lab/DENIALOFSERVICEDOS/40`
+
 
 
 ## Detection / Review

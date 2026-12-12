@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-MSSQLINJECTION-01`
+02. `'bsref-MSSQLINJECTION-02'`
+03. `"bsref-MSSQLINJECTION-03"`
+04. `<bsref-MSSQLINJECTION-04>`
+05. `&lt;bsref-MSSQLINJECTION-05&gt;`
+06. `%26lt%3Bbsref-MSSQLINJECTION-06%26gt%3B`
+07. `bsref-MSSQLINJECTION-07%00`
+08. `bsref+MSSQLINJECTION+08`
+09. `bsref%20MSSQLINJECTION%2009`
+10. `..%2Fbsref-MSSQLINJECTION-10`
+11. `{{bsref-MSSQLINJECTION-11}}`
+12. `{{bsref-MSSQLINJECTION-12}}`
+13. `{{bsref-MSSQLINJECTION-13}}`
+14. `{{bsref-MSSQLINJECTION-14}}`
+15. `{{bsref-MSSQLINJECTION-15}}`
+16. `{{bsref-MSSQLINJECTION-16}}`
+17. `{{bsref-MSSQLINJECTION-17}}`
+18. `{{bsref-MSSQLINJECTION-18}}`
+19. `{{bsref-MSSQLINJECTION-19}}`
+20. `{{bsref-MSSQLINJECTION-20}}`
+21. `${bsref-MSSQLINJECTION-21}`
+22. `${bsref-MSSQLINJECTION-22}`
+23. `${bsref-MSSQLINJECTION-23}`
+24. `${bsref-MSSQLINJECTION-24}`
+25. `${bsref-MSSQLINJECTION-25}`
+26. `${bsref-MSSQLINJECTION-26}`
+27. `${bsref-MSSQLINJECTION-27}`
+28. `${bsref-MSSQLINJECTION-28}`
+29. `${bsref-MSSQLINJECTION-29}`
+30. `${bsref-MSSQLINJECTION-30}`
+31. `[MSSQLINJECTION-21]`
+32. `{MSSQLINJECTION-22}`
+33. `(bsref:MSSQLINJECTION:23)`
+34. `{"marker":"MSSQLINJECTION-24"}`
+35. `[MSSQLINJECTION-25]`
+36. `{MSSQLINJECTION-26}`
+37. `(bsref:MSSQLINJECTION:27)`
+38. `{"marker":"MSSQLINJECTION-28"}`
+39. `[MSSQLINJECTION-29]`
+40. `{MSSQLINJECTION-30}`
+41. `bsref://lab/MSSQLINJECTION/31`
+42. `bsref://lab/MSSQLINJECTION/32`
+43. `bsref://lab/MSSQLINJECTION/33`
+44. `bsref://lab/MSSQLINJECTION/34`
+45. `bsref://lab/MSSQLINJECTION/35`
+46. `bsref://lab/MSSQLINJECTION/36`
+47. `bsref://lab/MSSQLINJECTION/37`
+48. `bsref://lab/MSSQLINJECTION/38`
+49. `bsref://lab/MSSQLINJECTION/39`
+50. `bsref://lab/MSSQLINJECTION/40`
+
 
 
 ## Detection / Review

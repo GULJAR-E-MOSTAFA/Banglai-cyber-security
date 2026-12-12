@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: ${{7*7}}</p>
 <p>Altered marker:  {{7*7}}</p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> template context অনুযায়ী inert arithmetic marker দিয়ে parser execution অনুমান যাচাই করুন।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-SERVERSIDETEMPLATEINJECT-01<code></li>
+<li></code>'bsref-SERVERSIDETEMPLATEINJECT-02'<code></li>
+<li></code>"bsref-SERVERSIDETEMPLATEINJECT-03"<code></li>
+<li></code><bsref-SERVERSIDETEMPLATEINJECT-04><code></li>
+<li></code>&lt;bsref-SERVERSIDETEMPLATEINJECT-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-SERVERSIDETEMPLATEINJECT-06%26gt%3B<code></li>
+<li></code>bsref-SERVERSIDETEMPLATEINJECT-07%00<code></li>
+<li></code>bsref+SERVERSIDETEMPLATEINJECT+08<code></li>
+<li></code>bsref%20SERVERSIDETEMPLATEINJECT%2009<code></li>
+<li></code>..%2Fbsref-SERVERSIDETEMPLATEINJECT-10<code></li>
+<li></code>{{bsref-SERVERSIDETEMPLATEINJECT-11}}<code></li>
+<li></code>{{bsref-SERVERSIDETEMPLATEINJECT-12}}<code></li>
+<li></code>{{bsref-SERVERSIDETEMPLATEINJECT-13}}<code></li>
+<li></code>{{bsref-SERVERSIDETEMPLATEINJECT-14}}<code></li>
+<li></code>{{bsref-SERVERSIDETEMPLATEINJECT-15}}<code></li>
+<li></code>{{bsref-SERVERSIDETEMPLATEINJECT-16}}<code></li>
+<li></code>{{bsref-SERVERSIDETEMPLATEINJECT-17}}<code></li>
+<li></code>{{bsref-SERVERSIDETEMPLATEINJECT-18}}<code></li>
+<li></code>{{bsref-SERVERSIDETEMPLATEINJECT-19}}<code></li>
+<li></code>{{bsref-SERVERSIDETEMPLATEINJECT-20}}<code></li>
+<li></code>${bsref-SERVERSIDETEMPLATEINJECT-21}<code></li>
+<li></code>${bsref-SERVERSIDETEMPLATEINJECT-22}<code></li>
+<li></code>${bsref-SERVERSIDETEMPLATEINJECT-23}<code></li>
+<li></code>${bsref-SERVERSIDETEMPLATEINJECT-24}<code></li>
+<li></code>${bsref-SERVERSIDETEMPLATEINJECT-25}<code></li>
+<li></code>${bsref-SERVERSIDETEMPLATEINJECT-26}<code></li>
+<li></code>${bsref-SERVERSIDETEMPLATEINJECT-27}<code></li>
+<li></code>${bsref-SERVERSIDETEMPLATEINJECT-28}<code></li>
+<li></code>${bsref-SERVERSIDETEMPLATEINJECT-29}<code></li>
+<li></code>${bsref-SERVERSIDETEMPLATEINJECT-30}<code></li>
+<li></code>[SERVERSIDETEMPLATEINJECT-21]<code></li>
+<li></code>{SERVERSIDETEMPLATEINJECT-22}<code></li>
+<li></code>(bsref:SERVERSIDETEMPLATEINJECT:23)<code></li>
+<li></code>{"marker":"SERVERSIDETEMPLATEINJECT-24"}<code></li>
+<li></code>[SERVERSIDETEMPLATEINJECT-25]<code></li>
+<li></code>{SERVERSIDETEMPLATEINJECT-26}<code></li>
+<li></code>(bsref:SERVERSIDETEMPLATEINJECT:27)<code></li>
+<li></code>{"marker":"SERVERSIDETEMPLATEINJECT-28"}<code></li>
+<li></code>[SERVERSIDETEMPLATEINJECT-29]<code></li>
+<li></code>{SERVERSIDETEMPLATEINJECT-30}<code></li>
+<li></code>bsref://lab/SERVERSIDETEMPLATEINJECT/31<code></li>
+<li></code>bsref://lab/SERVERSIDETEMPLATEINJECT/32<code></li>
+<li></code>bsref://lab/SERVERSIDETEMPLATEINJECT/33<code></li>
+<li></code>bsref://lab/SERVERSIDETEMPLATEINJECT/34<code></li>
+<li></code>bsref://lab/SERVERSIDETEMPLATEINJECT/35<code></li>
+<li></code>bsref://lab/SERVERSIDETEMPLATEINJECT/36<code></li>
+<li></code>bsref://lab/SERVERSIDETEMPLATEINJECT/37<code></li>
+<li></code>bsref://lab/SERVERSIDETEMPLATEINJECT/38<code></li>
+<li></code>bsref://lab/SERVERSIDETEMPLATEINJECT/39<code></li>
+<li></code>bsref://lab/SERVERSIDETEMPLATEINJECT/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

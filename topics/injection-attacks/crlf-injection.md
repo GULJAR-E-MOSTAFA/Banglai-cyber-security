@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-CRLFINJECTION-01`
+02. `'bsref-CRLFINJECTION-02'`
+03. `"bsref-CRLFINJECTION-03"`
+04. `<bsref-CRLFINJECTION-04>`
+05. `&lt;bsref-CRLFINJECTION-05&gt;`
+06. `%26lt%3Bbsref-CRLFINJECTION-06%26gt%3B`
+07. `bsref-CRLFINJECTION-07%00`
+08. `bsref+CRLFINJECTION+08`
+09. `bsref%20CRLFINJECTION%2009`
+10. `..%2Fbsref-CRLFINJECTION-10`
+11. `{{bsref-CRLFINJECTION-11}}`
+12. `{{bsref-CRLFINJECTION-12}}`
+13. `{{bsref-CRLFINJECTION-13}}`
+14. `{{bsref-CRLFINJECTION-14}}`
+15. `{{bsref-CRLFINJECTION-15}}`
+16. `{{bsref-CRLFINJECTION-16}}`
+17. `{{bsref-CRLFINJECTION-17}}`
+18. `{{bsref-CRLFINJECTION-18}}`
+19. `{{bsref-CRLFINJECTION-19}}`
+20. `{{bsref-CRLFINJECTION-20}}`
+21. `${bsref-CRLFINJECTION-21}`
+22. `${bsref-CRLFINJECTION-22}`
+23. `${bsref-CRLFINJECTION-23}`
+24. `${bsref-CRLFINJECTION-24}`
+25. `${bsref-CRLFINJECTION-25}`
+26. `${bsref-CRLFINJECTION-26}`
+27. `${bsref-CRLFINJECTION-27}`
+28. `${bsref-CRLFINJECTION-28}`
+29. `${bsref-CRLFINJECTION-29}`
+30. `${bsref-CRLFINJECTION-30}`
+31. `[CRLFINJECTION-21]`
+32. `{CRLFINJECTION-22}`
+33. `(bsref:CRLFINJECTION:23)`
+34. `{"marker":"CRLFINJECTION-24"}`
+35. `[CRLFINJECTION-25]`
+36. `{CRLFINJECTION-26}`
+37. `(bsref:CRLFINJECTION:27)`
+38. `{"marker":"CRLFINJECTION-28"}`
+39. `[CRLFINJECTION-29]`
+40. `{CRLFINJECTION-30}`
+41. `bsref://lab/CRLFINJECTION/31`
+42. `bsref://lab/CRLFINJECTION/32`
+43. `bsref://lab/CRLFINJECTION/33`
+44. `bsref://lab/CRLFINJECTION/34`
+45. `bsref://lab/CRLFINJECTION/35`
+46. `bsref://lab/CRLFINJECTION/36`
+47. `bsref://lab/CRLFINJECTION/37`
+48. `bsref://lab/CRLFINJECTION/38`
+49. `bsref://lab/CRLFINJECTION/39`
+50. `bsref://lab/CRLFINJECTION/40`
+
 
 
 ## Detection / Review

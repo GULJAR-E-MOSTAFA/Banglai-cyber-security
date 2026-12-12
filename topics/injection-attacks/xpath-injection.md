@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-XPATHINJECTION-01`
+02. `'bsref-XPATHINJECTION-02'`
+03. `"bsref-XPATHINJECTION-03"`
+04. `<bsref-XPATHINJECTION-04>`
+05. `&lt;bsref-XPATHINJECTION-05&gt;`
+06. `%26lt%3Bbsref-XPATHINJECTION-06%26gt%3B`
+07. `bsref-XPATHINJECTION-07%00`
+08. `bsref+XPATHINJECTION+08`
+09. `bsref%20XPATHINJECTION%2009`
+10. `..%2Fbsref-XPATHINJECTION-10`
+11. `{{bsref-XPATHINJECTION-11}}`
+12. `{{bsref-XPATHINJECTION-12}}`
+13. `{{bsref-XPATHINJECTION-13}}`
+14. `{{bsref-XPATHINJECTION-14}}`
+15. `{{bsref-XPATHINJECTION-15}}`
+16. `{{bsref-XPATHINJECTION-16}}`
+17. `{{bsref-XPATHINJECTION-17}}`
+18. `{{bsref-XPATHINJECTION-18}}`
+19. `{{bsref-XPATHINJECTION-19}}`
+20. `{{bsref-XPATHINJECTION-20}}`
+21. `${bsref-XPATHINJECTION-21}`
+22. `${bsref-XPATHINJECTION-22}`
+23. `${bsref-XPATHINJECTION-23}`
+24. `${bsref-XPATHINJECTION-24}`
+25. `${bsref-XPATHINJECTION-25}`
+26. `${bsref-XPATHINJECTION-26}`
+27. `${bsref-XPATHINJECTION-27}`
+28. `${bsref-XPATHINJECTION-28}`
+29. `${bsref-XPATHINJECTION-29}`
+30. `${bsref-XPATHINJECTION-30}`
+31. `[XPATHINJECTION-21]`
+32. `{XPATHINJECTION-22}`
+33. `(bsref:XPATHINJECTION:23)`
+34. `{"marker":"XPATHINJECTION-24"}`
+35. `[XPATHINJECTION-25]`
+36. `{XPATHINJECTION-26}`
+37. `(bsref:XPATHINJECTION:27)`
+38. `{"marker":"XPATHINJECTION-28"}`
+39. `[XPATHINJECTION-29]`
+40. `{XPATHINJECTION-30}`
+41. `bsref://lab/XPATHINJECTION/31`
+42. `bsref://lab/XPATHINJECTION/32`
+43. `bsref://lab/XPATHINJECTION/33`
+44. `bsref://lab/XPATHINJECTION/34`
+45. `bsref://lab/XPATHINJECTION/35`
+46. `bsref://lab/XPATHINJECTION/36`
+47. `bsref://lab/XPATHINJECTION/37`
+48. `bsref://lab/XPATHINJECTION/38`
+49. `bsref://lab/XPATHINJECTION/39`
+50. `bsref://lab/XPATHINJECTION/40`
+
 
 
 ## Detection / Review

@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-TYPEJUGGLING-01`
+02. `'bsref-TYPEJUGGLING-02'`
+03. `"bsref-TYPEJUGGLING-03"`
+04. `<bsref-TYPEJUGGLING-04>`
+05. `&lt;bsref-TYPEJUGGLING-05&gt;`
+06. `%26lt%3Bbsref-TYPEJUGGLING-06%26gt%3B`
+07. `bsref-TYPEJUGGLING-07%00`
+08. `bsref+TYPEJUGGLING+08`
+09. `bsref%20TYPEJUGGLING%2009`
+10. `..%2Fbsref-TYPEJUGGLING-10`
+11. `{{bsref-TYPEJUGGLING-11}}`
+12. `{{bsref-TYPEJUGGLING-12}}`
+13. `{{bsref-TYPEJUGGLING-13}}`
+14. `{{bsref-TYPEJUGGLING-14}}`
+15. `{{bsref-TYPEJUGGLING-15}}`
+16. `{{bsref-TYPEJUGGLING-16}}`
+17. `{{bsref-TYPEJUGGLING-17}}`
+18. `{{bsref-TYPEJUGGLING-18}}`
+19. `{{bsref-TYPEJUGGLING-19}}`
+20. `{{bsref-TYPEJUGGLING-20}}`
+21. `${bsref-TYPEJUGGLING-21}`
+22. `${bsref-TYPEJUGGLING-22}`
+23. `${bsref-TYPEJUGGLING-23}`
+24. `${bsref-TYPEJUGGLING-24}`
+25. `${bsref-TYPEJUGGLING-25}`
+26. `${bsref-TYPEJUGGLING-26}`
+27. `${bsref-TYPEJUGGLING-27}`
+28. `${bsref-TYPEJUGGLING-28}`
+29. `${bsref-TYPEJUGGLING-29}`
+30. `${bsref-TYPEJUGGLING-30}`
+31. `[TYPEJUGGLING-21]`
+32. `{TYPEJUGGLING-22}`
+33. `(bsref:TYPEJUGGLING:23)`
+34. `{"marker":"TYPEJUGGLING-24"}`
+35. `[TYPEJUGGLING-25]`
+36. `{TYPEJUGGLING-26}`
+37. `(bsref:TYPEJUGGLING:27)`
+38. `{"marker":"TYPEJUGGLING-28"}`
+39. `[TYPEJUGGLING-29]`
+40. `{TYPEJUGGLING-30}`
+41. `bsref://lab/TYPEJUGGLING/31`
+42. `bsref://lab/TYPEJUGGLING/32`
+43. `bsref://lab/TYPEJUGGLING/33`
+44. `bsref://lab/TYPEJUGGLING/34`
+45. `bsref://lab/TYPEJUGGLING/35`
+46. `bsref://lab/TYPEJUGGLING/36`
+47. `bsref://lab/TYPEJUGGLING/37`
+48. `bsref://lab/TYPEJUGGLING/38`
+49. `bsref://lab/TYPEJUGGLING/39`
+50. `bsref://lab/TYPEJUGGLING/40`
+
 
 
 ## Detection / Review

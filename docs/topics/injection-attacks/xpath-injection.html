@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: ${{7*7}}</p>
 <p>Altered marker:  {{7*7}}</p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> template context অনুযায়ী inert arithmetic marker দিয়ে parser execution অনুমান যাচাই করুন।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-XPATHINJECTION-01<code></li>
+<li></code>'bsref-XPATHINJECTION-02'<code></li>
+<li></code>"bsref-XPATHINJECTION-03"<code></li>
+<li></code><bsref-XPATHINJECTION-04><code></li>
+<li></code>&lt;bsref-XPATHINJECTION-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-XPATHINJECTION-06%26gt%3B<code></li>
+<li></code>bsref-XPATHINJECTION-07%00<code></li>
+<li></code>bsref+XPATHINJECTION+08<code></li>
+<li></code>bsref%20XPATHINJECTION%2009<code></li>
+<li></code>..%2Fbsref-XPATHINJECTION-10<code></li>
+<li></code>{{bsref-XPATHINJECTION-11}}<code></li>
+<li></code>{{bsref-XPATHINJECTION-12}}<code></li>
+<li></code>{{bsref-XPATHINJECTION-13}}<code></li>
+<li></code>{{bsref-XPATHINJECTION-14}}<code></li>
+<li></code>{{bsref-XPATHINJECTION-15}}<code></li>
+<li></code>{{bsref-XPATHINJECTION-16}}<code></li>
+<li></code>{{bsref-XPATHINJECTION-17}}<code></li>
+<li></code>{{bsref-XPATHINJECTION-18}}<code></li>
+<li></code>{{bsref-XPATHINJECTION-19}}<code></li>
+<li></code>{{bsref-XPATHINJECTION-20}}<code></li>
+<li></code>${bsref-XPATHINJECTION-21}<code></li>
+<li></code>${bsref-XPATHINJECTION-22}<code></li>
+<li></code>${bsref-XPATHINJECTION-23}<code></li>
+<li></code>${bsref-XPATHINJECTION-24}<code></li>
+<li></code>${bsref-XPATHINJECTION-25}<code></li>
+<li></code>${bsref-XPATHINJECTION-26}<code></li>
+<li></code>${bsref-XPATHINJECTION-27}<code></li>
+<li></code>${bsref-XPATHINJECTION-28}<code></li>
+<li></code>${bsref-XPATHINJECTION-29}<code></li>
+<li></code>${bsref-XPATHINJECTION-30}<code></li>
+<li></code>[XPATHINJECTION-21]<code></li>
+<li></code>{XPATHINJECTION-22}<code></li>
+<li></code>(bsref:XPATHINJECTION:23)<code></li>
+<li></code>{"marker":"XPATHINJECTION-24"}<code></li>
+<li></code>[XPATHINJECTION-25]<code></li>
+<li></code>{XPATHINJECTION-26}<code></li>
+<li></code>(bsref:XPATHINJECTION:27)<code></li>
+<li></code>{"marker":"XPATHINJECTION-28"}<code></li>
+<li></code>[XPATHINJECTION-29]<code></li>
+<li></code>{XPATHINJECTION-30}<code></li>
+<li></code>bsref://lab/XPATHINJECTION/31<code></li>
+<li></code>bsref://lab/XPATHINJECTION/32<code></li>
+<li></code>bsref://lab/XPATHINJECTION/33<code></li>
+<li></code>bsref://lab/XPATHINJECTION/34<code></li>
+<li></code>bsref://lab/XPATHINJECTION/35<code></li>
+<li></code>bsref://lab/XPATHINJECTION/36<code></li>
+<li></code>bsref://lab/XPATHINJECTION/37<code></li>
+<li></code>bsref://lab/XPATHINJECTION/38<code></li>
+<li></code>bsref://lab/XPATHINJECTION/39<code></li>
+<li></code>bsref://lab/XPATHINJECTION/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

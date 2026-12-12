@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: test-marker</p>
 <p>Altered marker:  baseline-vs-altered-request</p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> inert marker, disposable account এবং টার্গেট-নির্দিষ্ট authorized scope ব্যবহার করুন।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-BRUTEFORCEANDRATELIMITBY-01<code></li>
+<li></code>'bsref-BRUTEFORCEANDRATELIMITBY-02'<code></li>
+<li></code>"bsref-BRUTEFORCEANDRATELIMITBY-03"<code></li>
+<li></code><bsref-BRUTEFORCEANDRATELIMITBY-04><code></li>
+<li></code>&lt;bsref-BRUTEFORCEANDRATELIMITBY-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-BRUTEFORCEANDRATELIMITBY-06%26gt%3B<code></li>
+<li></code>bsref-BRUTEFORCEANDRATELIMITBY-07%00<code></li>
+<li></code>bsref+BRUTEFORCEANDRATELIMITBY+08<code></li>
+<li></code>bsref%20BRUTEFORCEANDRATELIMITBY%2009<code></li>
+<li></code>..%2Fbsref-BRUTEFORCEANDRATELIMITBY-10<code></li>
+<li></code>{{bsref-BRUTEFORCEANDRATELIMITBY-11}}<code></li>
+<li></code>{{bsref-BRUTEFORCEANDRATELIMITBY-12}}<code></li>
+<li></code>{{bsref-BRUTEFORCEANDRATELIMITBY-13}}<code></li>
+<li></code>{{bsref-BRUTEFORCEANDRATELIMITBY-14}}<code></li>
+<li></code>{{bsref-BRUTEFORCEANDRATELIMITBY-15}}<code></li>
+<li></code>{{bsref-BRUTEFORCEANDRATELIMITBY-16}}<code></li>
+<li></code>{{bsref-BRUTEFORCEANDRATELIMITBY-17}}<code></li>
+<li></code>{{bsref-BRUTEFORCEANDRATELIMITBY-18}}<code></li>
+<li></code>{{bsref-BRUTEFORCEANDRATELIMITBY-19}}<code></li>
+<li></code>{{bsref-BRUTEFORCEANDRATELIMITBY-20}}<code></li>
+<li></code>${bsref-BRUTEFORCEANDRATELIMITBY-21}<code></li>
+<li></code>${bsref-BRUTEFORCEANDRATELIMITBY-22}<code></li>
+<li></code>${bsref-BRUTEFORCEANDRATELIMITBY-23}<code></li>
+<li></code>${bsref-BRUTEFORCEANDRATELIMITBY-24}<code></li>
+<li></code>${bsref-BRUTEFORCEANDRATELIMITBY-25}<code></li>
+<li></code>${bsref-BRUTEFORCEANDRATELIMITBY-26}<code></li>
+<li></code>${bsref-BRUTEFORCEANDRATELIMITBY-27}<code></li>
+<li></code>${bsref-BRUTEFORCEANDRATELIMITBY-28}<code></li>
+<li></code>${bsref-BRUTEFORCEANDRATELIMITBY-29}<code></li>
+<li></code>${bsref-BRUTEFORCEANDRATELIMITBY-30}<code></li>
+<li></code>[BRUTEFORCEANDRATELIMITBY-21]<code></li>
+<li></code>{BRUTEFORCEANDRATELIMITBY-22}<code></li>
+<li></code>(bsref:BRUTEFORCEANDRATELIMITBY:23)<code></li>
+<li></code>{"marker":"BRUTEFORCEANDRATELIMITBY-24"}<code></li>
+<li></code>[BRUTEFORCEANDRATELIMITBY-25]<code></li>
+<li></code>{BRUTEFORCEANDRATELIMITBY-26}<code></li>
+<li></code>(bsref:BRUTEFORCEANDRATELIMITBY:27)<code></li>
+<li></code>{"marker":"BRUTEFORCEANDRATELIMITBY-28"}<code></li>
+<li></code>[BRUTEFORCEANDRATELIMITBY-29]<code></li>
+<li></code>{BRUTEFORCEANDRATELIMITBY-30}<code></li>
+<li></code>bsref://lab/BRUTEFORCEANDRATELIMITBY/31<code></li>
+<li></code>bsref://lab/BRUTEFORCEANDRATELIMITBY/32<code></li>
+<li></code>bsref://lab/BRUTEFORCEANDRATELIMITBY/33<code></li>
+<li></code>bsref://lab/BRUTEFORCEANDRATELIMITBY/34<code></li>
+<li></code>bsref://lab/BRUTEFORCEANDRATELIMITBY/35<code></li>
+<li></code>bsref://lab/BRUTEFORCEANDRATELIMITBY/36<code></li>
+<li></code>bsref://lab/BRUTEFORCEANDRATELIMITBY/37<code></li>
+<li></code>bsref://lab/BRUTEFORCEANDRATELIMITBY/38<code></li>
+<li></code>bsref://lab/BRUTEFORCEANDRATELIMITBY/39<code></li>
+<li></code>bsref://lab/BRUTEFORCEANDRATELIMITBY/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

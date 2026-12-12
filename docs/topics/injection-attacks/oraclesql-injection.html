@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: ${{7*7}}</p>
 <p>Altered marker:  {{7*7}}</p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> template context অনুযায়ী inert arithmetic marker দিয়ে parser execution অনুমান যাচাই করুন।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-ORACLESQLINJECTION-01<code></li>
+<li></code>'bsref-ORACLESQLINJECTION-02'<code></li>
+<li></code>"bsref-ORACLESQLINJECTION-03"<code></li>
+<li></code><bsref-ORACLESQLINJECTION-04><code></li>
+<li></code>&lt;bsref-ORACLESQLINJECTION-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-ORACLESQLINJECTION-06%26gt%3B<code></li>
+<li></code>bsref-ORACLESQLINJECTION-07%00<code></li>
+<li></code>bsref+ORACLESQLINJECTION+08<code></li>
+<li></code>bsref%20ORACLESQLINJECTION%2009<code></li>
+<li></code>..%2Fbsref-ORACLESQLINJECTION-10<code></li>
+<li></code>{{bsref-ORACLESQLINJECTION-11}}<code></li>
+<li></code>{{bsref-ORACLESQLINJECTION-12}}<code></li>
+<li></code>{{bsref-ORACLESQLINJECTION-13}}<code></li>
+<li></code>{{bsref-ORACLESQLINJECTION-14}}<code></li>
+<li></code>{{bsref-ORACLESQLINJECTION-15}}<code></li>
+<li></code>{{bsref-ORACLESQLINJECTION-16}}<code></li>
+<li></code>{{bsref-ORACLESQLINJECTION-17}}<code></li>
+<li></code>{{bsref-ORACLESQLINJECTION-18}}<code></li>
+<li></code>{{bsref-ORACLESQLINJECTION-19}}<code></li>
+<li></code>{{bsref-ORACLESQLINJECTION-20}}<code></li>
+<li></code>${bsref-ORACLESQLINJECTION-21}<code></li>
+<li></code>${bsref-ORACLESQLINJECTION-22}<code></li>
+<li></code>${bsref-ORACLESQLINJECTION-23}<code></li>
+<li></code>${bsref-ORACLESQLINJECTION-24}<code></li>
+<li></code>${bsref-ORACLESQLINJECTION-25}<code></li>
+<li></code>${bsref-ORACLESQLINJECTION-26}<code></li>
+<li></code>${bsref-ORACLESQLINJECTION-27}<code></li>
+<li></code>${bsref-ORACLESQLINJECTION-28}<code></li>
+<li></code>${bsref-ORACLESQLINJECTION-29}<code></li>
+<li></code>${bsref-ORACLESQLINJECTION-30}<code></li>
+<li></code>[ORACLESQLINJECTION-21]<code></li>
+<li></code>{ORACLESQLINJECTION-22}<code></li>
+<li></code>(bsref:ORACLESQLINJECTION:23)<code></li>
+<li></code>{"marker":"ORACLESQLINJECTION-24"}<code></li>
+<li></code>[ORACLESQLINJECTION-25]<code></li>
+<li></code>{ORACLESQLINJECTION-26}<code></li>
+<li></code>(bsref:ORACLESQLINJECTION:27)<code></li>
+<li></code>{"marker":"ORACLESQLINJECTION-28"}<code></li>
+<li></code>[ORACLESQLINJECTION-29]<code></li>
+<li></code>{ORACLESQLINJECTION-30}<code></li>
+<li></code>bsref://lab/ORACLESQLINJECTION/31<code></li>
+<li></code>bsref://lab/ORACLESQLINJECTION/32<code></li>
+<li></code>bsref://lab/ORACLESQLINJECTION/33<code></li>
+<li></code>bsref://lab/ORACLESQLINJECTION/34<code></li>
+<li></code>bsref://lab/ORACLESQLINJECTION/35<code></li>
+<li></code>bsref://lab/ORACLESQLINJECTION/36<code></li>
+<li></code>bsref://lab/ORACLESQLINJECTION/37<code></li>
+<li></code>bsref://lab/ORACLESQLINJECTION/38<code></li>
+<li></code>bsref://lab/ORACLESQLINJECTION/39<code></li>
+<li></code>bsref://lab/ORACLESQLINJECTION/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

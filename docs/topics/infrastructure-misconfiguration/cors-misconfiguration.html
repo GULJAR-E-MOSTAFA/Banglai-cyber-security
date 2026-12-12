@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: Origin: https://attacker.example</p>
 <p>Altered marker:  credentials: include</p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> trusted origin এবং preflight behavior browser-controlled lab-এ পরীক্ষা করুন।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-CORSMISCONFIGURATION-01<code></li>
+<li></code>'bsref-CORSMISCONFIGURATION-02'<code></li>
+<li></code>"bsref-CORSMISCONFIGURATION-03"<code></li>
+<li></code><bsref-CORSMISCONFIGURATION-04><code></li>
+<li></code>&lt;bsref-CORSMISCONFIGURATION-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-CORSMISCONFIGURATION-06%26gt%3B<code></li>
+<li></code>bsref-CORSMISCONFIGURATION-07%00<code></li>
+<li></code>bsref+CORSMISCONFIGURATION+08<code></li>
+<li></code>bsref%20CORSMISCONFIGURATION%2009<code></li>
+<li></code>..%2Fbsref-CORSMISCONFIGURATION-10<code></li>
+<li></code>{{bsref-CORSMISCONFIGURATION-11}}<code></li>
+<li></code>{{bsref-CORSMISCONFIGURATION-12}}<code></li>
+<li></code>{{bsref-CORSMISCONFIGURATION-13}}<code></li>
+<li></code>{{bsref-CORSMISCONFIGURATION-14}}<code></li>
+<li></code>{{bsref-CORSMISCONFIGURATION-15}}<code></li>
+<li></code>{{bsref-CORSMISCONFIGURATION-16}}<code></li>
+<li></code>{{bsref-CORSMISCONFIGURATION-17}}<code></li>
+<li></code>{{bsref-CORSMISCONFIGURATION-18}}<code></li>
+<li></code>{{bsref-CORSMISCONFIGURATION-19}}<code></li>
+<li></code>{{bsref-CORSMISCONFIGURATION-20}}<code></li>
+<li></code>${bsref-CORSMISCONFIGURATION-21}<code></li>
+<li></code>${bsref-CORSMISCONFIGURATION-22}<code></li>
+<li></code>${bsref-CORSMISCONFIGURATION-23}<code></li>
+<li></code>${bsref-CORSMISCONFIGURATION-24}<code></li>
+<li></code>${bsref-CORSMISCONFIGURATION-25}<code></li>
+<li></code>${bsref-CORSMISCONFIGURATION-26}<code></li>
+<li></code>${bsref-CORSMISCONFIGURATION-27}<code></li>
+<li></code>${bsref-CORSMISCONFIGURATION-28}<code></li>
+<li></code>${bsref-CORSMISCONFIGURATION-29}<code></li>
+<li></code>${bsref-CORSMISCONFIGURATION-30}<code></li>
+<li></code>[CORSMISCONFIGURATION-21]<code></li>
+<li></code>{CORSMISCONFIGURATION-22}<code></li>
+<li></code>(bsref:CORSMISCONFIGURATION:23)<code></li>
+<li></code>{"marker":"CORSMISCONFIGURATION-24"}<code></li>
+<li></code>[CORSMISCONFIGURATION-25]<code></li>
+<li></code>{CORSMISCONFIGURATION-26}<code></li>
+<li></code>(bsref:CORSMISCONFIGURATION:27)<code></li>
+<li></code>{"marker":"CORSMISCONFIGURATION-28"}<code></li>
+<li></code>[CORSMISCONFIGURATION-29]<code></li>
+<li></code>{CORSMISCONFIGURATION-30}<code></li>
+<li></code>bsref://lab/CORSMISCONFIGURATION/31<code></li>
+<li></code>bsref://lab/CORSMISCONFIGURATION/32<code></li>
+<li></code>bsref://lab/CORSMISCONFIGURATION/33<code></li>
+<li></code>bsref://lab/CORSMISCONFIGURATION/34<code></li>
+<li></code>bsref://lab/CORSMISCONFIGURATION/35<code></li>
+<li></code>bsref://lab/CORSMISCONFIGURATION/36<code></li>
+<li></code>bsref://lab/CORSMISCONFIGURATION/37<code></li>
+<li></code>bsref://lab/CORSMISCONFIGURATION/38<code></li>
+<li></code>bsref://lab/CORSMISCONFIGURATION/39<code></li>
+<li></code>bsref://lab/CORSMISCONFIGURATION/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

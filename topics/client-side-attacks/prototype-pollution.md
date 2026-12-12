@@ -47,6 +47,61 @@ Altered marker:  __proto__[polluted]=true
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-PROTOTYPEPOLLUTION-01`
+02. `'bsref-PROTOTYPEPOLLUTION-02'`
+03. `"bsref-PROTOTYPEPOLLUTION-03"`
+04. `<bsref-PROTOTYPEPOLLUTION-04>`
+05. `&lt;bsref-PROTOTYPEPOLLUTION-05&gt;`
+06. `%26lt%3Bbsref-PROTOTYPEPOLLUTION-06%26gt%3B`
+07. `bsref-PROTOTYPEPOLLUTION-07%00`
+08. `bsref+PROTOTYPEPOLLUTION+08`
+09. `bsref%20PROTOTYPEPOLLUTION%2009`
+10. `..%2Fbsref-PROTOTYPEPOLLUTION-10`
+11. `{{bsref-PROTOTYPEPOLLUTION-11}}`
+12. `{{bsref-PROTOTYPEPOLLUTION-12}}`
+13. `{{bsref-PROTOTYPEPOLLUTION-13}}`
+14. `{{bsref-PROTOTYPEPOLLUTION-14}}`
+15. `{{bsref-PROTOTYPEPOLLUTION-15}}`
+16. `{{bsref-PROTOTYPEPOLLUTION-16}}`
+17. `{{bsref-PROTOTYPEPOLLUTION-17}}`
+18. `{{bsref-PROTOTYPEPOLLUTION-18}}`
+19. `{{bsref-PROTOTYPEPOLLUTION-19}}`
+20. `{{bsref-PROTOTYPEPOLLUTION-20}}`
+21. `${bsref-PROTOTYPEPOLLUTION-21}`
+22. `${bsref-PROTOTYPEPOLLUTION-22}`
+23. `${bsref-PROTOTYPEPOLLUTION-23}`
+24. `${bsref-PROTOTYPEPOLLUTION-24}`
+25. `${bsref-PROTOTYPEPOLLUTION-25}`
+26. `${bsref-PROTOTYPEPOLLUTION-26}`
+27. `${bsref-PROTOTYPEPOLLUTION-27}`
+28. `${bsref-PROTOTYPEPOLLUTION-28}`
+29. `${bsref-PROTOTYPEPOLLUTION-29}`
+30. `${bsref-PROTOTYPEPOLLUTION-30}`
+31. `[PROTOTYPEPOLLUTION-21]`
+32. `{PROTOTYPEPOLLUTION-22}`
+33. `(bsref:PROTOTYPEPOLLUTION:23)`
+34. `{"marker":"PROTOTYPEPOLLUTION-24"}`
+35. `[PROTOTYPEPOLLUTION-25]`
+36. `{PROTOTYPEPOLLUTION-26}`
+37. `(bsref:PROTOTYPEPOLLUTION:27)`
+38. `{"marker":"PROTOTYPEPOLLUTION-28"}`
+39. `[PROTOTYPEPOLLUTION-29]`
+40. `{PROTOTYPEPOLLUTION-30}`
+41. `bsref://lab/PROTOTYPEPOLLUTION/31`
+42. `bsref://lab/PROTOTYPEPOLLUTION/32`
+43. `bsref://lab/PROTOTYPEPOLLUTION/33`
+44. `bsref://lab/PROTOTYPEPOLLUTION/34`
+45. `bsref://lab/PROTOTYPEPOLLUTION/35`
+46. `bsref://lab/PROTOTYPEPOLLUTION/36`
+47. `bsref://lab/PROTOTYPEPOLLUTION/37`
+48. `bsref://lab/PROTOTYPEPOLLUTION/38`
+49. `bsref://lab/PROTOTYPEPOLLUTION/39`
+50. `bsref://lab/PROTOTYPEPOLLUTION/40`
+
 
 
 ## Detection / Review

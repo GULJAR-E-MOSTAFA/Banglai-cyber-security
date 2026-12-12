@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-HIDDENPARAMETERS-01`
+02. `'bsref-HIDDENPARAMETERS-02'`
+03. `"bsref-HIDDENPARAMETERS-03"`
+04. `<bsref-HIDDENPARAMETERS-04>`
+05. `&lt;bsref-HIDDENPARAMETERS-05&gt;`
+06. `%26lt%3Bbsref-HIDDENPARAMETERS-06%26gt%3B`
+07. `bsref-HIDDENPARAMETERS-07%00`
+08. `bsref+HIDDENPARAMETERS+08`
+09. `bsref%20HIDDENPARAMETERS%2009`
+10. `..%2Fbsref-HIDDENPARAMETERS-10`
+11. `{{bsref-HIDDENPARAMETERS-11}}`
+12. `{{bsref-HIDDENPARAMETERS-12}}`
+13. `{{bsref-HIDDENPARAMETERS-13}}`
+14. `{{bsref-HIDDENPARAMETERS-14}}`
+15. `{{bsref-HIDDENPARAMETERS-15}}`
+16. `{{bsref-HIDDENPARAMETERS-16}}`
+17. `{{bsref-HIDDENPARAMETERS-17}}`
+18. `{{bsref-HIDDENPARAMETERS-18}}`
+19. `{{bsref-HIDDENPARAMETERS-19}}`
+20. `{{bsref-HIDDENPARAMETERS-20}}`
+21. `${bsref-HIDDENPARAMETERS-21}`
+22. `${bsref-HIDDENPARAMETERS-22}`
+23. `${bsref-HIDDENPARAMETERS-23}`
+24. `${bsref-HIDDENPARAMETERS-24}`
+25. `${bsref-HIDDENPARAMETERS-25}`
+26. `${bsref-HIDDENPARAMETERS-26}`
+27. `${bsref-HIDDENPARAMETERS-27}`
+28. `${bsref-HIDDENPARAMETERS-28}`
+29. `${bsref-HIDDENPARAMETERS-29}`
+30. `${bsref-HIDDENPARAMETERS-30}`
+31. `[HIDDENPARAMETERS-21]`
+32. `{HIDDENPARAMETERS-22}`
+33. `(bsref:HIDDENPARAMETERS:23)`
+34. `{"marker":"HIDDENPARAMETERS-24"}`
+35. `[HIDDENPARAMETERS-25]`
+36. `{HIDDENPARAMETERS-26}`
+37. `(bsref:HIDDENPARAMETERS:27)`
+38. `{"marker":"HIDDENPARAMETERS-28"}`
+39. `[HIDDENPARAMETERS-29]`
+40. `{HIDDENPARAMETERS-30}`
+41. `bsref://lab/HIDDENPARAMETERS/31`
+42. `bsref://lab/HIDDENPARAMETERS/32`
+43. `bsref://lab/HIDDENPARAMETERS/33`
+44. `bsref://lab/HIDDENPARAMETERS/34`
+45. `bsref://lab/HIDDENPARAMETERS/35`
+46. `bsref://lab/HIDDENPARAMETERS/36`
+47. `bsref://lab/HIDDENPARAMETERS/37`
+48. `bsref://lab/HIDDENPARAMETERS/38`
+49. `bsref://lab/HIDDENPARAMETERS/39`
+50. `bsref://lab/HIDDENPARAMETERS/40`
+
 
 
 ## Detection / Review

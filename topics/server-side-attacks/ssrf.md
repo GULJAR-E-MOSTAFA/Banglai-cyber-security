@@ -47,6 +47,61 @@ Altered marker:  http://169.254.169.254/
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-SSRF-01`
+02. `'bsref-SSRF-02'`
+03. `"bsref-SSRF-03"`
+04. `<bsref-SSRF-04>`
+05. `&lt;bsref-SSRF-05&gt;`
+06. `%26lt%3Bbsref-SSRF-06%26gt%3B`
+07. `bsref-SSRF-07%00`
+08. `bsref+SSRF+08`
+09. `bsref%20SSRF%2009`
+10. `..%2Fbsref-SSRF-10`
+11. `{{bsref-SSRF-11}}`
+12. `{{bsref-SSRF-12}}`
+13. `{{bsref-SSRF-13}}`
+14. `{{bsref-SSRF-14}}`
+15. `{{bsref-SSRF-15}}`
+16. `{{bsref-SSRF-16}}`
+17. `{{bsref-SSRF-17}}`
+18. `{{bsref-SSRF-18}}`
+19. `{{bsref-SSRF-19}}`
+20. `{{bsref-SSRF-20}}`
+21. `${bsref-SSRF-21}`
+22. `${bsref-SSRF-22}`
+23. `${bsref-SSRF-23}`
+24. `${bsref-SSRF-24}`
+25. `${bsref-SSRF-25}`
+26. `${bsref-SSRF-26}`
+27. `${bsref-SSRF-27}`
+28. `${bsref-SSRF-28}`
+29. `${bsref-SSRF-29}`
+30. `${bsref-SSRF-30}`
+31. `[SSRF-21]`
+32. `{SSRF-22}`
+33. `(bsref:SSRF:23)`
+34. `{"marker":"SSRF-24"}`
+35. `[SSRF-25]`
+36. `{SSRF-26}`
+37. `(bsref:SSRF:27)`
+38. `{"marker":"SSRF-28"}`
+39. `[SSRF-29]`
+40. `{SSRF-30}`
+41. `bsref://lab/SSRF/31`
+42. `bsref://lab/SSRF/32`
+43. `bsref://lab/SSRF/33`
+44. `bsref://lab/SSRF/34`
+45. `bsref://lab/SSRF/35`
+46. `bsref://lab/SSRF/36`
+47. `bsref://lab/SSRF/37`
+48. `bsref://lab/SSRF/38`
+49. `bsref://lab/SSRF/39`
+50. `bsref://lab/SSRF/40`
+
 
 
 ## Detection / Review

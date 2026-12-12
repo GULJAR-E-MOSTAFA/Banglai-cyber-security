@@ -47,6 +47,61 @@ Altered marker:  Transfer-Encoding: chunked
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-REQUESTSMUGGLING-01`
+02. `'bsref-REQUESTSMUGGLING-02'`
+03. `"bsref-REQUESTSMUGGLING-03"`
+04. `<bsref-REQUESTSMUGGLING-04>`
+05. `&lt;bsref-REQUESTSMUGGLING-05&gt;`
+06. `%26lt%3Bbsref-REQUESTSMUGGLING-06%26gt%3B`
+07. `bsref-REQUESTSMUGGLING-07%00`
+08. `bsref+REQUESTSMUGGLING+08`
+09. `bsref%20REQUESTSMUGGLING%2009`
+10. `..%2Fbsref-REQUESTSMUGGLING-10`
+11. `{{bsref-REQUESTSMUGGLING-11}}`
+12. `{{bsref-REQUESTSMUGGLING-12}}`
+13. `{{bsref-REQUESTSMUGGLING-13}}`
+14. `{{bsref-REQUESTSMUGGLING-14}}`
+15. `{{bsref-REQUESTSMUGGLING-15}}`
+16. `{{bsref-REQUESTSMUGGLING-16}}`
+17. `{{bsref-REQUESTSMUGGLING-17}}`
+18. `{{bsref-REQUESTSMUGGLING-18}}`
+19. `{{bsref-REQUESTSMUGGLING-19}}`
+20. `{{bsref-REQUESTSMUGGLING-20}}`
+21. `${bsref-REQUESTSMUGGLING-21}`
+22. `${bsref-REQUESTSMUGGLING-22}`
+23. `${bsref-REQUESTSMUGGLING-23}`
+24. `${bsref-REQUESTSMUGGLING-24}`
+25. `${bsref-REQUESTSMUGGLING-25}`
+26. `${bsref-REQUESTSMUGGLING-26}`
+27. `${bsref-REQUESTSMUGGLING-27}`
+28. `${bsref-REQUESTSMUGGLING-28}`
+29. `${bsref-REQUESTSMUGGLING-29}`
+30. `${bsref-REQUESTSMUGGLING-30}`
+31. `[REQUESTSMUGGLING-21]`
+32. `{REQUESTSMUGGLING-22}`
+33. `(bsref:REQUESTSMUGGLING:23)`
+34. `{"marker":"REQUESTSMUGGLING-24"}`
+35. `[REQUESTSMUGGLING-25]`
+36. `{REQUESTSMUGGLING-26}`
+37. `(bsref:REQUESTSMUGGLING:27)`
+38. `{"marker":"REQUESTSMUGGLING-28"}`
+39. `[REQUESTSMUGGLING-29]`
+40. `{REQUESTSMUGGLING-30}`
+41. `bsref://lab/REQUESTSMUGGLING/31`
+42. `bsref://lab/REQUESTSMUGGLING/32`
+43. `bsref://lab/REQUESTSMUGGLING/33`
+44. `bsref://lab/REQUESTSMUGGLING/34`
+45. `bsref://lab/REQUESTSMUGGLING/35`
+46. `bsref://lab/REQUESTSMUGGLING/36`
+47. `bsref://lab/REQUESTSMUGGLING/37`
+48. `bsref://lab/REQUESTSMUGGLING/38`
+49. `bsref://lab/REQUESTSMUGGLING/39`
+50. `bsref://lab/REQUESTSMUGGLING/40`
+
 
 
 ## Detection / Review

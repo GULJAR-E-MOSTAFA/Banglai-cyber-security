@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-HASHCRACKING-01`
+02. `'bsref-HASHCRACKING-02'`
+03. `"bsref-HASHCRACKING-03"`
+04. `<bsref-HASHCRACKING-04>`
+05. `&lt;bsref-HASHCRACKING-05&gt;`
+06. `%26lt%3Bbsref-HASHCRACKING-06%26gt%3B`
+07. `bsref-HASHCRACKING-07%00`
+08. `bsref+HASHCRACKING+08`
+09. `bsref%20HASHCRACKING%2009`
+10. `..%2Fbsref-HASHCRACKING-10`
+11. `{{bsref-HASHCRACKING-11}}`
+12. `{{bsref-HASHCRACKING-12}}`
+13. `{{bsref-HASHCRACKING-13}}`
+14. `{{bsref-HASHCRACKING-14}}`
+15. `{{bsref-HASHCRACKING-15}}`
+16. `{{bsref-HASHCRACKING-16}}`
+17. `{{bsref-HASHCRACKING-17}}`
+18. `{{bsref-HASHCRACKING-18}}`
+19. `{{bsref-HASHCRACKING-19}}`
+20. `{{bsref-HASHCRACKING-20}}`
+21. `${bsref-HASHCRACKING-21}`
+22. `${bsref-HASHCRACKING-22}`
+23. `${bsref-HASHCRACKING-23}`
+24. `${bsref-HASHCRACKING-24}`
+25. `${bsref-HASHCRACKING-25}`
+26. `${bsref-HASHCRACKING-26}`
+27. `${bsref-HASHCRACKING-27}`
+28. `${bsref-HASHCRACKING-28}`
+29. `${bsref-HASHCRACKING-29}`
+30. `${bsref-HASHCRACKING-30}`
+31. `[HASHCRACKING-21]`
+32. `{HASHCRACKING-22}`
+33. `(bsref:HASHCRACKING:23)`
+34. `{"marker":"HASHCRACKING-24"}`
+35. `[HASHCRACKING-25]`
+36. `{HASHCRACKING-26}`
+37. `(bsref:HASHCRACKING:27)`
+38. `{"marker":"HASHCRACKING-28"}`
+39. `[HASHCRACKING-29]`
+40. `{HASHCRACKING-30}`
+41. `bsref://lab/HASHCRACKING/31`
+42. `bsref://lab/HASHCRACKING/32`
+43. `bsref://lab/HASHCRACKING/33`
+44. `bsref://lab/HASHCRACKING/34`
+45. `bsref://lab/HASHCRACKING/35`
+46. `bsref://lab/HASHCRACKING/36`
+47. `bsref://lab/HASHCRACKING/37`
+48. `bsref://lab/HASHCRACKING/38`
+49. `bsref://lab/HASHCRACKING/39`
+50. `bsref://lab/HASHCRACKING/40`
+
 
 
 ## Detection / Review

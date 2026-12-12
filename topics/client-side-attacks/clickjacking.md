@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-CLICKJACKING-01`
+02. `'bsref-CLICKJACKING-02'`
+03. `"bsref-CLICKJACKING-03"`
+04. `<bsref-CLICKJACKING-04>`
+05. `&lt;bsref-CLICKJACKING-05&gt;`
+06. `%26lt%3Bbsref-CLICKJACKING-06%26gt%3B`
+07. `bsref-CLICKJACKING-07%00`
+08. `bsref+CLICKJACKING+08`
+09. `bsref%20CLICKJACKING%2009`
+10. `..%2Fbsref-CLICKJACKING-10`
+11. `{{bsref-CLICKJACKING-11}}`
+12. `{{bsref-CLICKJACKING-12}}`
+13. `{{bsref-CLICKJACKING-13}}`
+14. `{{bsref-CLICKJACKING-14}}`
+15. `{{bsref-CLICKJACKING-15}}`
+16. `{{bsref-CLICKJACKING-16}}`
+17. `{{bsref-CLICKJACKING-17}}`
+18. `{{bsref-CLICKJACKING-18}}`
+19. `{{bsref-CLICKJACKING-19}}`
+20. `{{bsref-CLICKJACKING-20}}`
+21. `${bsref-CLICKJACKING-21}`
+22. `${bsref-CLICKJACKING-22}`
+23. `${bsref-CLICKJACKING-23}`
+24. `${bsref-CLICKJACKING-24}`
+25. `${bsref-CLICKJACKING-25}`
+26. `${bsref-CLICKJACKING-26}`
+27. `${bsref-CLICKJACKING-27}`
+28. `${bsref-CLICKJACKING-28}`
+29. `${bsref-CLICKJACKING-29}`
+30. `${bsref-CLICKJACKING-30}`
+31. `[CLICKJACKING-21]`
+32. `{CLICKJACKING-22}`
+33. `(bsref:CLICKJACKING:23)`
+34. `{"marker":"CLICKJACKING-24"}`
+35. `[CLICKJACKING-25]`
+36. `{CLICKJACKING-26}`
+37. `(bsref:CLICKJACKING:27)`
+38. `{"marker":"CLICKJACKING-28"}`
+39. `[CLICKJACKING-29]`
+40. `{CLICKJACKING-30}`
+41. `bsref://lab/CLICKJACKING/31`
+42. `bsref://lab/CLICKJACKING/32`
+43. `bsref://lab/CLICKJACKING/33`
+44. `bsref://lab/CLICKJACKING/34`
+45. `bsref://lab/CLICKJACKING/35`
+46. `bsref://lab/CLICKJACKING/36`
+47. `bsref://lab/CLICKJACKING/37`
+48. `bsref://lab/CLICKJACKING/38`
+49. `bsref://lab/CLICKJACKING/39`
+50. `bsref://lab/CLICKJACKING/40`
+
 
 
 ## Detection / Review

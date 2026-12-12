@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-POSTGRESQLINJECTION-01`
+02. `'bsref-POSTGRESQLINJECTION-02'`
+03. `"bsref-POSTGRESQLINJECTION-03"`
+04. `<bsref-POSTGRESQLINJECTION-04>`
+05. `&lt;bsref-POSTGRESQLINJECTION-05&gt;`
+06. `%26lt%3Bbsref-POSTGRESQLINJECTION-06%26gt%3B`
+07. `bsref-POSTGRESQLINJECTION-07%00`
+08. `bsref+POSTGRESQLINJECTION+08`
+09. `bsref%20POSTGRESQLINJECTION%2009`
+10. `..%2Fbsref-POSTGRESQLINJECTION-10`
+11. `{{bsref-POSTGRESQLINJECTION-11}}`
+12. `{{bsref-POSTGRESQLINJECTION-12}}`
+13. `{{bsref-POSTGRESQLINJECTION-13}}`
+14. `{{bsref-POSTGRESQLINJECTION-14}}`
+15. `{{bsref-POSTGRESQLINJECTION-15}}`
+16. `{{bsref-POSTGRESQLINJECTION-16}}`
+17. `{{bsref-POSTGRESQLINJECTION-17}}`
+18. `{{bsref-POSTGRESQLINJECTION-18}}`
+19. `{{bsref-POSTGRESQLINJECTION-19}}`
+20. `{{bsref-POSTGRESQLINJECTION-20}}`
+21. `${bsref-POSTGRESQLINJECTION-21}`
+22. `${bsref-POSTGRESQLINJECTION-22}`
+23. `${bsref-POSTGRESQLINJECTION-23}`
+24. `${bsref-POSTGRESQLINJECTION-24}`
+25. `${bsref-POSTGRESQLINJECTION-25}`
+26. `${bsref-POSTGRESQLINJECTION-26}`
+27. `${bsref-POSTGRESQLINJECTION-27}`
+28. `${bsref-POSTGRESQLINJECTION-28}`
+29. `${bsref-POSTGRESQLINJECTION-29}`
+30. `${bsref-POSTGRESQLINJECTION-30}`
+31. `[POSTGRESQLINJECTION-21]`
+32. `{POSTGRESQLINJECTION-22}`
+33. `(bsref:POSTGRESQLINJECTION:23)`
+34. `{"marker":"POSTGRESQLINJECTION-24"}`
+35. `[POSTGRESQLINJECTION-25]`
+36. `{POSTGRESQLINJECTION-26}`
+37. `(bsref:POSTGRESQLINJECTION:27)`
+38. `{"marker":"POSTGRESQLINJECTION-28"}`
+39. `[POSTGRESQLINJECTION-29]`
+40. `{POSTGRESQLINJECTION-30}`
+41. `bsref://lab/POSTGRESQLINJECTION/31`
+42. `bsref://lab/POSTGRESQLINJECTION/32`
+43. `bsref://lab/POSTGRESQLINJECTION/33`
+44. `bsref://lab/POSTGRESQLINJECTION/34`
+45. `bsref://lab/POSTGRESQLINJECTION/35`
+46. `bsref://lab/POSTGRESQLINJECTION/36`
+47. `bsref://lab/POSTGRESQLINJECTION/37`
+48. `bsref://lab/POSTGRESQLINJECTION/38`
+49. `bsref://lab/POSTGRESQLINJECTION/39`
+50. `bsref://lab/POSTGRESQLINJECTION/40`
+
 
 
 ## Detection / Review

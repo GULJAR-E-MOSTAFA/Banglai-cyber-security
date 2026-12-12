@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-XSLEAK-01`
+02. `'bsref-XSLEAK-02'`
+03. `"bsref-XSLEAK-03"`
+04. `<bsref-XSLEAK-04>`
+05. `&lt;bsref-XSLEAK-05&gt;`
+06. `%26lt%3Bbsref-XSLEAK-06%26gt%3B`
+07. `bsref-XSLEAK-07%00`
+08. `bsref+XSLEAK+08`
+09. `bsref%20XSLEAK%2009`
+10. `..%2Fbsref-XSLEAK-10`
+11. `{{bsref-XSLEAK-11}}`
+12. `{{bsref-XSLEAK-12}}`
+13. `{{bsref-XSLEAK-13}}`
+14. `{{bsref-XSLEAK-14}}`
+15. `{{bsref-XSLEAK-15}}`
+16. `{{bsref-XSLEAK-16}}`
+17. `{{bsref-XSLEAK-17}}`
+18. `{{bsref-XSLEAK-18}}`
+19. `{{bsref-XSLEAK-19}}`
+20. `{{bsref-XSLEAK-20}}`
+21. `${bsref-XSLEAK-21}`
+22. `${bsref-XSLEAK-22}`
+23. `${bsref-XSLEAK-23}`
+24. `${bsref-XSLEAK-24}`
+25. `${bsref-XSLEAK-25}`
+26. `${bsref-XSLEAK-26}`
+27. `${bsref-XSLEAK-27}`
+28. `${bsref-XSLEAK-28}`
+29. `${bsref-XSLEAK-29}`
+30. `${bsref-XSLEAK-30}`
+31. `[XSLEAK-21]`
+32. `{XSLEAK-22}`
+33. `(bsref:XSLEAK:23)`
+34. `{"marker":"XSLEAK-24"}`
+35. `[XSLEAK-25]`
+36. `{XSLEAK-26}`
+37. `(bsref:XSLEAK:27)`
+38. `{"marker":"XSLEAK-28"}`
+39. `[XSLEAK-29]`
+40. `{XSLEAK-30}`
+41. `bsref://lab/XSLEAK/31`
+42. `bsref://lab/XSLEAK/32`
+43. `bsref://lab/XSLEAK/33`
+44. `bsref://lab/XSLEAK/34`
+45. `bsref://lab/XSLEAK/35`
+46. `bsref://lab/XSLEAK/36`
+47. `bsref://lab/XSLEAK/37`
+48. `bsref://lab/XSLEAK/38`
+49. `bsref://lab/XSLEAK/39`
+50. `bsref://lab/XSLEAK/40`
+
 
 
 ## Detection / Review

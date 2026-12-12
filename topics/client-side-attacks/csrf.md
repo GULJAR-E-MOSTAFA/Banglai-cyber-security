@@ -47,6 +47,61 @@ Altered marker:  Origin/Referer যাচাই এবং SameSite cookie behavi
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-CSRF-01`
+02. `'bsref-CSRF-02'`
+03. `"bsref-CSRF-03"`
+04. `<bsref-CSRF-04>`
+05. `&lt;bsref-CSRF-05&gt;`
+06. `%26lt%3Bbsref-CSRF-06%26gt%3B`
+07. `bsref-CSRF-07%00`
+08. `bsref+CSRF+08`
+09. `bsref%20CSRF%2009`
+10. `..%2Fbsref-CSRF-10`
+11. `{{bsref-CSRF-11}}`
+12. `{{bsref-CSRF-12}}`
+13. `{{bsref-CSRF-13}}`
+14. `{{bsref-CSRF-14}}`
+15. `{{bsref-CSRF-15}}`
+16. `{{bsref-CSRF-16}}`
+17. `{{bsref-CSRF-17}}`
+18. `{{bsref-CSRF-18}}`
+19. `{{bsref-CSRF-19}}`
+20. `{{bsref-CSRF-20}}`
+21. `${bsref-CSRF-21}`
+22. `${bsref-CSRF-22}`
+23. `${bsref-CSRF-23}`
+24. `${bsref-CSRF-24}`
+25. `${bsref-CSRF-25}`
+26. `${bsref-CSRF-26}`
+27. `${bsref-CSRF-27}`
+28. `${bsref-CSRF-28}`
+29. `${bsref-CSRF-29}`
+30. `${bsref-CSRF-30}`
+31. `[CSRF-21]`
+32. `{CSRF-22}`
+33. `(bsref:CSRF:23)`
+34. `{"marker":"CSRF-24"}`
+35. `[CSRF-25]`
+36. `{CSRF-26}`
+37. `(bsref:CSRF:27)`
+38. `{"marker":"CSRF-28"}`
+39. `[CSRF-29]`
+40. `{CSRF-30}`
+41. `bsref://lab/CSRF/31`
+42. `bsref://lab/CSRF/32`
+43. `bsref://lab/CSRF/33`
+44. `bsref://lab/CSRF/34`
+45. `bsref://lab/CSRF/35`
+46. `bsref://lab/CSRF/36`
+47. `bsref://lab/CSRF/37`
+48. `bsref://lab/CSRF/38`
+49. `bsref://lab/CSRF/39`
+50. `bsref://lab/CSRF/40`
+
 
 
 ## Detection / Review

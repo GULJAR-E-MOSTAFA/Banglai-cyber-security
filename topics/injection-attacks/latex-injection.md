@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-LATEXINJECTION-01`
+02. `'bsref-LATEXINJECTION-02'`
+03. `"bsref-LATEXINJECTION-03"`
+04. `<bsref-LATEXINJECTION-04>`
+05. `&lt;bsref-LATEXINJECTION-05&gt;`
+06. `%26lt%3Bbsref-LATEXINJECTION-06%26gt%3B`
+07. `bsref-LATEXINJECTION-07%00`
+08. `bsref+LATEXINJECTION+08`
+09. `bsref%20LATEXINJECTION%2009`
+10. `..%2Fbsref-LATEXINJECTION-10`
+11. `{{bsref-LATEXINJECTION-11}}`
+12. `{{bsref-LATEXINJECTION-12}}`
+13. `{{bsref-LATEXINJECTION-13}}`
+14. `{{bsref-LATEXINJECTION-14}}`
+15. `{{bsref-LATEXINJECTION-15}}`
+16. `{{bsref-LATEXINJECTION-16}}`
+17. `{{bsref-LATEXINJECTION-17}}`
+18. `{{bsref-LATEXINJECTION-18}}`
+19. `{{bsref-LATEXINJECTION-19}}`
+20. `{{bsref-LATEXINJECTION-20}}`
+21. `${bsref-LATEXINJECTION-21}`
+22. `${bsref-LATEXINJECTION-22}`
+23. `${bsref-LATEXINJECTION-23}`
+24. `${bsref-LATEXINJECTION-24}`
+25. `${bsref-LATEXINJECTION-25}`
+26. `${bsref-LATEXINJECTION-26}`
+27. `${bsref-LATEXINJECTION-27}`
+28. `${bsref-LATEXINJECTION-28}`
+29. `${bsref-LATEXINJECTION-29}`
+30. `${bsref-LATEXINJECTION-30}`
+31. `[LATEXINJECTION-21]`
+32. `{LATEXINJECTION-22}`
+33. `(bsref:LATEXINJECTION:23)`
+34. `{"marker":"LATEXINJECTION-24"}`
+35. `[LATEXINJECTION-25]`
+36. `{LATEXINJECTION-26}`
+37. `(bsref:LATEXINJECTION:27)`
+38. `{"marker":"LATEXINJECTION-28"}`
+39. `[LATEXINJECTION-29]`
+40. `{LATEXINJECTION-30}`
+41. `bsref://lab/LATEXINJECTION/31`
+42. `bsref://lab/LATEXINJECTION/32`
+43. `bsref://lab/LATEXINJECTION/33`
+44. `bsref://lab/LATEXINJECTION/34`
+45. `bsref://lab/LATEXINJECTION/35`
+46. `bsref://lab/LATEXINJECTION/36`
+47. `bsref://lab/LATEXINJECTION/37`
+48. `bsref://lab/LATEXINJECTION/38`
+49. `bsref://lab/LATEXINJECTION/39`
+50. `bsref://lab/LATEXINJECTION/40`
+
 
 
 ## Detection / Review

@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-BUSINESSLOGICERRORS-01`
+02. `'bsref-BUSINESSLOGICERRORS-02'`
+03. `"bsref-BUSINESSLOGICERRORS-03"`
+04. `<bsref-BUSINESSLOGICERRORS-04>`
+05. `&lt;bsref-BUSINESSLOGICERRORS-05&gt;`
+06. `%26lt%3Bbsref-BUSINESSLOGICERRORS-06%26gt%3B`
+07. `bsref-BUSINESSLOGICERRORS-07%00`
+08. `bsref+BUSINESSLOGICERRORS+08`
+09. `bsref%20BUSINESSLOGICERRORS%2009`
+10. `..%2Fbsref-BUSINESSLOGICERRORS-10`
+11. `{{bsref-BUSINESSLOGICERRORS-11}}`
+12. `{{bsref-BUSINESSLOGICERRORS-12}}`
+13. `{{bsref-BUSINESSLOGICERRORS-13}}`
+14. `{{bsref-BUSINESSLOGICERRORS-14}}`
+15. `{{bsref-BUSINESSLOGICERRORS-15}}`
+16. `{{bsref-BUSINESSLOGICERRORS-16}}`
+17. `{{bsref-BUSINESSLOGICERRORS-17}}`
+18. `{{bsref-BUSINESSLOGICERRORS-18}}`
+19. `{{bsref-BUSINESSLOGICERRORS-19}}`
+20. `{{bsref-BUSINESSLOGICERRORS-20}}`
+21. `${bsref-BUSINESSLOGICERRORS-21}`
+22. `${bsref-BUSINESSLOGICERRORS-22}`
+23. `${bsref-BUSINESSLOGICERRORS-23}`
+24. `${bsref-BUSINESSLOGICERRORS-24}`
+25. `${bsref-BUSINESSLOGICERRORS-25}`
+26. `${bsref-BUSINESSLOGICERRORS-26}`
+27. `${bsref-BUSINESSLOGICERRORS-27}`
+28. `${bsref-BUSINESSLOGICERRORS-28}`
+29. `${bsref-BUSINESSLOGICERRORS-29}`
+30. `${bsref-BUSINESSLOGICERRORS-30}`
+31. `[BUSINESSLOGICERRORS-21]`
+32. `{BUSINESSLOGICERRORS-22}`
+33. `(bsref:BUSINESSLOGICERRORS:23)`
+34. `{"marker":"BUSINESSLOGICERRORS-24"}`
+35. `[BUSINESSLOGICERRORS-25]`
+36. `{BUSINESSLOGICERRORS-26}`
+37. `(bsref:BUSINESSLOGICERRORS:27)`
+38. `{"marker":"BUSINESSLOGICERRORS-28"}`
+39. `[BUSINESSLOGICERRORS-29]`
+40. `{BUSINESSLOGICERRORS-30}`
+41. `bsref://lab/BUSINESSLOGICERRORS/31`
+42. `bsref://lab/BUSINESSLOGICERRORS/32`
+43. `bsref://lab/BUSINESSLOGICERRORS/33`
+44. `bsref://lab/BUSINESSLOGICERRORS/34`
+45. `bsref://lab/BUSINESSLOGICERRORS/35`
+46. `bsref://lab/BUSINESSLOGICERRORS/36`
+47. `bsref://lab/BUSINESSLOGICERRORS/37`
+48. `bsref://lab/BUSINESSLOGICERRORS/38`
+49. `bsref://lab/BUSINESSLOGICERRORS/39`
+50. `bsref://lab/BUSINESSLOGICERRORS/40`
+
 
 
 ## Detection / Review

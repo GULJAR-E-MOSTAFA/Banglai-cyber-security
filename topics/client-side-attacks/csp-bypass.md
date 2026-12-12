@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-CSPBYPASS-01`
+02. `'bsref-CSPBYPASS-02'`
+03. `"bsref-CSPBYPASS-03"`
+04. `<bsref-CSPBYPASS-04>`
+05. `&lt;bsref-CSPBYPASS-05&gt;`
+06. `%26lt%3Bbsref-CSPBYPASS-06%26gt%3B`
+07. `bsref-CSPBYPASS-07%00`
+08. `bsref+CSPBYPASS+08`
+09. `bsref%20CSPBYPASS%2009`
+10. `..%2Fbsref-CSPBYPASS-10`
+11. `{{bsref-CSPBYPASS-11}}`
+12. `{{bsref-CSPBYPASS-12}}`
+13. `{{bsref-CSPBYPASS-13}}`
+14. `{{bsref-CSPBYPASS-14}}`
+15. `{{bsref-CSPBYPASS-15}}`
+16. `{{bsref-CSPBYPASS-16}}`
+17. `{{bsref-CSPBYPASS-17}}`
+18. `{{bsref-CSPBYPASS-18}}`
+19. `{{bsref-CSPBYPASS-19}}`
+20. `{{bsref-CSPBYPASS-20}}`
+21. `${bsref-CSPBYPASS-21}`
+22. `${bsref-CSPBYPASS-22}`
+23. `${bsref-CSPBYPASS-23}`
+24. `${bsref-CSPBYPASS-24}`
+25. `${bsref-CSPBYPASS-25}`
+26. `${bsref-CSPBYPASS-26}`
+27. `${bsref-CSPBYPASS-27}`
+28. `${bsref-CSPBYPASS-28}`
+29. `${bsref-CSPBYPASS-29}`
+30. `${bsref-CSPBYPASS-30}`
+31. `[CSPBYPASS-21]`
+32. `{CSPBYPASS-22}`
+33. `(bsref:CSPBYPASS:23)`
+34. `{"marker":"CSPBYPASS-24"}`
+35. `[CSPBYPASS-25]`
+36. `{CSPBYPASS-26}`
+37. `(bsref:CSPBYPASS:27)`
+38. `{"marker":"CSPBYPASS-28"}`
+39. `[CSPBYPASS-29]`
+40. `{CSPBYPASS-30}`
+41. `bsref://lab/CSPBYPASS/31`
+42. `bsref://lab/CSPBYPASS/32`
+43. `bsref://lab/CSPBYPASS/33`
+44. `bsref://lab/CSPBYPASS/34`
+45. `bsref://lab/CSPBYPASS/35`
+46. `bsref://lab/CSPBYPASS/36`
+47. `bsref://lab/CSPBYPASS/37`
+48. `bsref://lab/CSPBYPASS/38`
+49. `bsref://lab/CSPBYPASS/39`
+50. `bsref://lab/CSPBYPASS/40`
+
 
 
 ## Detection / Review

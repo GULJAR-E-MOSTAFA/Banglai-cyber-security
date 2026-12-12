@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-SAMLINJECTION-01`
+02. `'bsref-SAMLINJECTION-02'`
+03. `"bsref-SAMLINJECTION-03"`
+04. `<bsref-SAMLINJECTION-04>`
+05. `&lt;bsref-SAMLINJECTION-05&gt;`
+06. `%26lt%3Bbsref-SAMLINJECTION-06%26gt%3B`
+07. `bsref-SAMLINJECTION-07%00`
+08. `bsref+SAMLINJECTION+08`
+09. `bsref%20SAMLINJECTION%2009`
+10. `..%2Fbsref-SAMLINJECTION-10`
+11. `{{bsref-SAMLINJECTION-11}}`
+12. `{{bsref-SAMLINJECTION-12}}`
+13. `{{bsref-SAMLINJECTION-13}}`
+14. `{{bsref-SAMLINJECTION-14}}`
+15. `{{bsref-SAMLINJECTION-15}}`
+16. `{{bsref-SAMLINJECTION-16}}`
+17. `{{bsref-SAMLINJECTION-17}}`
+18. `{{bsref-SAMLINJECTION-18}}`
+19. `{{bsref-SAMLINJECTION-19}}`
+20. `{{bsref-SAMLINJECTION-20}}`
+21. `${bsref-SAMLINJECTION-21}`
+22. `${bsref-SAMLINJECTION-22}`
+23. `${bsref-SAMLINJECTION-23}`
+24. `${bsref-SAMLINJECTION-24}`
+25. `${bsref-SAMLINJECTION-25}`
+26. `${bsref-SAMLINJECTION-26}`
+27. `${bsref-SAMLINJECTION-27}`
+28. `${bsref-SAMLINJECTION-28}`
+29. `${bsref-SAMLINJECTION-29}`
+30. `${bsref-SAMLINJECTION-30}`
+31. `[SAMLINJECTION-21]`
+32. `{SAMLINJECTION-22}`
+33. `(bsref:SAMLINJECTION:23)`
+34. `{"marker":"SAMLINJECTION-24"}`
+35. `[SAMLINJECTION-25]`
+36. `{SAMLINJECTION-26}`
+37. `(bsref:SAMLINJECTION:27)`
+38. `{"marker":"SAMLINJECTION-28"}`
+39. `[SAMLINJECTION-29]`
+40. `{SAMLINJECTION-30}`
+41. `bsref://lab/SAMLINJECTION/31`
+42. `bsref://lab/SAMLINJECTION/32`
+43. `bsref://lab/SAMLINJECTION/33`
+44. `bsref://lab/SAMLINJECTION/34`
+45. `bsref://lab/SAMLINJECTION/35`
+46. `bsref://lab/SAMLINJECTION/36`
+47. `bsref://lab/SAMLINJECTION/37`
+48. `bsref://lab/SAMLINJECTION/38`
+49. `bsref://lab/SAMLINJECTION/39`
+50. `bsref://lab/SAMLINJECTION/40`
+
 
 
 ## Detection / Review

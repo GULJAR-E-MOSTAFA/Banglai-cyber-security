@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: test-marker</p>
 <p>Altered marker:  baseline-vs-altered-request</p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> inert marker, disposable account এবং টার্গেট-নির্দিষ্ট authorized scope ব্যবহার করুন।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-HTTPPARAMETERPOLLUTION-01<code></li>
+<li></code>'bsref-HTTPPARAMETERPOLLUTION-02'<code></li>
+<li></code>"bsref-HTTPPARAMETERPOLLUTION-03"<code></li>
+<li></code><bsref-HTTPPARAMETERPOLLUTION-04><code></li>
+<li></code>&lt;bsref-HTTPPARAMETERPOLLUTION-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-HTTPPARAMETERPOLLUTION-06%26gt%3B<code></li>
+<li></code>bsref-HTTPPARAMETERPOLLUTION-07%00<code></li>
+<li></code>bsref+HTTPPARAMETERPOLLUTION+08<code></li>
+<li></code>bsref%20HTTPPARAMETERPOLLUTION%2009<code></li>
+<li></code>..%2Fbsref-HTTPPARAMETERPOLLUTION-10<code></li>
+<li></code>{{bsref-HTTPPARAMETERPOLLUTION-11}}<code></li>
+<li></code>{{bsref-HTTPPARAMETERPOLLUTION-12}}<code></li>
+<li></code>{{bsref-HTTPPARAMETERPOLLUTION-13}}<code></li>
+<li></code>{{bsref-HTTPPARAMETERPOLLUTION-14}}<code></li>
+<li></code>{{bsref-HTTPPARAMETERPOLLUTION-15}}<code></li>
+<li></code>{{bsref-HTTPPARAMETERPOLLUTION-16}}<code></li>
+<li></code>{{bsref-HTTPPARAMETERPOLLUTION-17}}<code></li>
+<li></code>{{bsref-HTTPPARAMETERPOLLUTION-18}}<code></li>
+<li></code>{{bsref-HTTPPARAMETERPOLLUTION-19}}<code></li>
+<li></code>{{bsref-HTTPPARAMETERPOLLUTION-20}}<code></li>
+<li></code>${bsref-HTTPPARAMETERPOLLUTION-21}<code></li>
+<li></code>${bsref-HTTPPARAMETERPOLLUTION-22}<code></li>
+<li></code>${bsref-HTTPPARAMETERPOLLUTION-23}<code></li>
+<li></code>${bsref-HTTPPARAMETERPOLLUTION-24}<code></li>
+<li></code>${bsref-HTTPPARAMETERPOLLUTION-25}<code></li>
+<li></code>${bsref-HTTPPARAMETERPOLLUTION-26}<code></li>
+<li></code>${bsref-HTTPPARAMETERPOLLUTION-27}<code></li>
+<li></code>${bsref-HTTPPARAMETERPOLLUTION-28}<code></li>
+<li></code>${bsref-HTTPPARAMETERPOLLUTION-29}<code></li>
+<li></code>${bsref-HTTPPARAMETERPOLLUTION-30}<code></li>
+<li></code>[HTTPPARAMETERPOLLUTION-21]<code></li>
+<li></code>{HTTPPARAMETERPOLLUTION-22}<code></li>
+<li></code>(bsref:HTTPPARAMETERPOLLUTION:23)<code></li>
+<li></code>{"marker":"HTTPPARAMETERPOLLUTION-24"}<code></li>
+<li></code>[HTTPPARAMETERPOLLUTION-25]<code></li>
+<li></code>{HTTPPARAMETERPOLLUTION-26}<code></li>
+<li></code>(bsref:HTTPPARAMETERPOLLUTION:27)<code></li>
+<li></code>{"marker":"HTTPPARAMETERPOLLUTION-28"}<code></li>
+<li></code>[HTTPPARAMETERPOLLUTION-29]<code></li>
+<li></code>{HTTPPARAMETERPOLLUTION-30}<code></li>
+<li></code>bsref://lab/HTTPPARAMETERPOLLUTION/31<code></li>
+<li></code>bsref://lab/HTTPPARAMETERPOLLUTION/32<code></li>
+<li></code>bsref://lab/HTTPPARAMETERPOLLUTION/33<code></li>
+<li></code>bsref://lab/HTTPPARAMETERPOLLUTION/34<code></li>
+<li></code>bsref://lab/HTTPPARAMETERPOLLUTION/35<code></li>
+<li></code>bsref://lab/HTTPPARAMETERPOLLUTION/36<code></li>
+<li></code>bsref://lab/HTTPPARAMETERPOLLUTION/37<code></li>
+<li></code>bsref://lab/HTTPPARAMETERPOLLUTION/38<code></li>
+<li></code>bsref://lab/HTTPPARAMETERPOLLUTION/39<code></li>
+<li></code>bsref://lab/HTTPPARAMETERPOLLUTION/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

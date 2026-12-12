@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-UPLOADINSECUREFILES-01`
+02. `'bsref-UPLOADINSECUREFILES-02'`
+03. `"bsref-UPLOADINSECUREFILES-03"`
+04. `<bsref-UPLOADINSECUREFILES-04>`
+05. `&lt;bsref-UPLOADINSECUREFILES-05&gt;`
+06. `%26lt%3Bbsref-UPLOADINSECUREFILES-06%26gt%3B`
+07. `bsref-UPLOADINSECUREFILES-07%00`
+08. `bsref+UPLOADINSECUREFILES+08`
+09. `bsref%20UPLOADINSECUREFILES%2009`
+10. `..%2Fbsref-UPLOADINSECUREFILES-10`
+11. `{{bsref-UPLOADINSECUREFILES-11}}`
+12. `{{bsref-UPLOADINSECUREFILES-12}}`
+13. `{{bsref-UPLOADINSECUREFILES-13}}`
+14. `{{bsref-UPLOADINSECUREFILES-14}}`
+15. `{{bsref-UPLOADINSECUREFILES-15}}`
+16. `{{bsref-UPLOADINSECUREFILES-16}}`
+17. `{{bsref-UPLOADINSECUREFILES-17}}`
+18. `{{bsref-UPLOADINSECUREFILES-18}}`
+19. `{{bsref-UPLOADINSECUREFILES-19}}`
+20. `{{bsref-UPLOADINSECUREFILES-20}}`
+21. `${bsref-UPLOADINSECUREFILES-21}`
+22. `${bsref-UPLOADINSECUREFILES-22}`
+23. `${bsref-UPLOADINSECUREFILES-23}`
+24. `${bsref-UPLOADINSECUREFILES-24}`
+25. `${bsref-UPLOADINSECUREFILES-25}`
+26. `${bsref-UPLOADINSECUREFILES-26}`
+27. `${bsref-UPLOADINSECUREFILES-27}`
+28. `${bsref-UPLOADINSECUREFILES-28}`
+29. `${bsref-UPLOADINSECUREFILES-29}`
+30. `${bsref-UPLOADINSECUREFILES-30}`
+31. `[UPLOADINSECUREFILES-21]`
+32. `{UPLOADINSECUREFILES-22}`
+33. `(bsref:UPLOADINSECUREFILES:23)`
+34. `{"marker":"UPLOADINSECUREFILES-24"}`
+35. `[UPLOADINSECUREFILES-25]`
+36. `{UPLOADINSECUREFILES-26}`
+37. `(bsref:UPLOADINSECUREFILES:27)`
+38. `{"marker":"UPLOADINSECUREFILES-28"}`
+39. `[UPLOADINSECUREFILES-29]`
+40. `{UPLOADINSECUREFILES-30}`
+41. `bsref://lab/UPLOADINSECUREFILES/31`
+42. `bsref://lab/UPLOADINSECUREFILES/32`
+43. `bsref://lab/UPLOADINSECUREFILES/33`
+44. `bsref://lab/UPLOADINSECUREFILES/34`
+45. `bsref://lab/UPLOADINSECUREFILES/35`
+46. `bsref://lab/UPLOADINSECUREFILES/36`
+47. `bsref://lab/UPLOADINSECUREFILES/37`
+48. `bsref://lab/UPLOADINSECUREFILES/38`
+49. `bsref://lab/UPLOADINSECUREFILES/39`
+50. `bsref://lab/UPLOADINSECUREFILES/40`
+
 
 
 ## Detection / Review

@@ -47,6 +47,61 @@ Altered marker:  একই resource/event দুইবার apply
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-RACECONDITION-01`
+02. `'bsref-RACECONDITION-02'`
+03. `"bsref-RACECONDITION-03"`
+04. `<bsref-RACECONDITION-04>`
+05. `&lt;bsref-RACECONDITION-05&gt;`
+06. `%26lt%3Bbsref-RACECONDITION-06%26gt%3B`
+07. `bsref-RACECONDITION-07%00`
+08. `bsref+RACECONDITION+08`
+09. `bsref%20RACECONDITION%2009`
+10. `..%2Fbsref-RACECONDITION-10`
+11. `{{bsref-RACECONDITION-11}}`
+12. `{{bsref-RACECONDITION-12}}`
+13. `{{bsref-RACECONDITION-13}}`
+14. `{{bsref-RACECONDITION-14}}`
+15. `{{bsref-RACECONDITION-15}}`
+16. `{{bsref-RACECONDITION-16}}`
+17. `{{bsref-RACECONDITION-17}}`
+18. `{{bsref-RACECONDITION-18}}`
+19. `{{bsref-RACECONDITION-19}}`
+20. `{{bsref-RACECONDITION-20}}`
+21. `${bsref-RACECONDITION-21}`
+22. `${bsref-RACECONDITION-22}`
+23. `${bsref-RACECONDITION-23}`
+24. `${bsref-RACECONDITION-24}`
+25. `${bsref-RACECONDITION-25}`
+26. `${bsref-RACECONDITION-26}`
+27. `${bsref-RACECONDITION-27}`
+28. `${bsref-RACECONDITION-28}`
+29. `${bsref-RACECONDITION-29}`
+30. `${bsref-RACECONDITION-30}`
+31. `[RACECONDITION-21]`
+32. `{RACECONDITION-22}`
+33. `(bsref:RACECONDITION:23)`
+34. `{"marker":"RACECONDITION-24"}`
+35. `[RACECONDITION-25]`
+36. `{RACECONDITION-26}`
+37. `(bsref:RACECONDITION:27)`
+38. `{"marker":"RACECONDITION-28"}`
+39. `[RACECONDITION-29]`
+40. `{RACECONDITION-30}`
+41. `bsref://lab/RACECONDITION/31`
+42. `bsref://lab/RACECONDITION/32`
+43. `bsref://lab/RACECONDITION/33`
+44. `bsref://lab/RACECONDITION/34`
+45. `bsref://lab/RACECONDITION/35`
+46. `bsref://lab/RACECONDITION/36`
+47. `bsref://lab/RACECONDITION/37`
+48. `bsref://lab/RACECONDITION/38`
+49. `bsref://lab/RACECONDITION/39`
+50. `bsref://lab/RACECONDITION/40`
+
 
 
 ## Detection / Review

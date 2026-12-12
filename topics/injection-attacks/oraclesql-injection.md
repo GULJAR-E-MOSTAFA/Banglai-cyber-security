@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-ORACLESQLINJECTION-01`
+02. `'bsref-ORACLESQLINJECTION-02'`
+03. `"bsref-ORACLESQLINJECTION-03"`
+04. `<bsref-ORACLESQLINJECTION-04>`
+05. `&lt;bsref-ORACLESQLINJECTION-05&gt;`
+06. `%26lt%3Bbsref-ORACLESQLINJECTION-06%26gt%3B`
+07. `bsref-ORACLESQLINJECTION-07%00`
+08. `bsref+ORACLESQLINJECTION+08`
+09. `bsref%20ORACLESQLINJECTION%2009`
+10. `..%2Fbsref-ORACLESQLINJECTION-10`
+11. `{{bsref-ORACLESQLINJECTION-11}}`
+12. `{{bsref-ORACLESQLINJECTION-12}}`
+13. `{{bsref-ORACLESQLINJECTION-13}}`
+14. `{{bsref-ORACLESQLINJECTION-14}}`
+15. `{{bsref-ORACLESQLINJECTION-15}}`
+16. `{{bsref-ORACLESQLINJECTION-16}}`
+17. `{{bsref-ORACLESQLINJECTION-17}}`
+18. `{{bsref-ORACLESQLINJECTION-18}}`
+19. `{{bsref-ORACLESQLINJECTION-19}}`
+20. `{{bsref-ORACLESQLINJECTION-20}}`
+21. `${bsref-ORACLESQLINJECTION-21}`
+22. `${bsref-ORACLESQLINJECTION-22}`
+23. `${bsref-ORACLESQLINJECTION-23}`
+24. `${bsref-ORACLESQLINJECTION-24}`
+25. `${bsref-ORACLESQLINJECTION-25}`
+26. `${bsref-ORACLESQLINJECTION-26}`
+27. `${bsref-ORACLESQLINJECTION-27}`
+28. `${bsref-ORACLESQLINJECTION-28}`
+29. `${bsref-ORACLESQLINJECTION-29}`
+30. `${bsref-ORACLESQLINJECTION-30}`
+31. `[ORACLESQLINJECTION-21]`
+32. `{ORACLESQLINJECTION-22}`
+33. `(bsref:ORACLESQLINJECTION:23)`
+34. `{"marker":"ORACLESQLINJECTION-24"}`
+35. `[ORACLESQLINJECTION-25]`
+36. `{ORACLESQLINJECTION-26}`
+37. `(bsref:ORACLESQLINJECTION:27)`
+38. `{"marker":"ORACLESQLINJECTION-28"}`
+39. `[ORACLESQLINJECTION-29]`
+40. `{ORACLESQLINJECTION-30}`
+41. `bsref://lab/ORACLESQLINJECTION/31`
+42. `bsref://lab/ORACLESQLINJECTION/32`
+43. `bsref://lab/ORACLESQLINJECTION/33`
+44. `bsref://lab/ORACLESQLINJECTION/34`
+45. `bsref://lab/ORACLESQLINJECTION/35`
+46. `bsref://lab/ORACLESQLINJECTION/36`
+47. `bsref://lab/ORACLESQLINJECTION/37`
+48. `bsref://lab/ORACLESQLINJECTION/38`
+49. `bsref://lab/ORACLESQLINJECTION/39`
+50. `bsref://lab/ORACLESQLINJECTION/40`
+
 
 
 ## Detection / Review

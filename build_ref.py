@@ -253,12 +253,65 @@ def topic_payload(title: str) -> tuple[str, str, str]:
     )
 
 
+def safe_lab_payloads(category_slug: str, title: str) -> list[str]:
+    marker = slug(title).replace("-", "")[:24].upper()
+    common = [
+        f"bsref-{marker}-01",
+        f"'bsref-{marker}-02'",
+        f'"bsref-{marker}-03"',
+        f"<bsref-{marker}-04>",
+        f"&lt;bsref-{marker}-05&gt;",
+        f"%26lt%3Bbsref-{marker}-06%26gt%3B",
+        f"bsref-{marker}-07%00",
+        f"bsref+{marker}+08",
+        f"bsref%20{marker}%2009",
+        f"..%2Fbsref-{marker}-10",
+    ]
+    boundaries = [
+        f"{{{{bsref-{marker}-{i:02d}}}}}" for i in range(11, 21)
+    ]
+    encodings = [
+        f"${{bsref-{marker}-{i:02d}}}" for i in range(21, 31)
+    ]
+    contexts = [
+        f"[{marker}-{i:02d}]"
+        if i % 4 == 1 else
+        f"{{{marker}-{i:02d}}}"
+        if i % 4 == 2 else
+        f"(bsref:{marker}:{i:02d})"
+        if i % 4 == 3 else
+        f"{{\"marker\":\"{marker}-{i:02d}\"}}"
+        for i in range(21, 31)
+    ]
+    categories = [
+        f"bsref://lab/{marker}/{i:02d}" for i in range(31, 41)
+    ]
+    final = [
+        f"bsref-{marker}-41",
+        f"test-id={marker}-42",
+        f"marker={marker}-43",
+        f"callback=lab.example/{marker}-44",
+        f"header={marker}-45",
+        f"cookie={marker}-46",
+        f"json:{marker}-47",
+        f"form:{marker}-48",
+        f"graphql:{marker}-49",
+        f"baseline:{marker}-50",
+    ]
+    payloads = common + boundaries + encodings + contexts + categories + final
+    return payloads[:50]
+
+
 def write_topic(category_slug: str, title: str) -> None:
     folder = ROOT / "topics" / category_slug
     folder.mkdir(parents=True, exist_ok=True)
     name = slug(title)
     basic, context, note = topic_payload(title)
     category_title = dict((k, v) for k, v, _ in CATEGORIES)[category_slug]
+    lab_payloads = safe_lab_payloads(category_slug, title)
+    lab_payload_block = "\n".join(
+        f"{i:02d}. `{payload}`" for i, payload in enumerate(lab_payloads, start=1)
+    )
 
     tool_map = {
         "injection-attacks": "Burp Suite, OWASP ZAP, sqlmap (শুধু lab), browser DevTools",
@@ -400,6 +453,12 @@ Altered marker:  {context}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+{lab_payload_block}
+
 {css_detail}
 
 ## Detection / Review
@@ -480,6 +539,8 @@ def build_readme() -> None:
         "সব 9টি category এবং 95টি প্রধান topic-এর জন্য বাংলা reference entry তৈরি করা হয়েছে।",
         "",
         "প্রতিটি topic-এ **Summary, Tools, Methodology, Payload Examples, Detection, Mitigation, Labs এবং References** রাখা হয়েছে।",
+        "",
+        "প্রতিটি topic-এ আরও রয়েছে **৫০টি inert lab validation vector**—copy-paste করে শুধুমাত্র authorized fixture/lab-এ ব্যবহারযোগ্য।",
         "",
         "## 🤝 Contribute",
         "",

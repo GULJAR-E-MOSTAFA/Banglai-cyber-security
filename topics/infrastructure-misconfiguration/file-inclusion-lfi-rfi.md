@@ -47,6 +47,61 @@ Altered marker:  php://filter/...
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-FILEINCLUSIONLFIRFI-01`
+02. `'bsref-FILEINCLUSIONLFIRFI-02'`
+03. `"bsref-FILEINCLUSIONLFIRFI-03"`
+04. `<bsref-FILEINCLUSIONLFIRFI-04>`
+05. `&lt;bsref-FILEINCLUSIONLFIRFI-05&gt;`
+06. `%26lt%3Bbsref-FILEINCLUSIONLFIRFI-06%26gt%3B`
+07. `bsref-FILEINCLUSIONLFIRFI-07%00`
+08. `bsref+FILEINCLUSIONLFIRFI+08`
+09. `bsref%20FILEINCLUSIONLFIRFI%2009`
+10. `..%2Fbsref-FILEINCLUSIONLFIRFI-10`
+11. `{{bsref-FILEINCLUSIONLFIRFI-11}}`
+12. `{{bsref-FILEINCLUSIONLFIRFI-12}}`
+13. `{{bsref-FILEINCLUSIONLFIRFI-13}}`
+14. `{{bsref-FILEINCLUSIONLFIRFI-14}}`
+15. `{{bsref-FILEINCLUSIONLFIRFI-15}}`
+16. `{{bsref-FILEINCLUSIONLFIRFI-16}}`
+17. `{{bsref-FILEINCLUSIONLFIRFI-17}}`
+18. `{{bsref-FILEINCLUSIONLFIRFI-18}}`
+19. `{{bsref-FILEINCLUSIONLFIRFI-19}}`
+20. `{{bsref-FILEINCLUSIONLFIRFI-20}}`
+21. `${bsref-FILEINCLUSIONLFIRFI-21}`
+22. `${bsref-FILEINCLUSIONLFIRFI-22}`
+23. `${bsref-FILEINCLUSIONLFIRFI-23}`
+24. `${bsref-FILEINCLUSIONLFIRFI-24}`
+25. `${bsref-FILEINCLUSIONLFIRFI-25}`
+26. `${bsref-FILEINCLUSIONLFIRFI-26}`
+27. `${bsref-FILEINCLUSIONLFIRFI-27}`
+28. `${bsref-FILEINCLUSIONLFIRFI-28}`
+29. `${bsref-FILEINCLUSIONLFIRFI-29}`
+30. `${bsref-FILEINCLUSIONLFIRFI-30}`
+31. `[FILEINCLUSIONLFIRFI-21]`
+32. `{FILEINCLUSIONLFIRFI-22}`
+33. `(bsref:FILEINCLUSIONLFIRFI:23)`
+34. `{"marker":"FILEINCLUSIONLFIRFI-24"}`
+35. `[FILEINCLUSIONLFIRFI-25]`
+36. `{FILEINCLUSIONLFIRFI-26}`
+37. `(bsref:FILEINCLUSIONLFIRFI:27)`
+38. `{"marker":"FILEINCLUSIONLFIRFI-28"}`
+39. `[FILEINCLUSIONLFIRFI-29]`
+40. `{FILEINCLUSIONLFIRFI-30}`
+41. `bsref://lab/FILEINCLUSIONLFIRFI/31`
+42. `bsref://lab/FILEINCLUSIONLFIRFI/32`
+43. `bsref://lab/FILEINCLUSIONLFIRFI/33`
+44. `bsref://lab/FILEINCLUSIONLFIRFI/34`
+45. `bsref://lab/FILEINCLUSIONLFIRFI/35`
+46. `bsref://lab/FILEINCLUSIONLFIRFI/36`
+47. `bsref://lab/FILEINCLUSIONLFIRFI/37`
+48. `bsref://lab/FILEINCLUSIONLFIRFI/38`
+49. `bsref://lab/FILEINCLUSIONLFIRFI/39`
+50. `bsref://lab/FILEINCLUSIONLFIRFI/40`
+
 
 
 ## Detection / Review

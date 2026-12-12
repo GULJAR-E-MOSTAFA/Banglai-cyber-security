@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-DOMCLOBBERING-01`
+02. `'bsref-DOMCLOBBERING-02'`
+03. `"bsref-DOMCLOBBERING-03"`
+04. `<bsref-DOMCLOBBERING-04>`
+05. `&lt;bsref-DOMCLOBBERING-05&gt;`
+06. `%26lt%3Bbsref-DOMCLOBBERING-06%26gt%3B`
+07. `bsref-DOMCLOBBERING-07%00`
+08. `bsref+DOMCLOBBERING+08`
+09. `bsref%20DOMCLOBBERING%2009`
+10. `..%2Fbsref-DOMCLOBBERING-10`
+11. `{{bsref-DOMCLOBBERING-11}}`
+12. `{{bsref-DOMCLOBBERING-12}}`
+13. `{{bsref-DOMCLOBBERING-13}}`
+14. `{{bsref-DOMCLOBBERING-14}}`
+15. `{{bsref-DOMCLOBBERING-15}}`
+16. `{{bsref-DOMCLOBBERING-16}}`
+17. `{{bsref-DOMCLOBBERING-17}}`
+18. `{{bsref-DOMCLOBBERING-18}}`
+19. `{{bsref-DOMCLOBBERING-19}}`
+20. `{{bsref-DOMCLOBBERING-20}}`
+21. `${bsref-DOMCLOBBERING-21}`
+22. `${bsref-DOMCLOBBERING-22}`
+23. `${bsref-DOMCLOBBERING-23}`
+24. `${bsref-DOMCLOBBERING-24}`
+25. `${bsref-DOMCLOBBERING-25}`
+26. `${bsref-DOMCLOBBERING-26}`
+27. `${bsref-DOMCLOBBERING-27}`
+28. `${bsref-DOMCLOBBERING-28}`
+29. `${bsref-DOMCLOBBERING-29}`
+30. `${bsref-DOMCLOBBERING-30}`
+31. `[DOMCLOBBERING-21]`
+32. `{DOMCLOBBERING-22}`
+33. `(bsref:DOMCLOBBERING:23)`
+34. `{"marker":"DOMCLOBBERING-24"}`
+35. `[DOMCLOBBERING-25]`
+36. `{DOMCLOBBERING-26}`
+37. `(bsref:DOMCLOBBERING:27)`
+38. `{"marker":"DOMCLOBBERING-28"}`
+39. `[DOMCLOBBERING-29]`
+40. `{DOMCLOBBERING-30}`
+41. `bsref://lab/DOMCLOBBERING/31`
+42. `bsref://lab/DOMCLOBBERING/32`
+43. `bsref://lab/DOMCLOBBERING/33`
+44. `bsref://lab/DOMCLOBBERING/34`
+45. `bsref://lab/DOMCLOBBERING/35`
+46. `bsref://lab/DOMCLOBBERING/36`
+47. `bsref://lab/DOMCLOBBERING/37`
+48. `bsref://lab/DOMCLOBBERING/38`
+49. `bsref://lab/DOMCLOBBERING/39`
+50. `bsref://lab/DOMCLOBBERING/40`
+
 
 
 ## Detection / Review

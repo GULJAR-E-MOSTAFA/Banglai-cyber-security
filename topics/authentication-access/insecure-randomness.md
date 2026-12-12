@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-INSECURERANDOMNESS-01`
+02. `'bsref-INSECURERANDOMNESS-02'`
+03. `"bsref-INSECURERANDOMNESS-03"`
+04. `<bsref-INSECURERANDOMNESS-04>`
+05. `&lt;bsref-INSECURERANDOMNESS-05&gt;`
+06. `%26lt%3Bbsref-INSECURERANDOMNESS-06%26gt%3B`
+07. `bsref-INSECURERANDOMNESS-07%00`
+08. `bsref+INSECURERANDOMNESS+08`
+09. `bsref%20INSECURERANDOMNESS%2009`
+10. `..%2Fbsref-INSECURERANDOMNESS-10`
+11. `{{bsref-INSECURERANDOMNESS-11}}`
+12. `{{bsref-INSECURERANDOMNESS-12}}`
+13. `{{bsref-INSECURERANDOMNESS-13}}`
+14. `{{bsref-INSECURERANDOMNESS-14}}`
+15. `{{bsref-INSECURERANDOMNESS-15}}`
+16. `{{bsref-INSECURERANDOMNESS-16}}`
+17. `{{bsref-INSECURERANDOMNESS-17}}`
+18. `{{bsref-INSECURERANDOMNESS-18}}`
+19. `{{bsref-INSECURERANDOMNESS-19}}`
+20. `{{bsref-INSECURERANDOMNESS-20}}`
+21. `${bsref-INSECURERANDOMNESS-21}`
+22. `${bsref-INSECURERANDOMNESS-22}`
+23. `${bsref-INSECURERANDOMNESS-23}`
+24. `${bsref-INSECURERANDOMNESS-24}`
+25. `${bsref-INSECURERANDOMNESS-25}`
+26. `${bsref-INSECURERANDOMNESS-26}`
+27. `${bsref-INSECURERANDOMNESS-27}`
+28. `${bsref-INSECURERANDOMNESS-28}`
+29. `${bsref-INSECURERANDOMNESS-29}`
+30. `${bsref-INSECURERANDOMNESS-30}`
+31. `[INSECURERANDOMNESS-21]`
+32. `{INSECURERANDOMNESS-22}`
+33. `(bsref:INSECURERANDOMNESS:23)`
+34. `{"marker":"INSECURERANDOMNESS-24"}`
+35. `[INSECURERANDOMNESS-25]`
+36. `{INSECURERANDOMNESS-26}`
+37. `(bsref:INSECURERANDOMNESS:27)`
+38. `{"marker":"INSECURERANDOMNESS-28"}`
+39. `[INSECURERANDOMNESS-29]`
+40. `{INSECURERANDOMNESS-30}`
+41. `bsref://lab/INSECURERANDOMNESS/31`
+42. `bsref://lab/INSECURERANDOMNESS/32`
+43. `bsref://lab/INSECURERANDOMNESS/33`
+44. `bsref://lab/INSECURERANDOMNESS/34`
+45. `bsref://lab/INSECURERANDOMNESS/35`
+46. `bsref://lab/INSECURERANDOMNESS/36`
+47. `bsref://lab/INSECURERANDOMNESS/37`
+48. `bsref://lab/INSECURERANDOMNESS/38`
+49. `bsref://lab/INSECURERANDOMNESS/39`
+50. `bsref://lab/INSECURERANDOMNESS/40`
+
 
 
 ## Detection / Review

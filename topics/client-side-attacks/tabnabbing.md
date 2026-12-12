@@ -47,6 +47,61 @@ Altered marker:  baseline-vs-altered-request
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-TABNABBING-01`
+02. `'bsref-TABNABBING-02'`
+03. `"bsref-TABNABBING-03"`
+04. `<bsref-TABNABBING-04>`
+05. `&lt;bsref-TABNABBING-05&gt;`
+06. `%26lt%3Bbsref-TABNABBING-06%26gt%3B`
+07. `bsref-TABNABBING-07%00`
+08. `bsref+TABNABBING+08`
+09. `bsref%20TABNABBING%2009`
+10. `..%2Fbsref-TABNABBING-10`
+11. `{{bsref-TABNABBING-11}}`
+12. `{{bsref-TABNABBING-12}}`
+13. `{{bsref-TABNABBING-13}}`
+14. `{{bsref-TABNABBING-14}}`
+15. `{{bsref-TABNABBING-15}}`
+16. `{{bsref-TABNABBING-16}}`
+17. `{{bsref-TABNABBING-17}}`
+18. `{{bsref-TABNABBING-18}}`
+19. `{{bsref-TABNABBING-19}}`
+20. `{{bsref-TABNABBING-20}}`
+21. `${bsref-TABNABBING-21}`
+22. `${bsref-TABNABBING-22}`
+23. `${bsref-TABNABBING-23}`
+24. `${bsref-TABNABBING-24}`
+25. `${bsref-TABNABBING-25}`
+26. `${bsref-TABNABBING-26}`
+27. `${bsref-TABNABBING-27}`
+28. `${bsref-TABNABBING-28}`
+29. `${bsref-TABNABBING-29}`
+30. `${bsref-TABNABBING-30}`
+31. `[TABNABBING-21]`
+32. `{TABNABBING-22}`
+33. `(bsref:TABNABBING:23)`
+34. `{"marker":"TABNABBING-24"}`
+35. `[TABNABBING-25]`
+36. `{TABNABBING-26}`
+37. `(bsref:TABNABBING:27)`
+38. `{"marker":"TABNABBING-28"}`
+39. `[TABNABBING-29]`
+40. `{TABNABBING-30}`
+41. `bsref://lab/TABNABBING/31`
+42. `bsref://lab/TABNABBING/32`
+43. `bsref://lab/TABNABBING/33`
+44. `bsref://lab/TABNABBING/34`
+45. `bsref://lab/TABNABBING/35`
+46. `bsref://lab/TABNABBING/36`
+47. `bsref://lab/TABNABBING/37`
+48. `bsref://lab/TABNABBING/38`
+49. `bsref://lab/TABNABBING/39`
+50. `bsref://lab/TABNABBING/40`
+
 
 
 ## Detection / Review

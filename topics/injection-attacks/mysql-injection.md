@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-MYSQLINJECTION-01`
+02. `'bsref-MYSQLINJECTION-02'`
+03. `"bsref-MYSQLINJECTION-03"`
+04. `<bsref-MYSQLINJECTION-04>`
+05. `&lt;bsref-MYSQLINJECTION-05&gt;`
+06. `%26lt%3Bbsref-MYSQLINJECTION-06%26gt%3B`
+07. `bsref-MYSQLINJECTION-07%00`
+08. `bsref+MYSQLINJECTION+08`
+09. `bsref%20MYSQLINJECTION%2009`
+10. `..%2Fbsref-MYSQLINJECTION-10`
+11. `{{bsref-MYSQLINJECTION-11}}`
+12. `{{bsref-MYSQLINJECTION-12}}`
+13. `{{bsref-MYSQLINJECTION-13}}`
+14. `{{bsref-MYSQLINJECTION-14}}`
+15. `{{bsref-MYSQLINJECTION-15}}`
+16. `{{bsref-MYSQLINJECTION-16}}`
+17. `{{bsref-MYSQLINJECTION-17}}`
+18. `{{bsref-MYSQLINJECTION-18}}`
+19. `{{bsref-MYSQLINJECTION-19}}`
+20. `{{bsref-MYSQLINJECTION-20}}`
+21. `${bsref-MYSQLINJECTION-21}`
+22. `${bsref-MYSQLINJECTION-22}`
+23. `${bsref-MYSQLINJECTION-23}`
+24. `${bsref-MYSQLINJECTION-24}`
+25. `${bsref-MYSQLINJECTION-25}`
+26. `${bsref-MYSQLINJECTION-26}`
+27. `${bsref-MYSQLINJECTION-27}`
+28. `${bsref-MYSQLINJECTION-28}`
+29. `${bsref-MYSQLINJECTION-29}`
+30. `${bsref-MYSQLINJECTION-30}`
+31. `[MYSQLINJECTION-21]`
+32. `{MYSQLINJECTION-22}`
+33. `(bsref:MYSQLINJECTION:23)`
+34. `{"marker":"MYSQLINJECTION-24"}`
+35. `[MYSQLINJECTION-25]`
+36. `{MYSQLINJECTION-26}`
+37. `(bsref:MYSQLINJECTION:27)`
+38. `{"marker":"MYSQLINJECTION-28"}`
+39. `[MYSQLINJECTION-29]`
+40. `{MYSQLINJECTION-30}`
+41. `bsref://lab/MYSQLINJECTION/31`
+42. `bsref://lab/MYSQLINJECTION/32`
+43. `bsref://lab/MYSQLINJECTION/33`
+44. `bsref://lab/MYSQLINJECTION/34`
+45. `bsref://lab/MYSQLINJECTION/35`
+46. `bsref://lab/MYSQLINJECTION/36`
+47. `bsref://lab/MYSQLINJECTION/37`
+48. `bsref://lab/MYSQLINJECTION/38`
+49. `bsref://lab/MYSQLINJECTION/39`
+50. `bsref://lab/MYSQLINJECTION/40`
+
 
 
 ## Detection / Review

@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-COMMANDINJECTION-01`
+02. `'bsref-COMMANDINJECTION-02'`
+03. `"bsref-COMMANDINJECTION-03"`
+04. `<bsref-COMMANDINJECTION-04>`
+05. `&lt;bsref-COMMANDINJECTION-05&gt;`
+06. `%26lt%3Bbsref-COMMANDINJECTION-06%26gt%3B`
+07. `bsref-COMMANDINJECTION-07%00`
+08. `bsref+COMMANDINJECTION+08`
+09. `bsref%20COMMANDINJECTION%2009`
+10. `..%2Fbsref-COMMANDINJECTION-10`
+11. `{{bsref-COMMANDINJECTION-11}}`
+12. `{{bsref-COMMANDINJECTION-12}}`
+13. `{{bsref-COMMANDINJECTION-13}}`
+14. `{{bsref-COMMANDINJECTION-14}}`
+15. `{{bsref-COMMANDINJECTION-15}}`
+16. `{{bsref-COMMANDINJECTION-16}}`
+17. `{{bsref-COMMANDINJECTION-17}}`
+18. `{{bsref-COMMANDINJECTION-18}}`
+19. `{{bsref-COMMANDINJECTION-19}}`
+20. `{{bsref-COMMANDINJECTION-20}}`
+21. `${bsref-COMMANDINJECTION-21}`
+22. `${bsref-COMMANDINJECTION-22}`
+23. `${bsref-COMMANDINJECTION-23}`
+24. `${bsref-COMMANDINJECTION-24}`
+25. `${bsref-COMMANDINJECTION-25}`
+26. `${bsref-COMMANDINJECTION-26}`
+27. `${bsref-COMMANDINJECTION-27}`
+28. `${bsref-COMMANDINJECTION-28}`
+29. `${bsref-COMMANDINJECTION-29}`
+30. `${bsref-COMMANDINJECTION-30}`
+31. `[COMMANDINJECTION-21]`
+32. `{COMMANDINJECTION-22}`
+33. `(bsref:COMMANDINJECTION:23)`
+34. `{"marker":"COMMANDINJECTION-24"}`
+35. `[COMMANDINJECTION-25]`
+36. `{COMMANDINJECTION-26}`
+37. `(bsref:COMMANDINJECTION:27)`
+38. `{"marker":"COMMANDINJECTION-28"}`
+39. `[COMMANDINJECTION-29]`
+40. `{COMMANDINJECTION-30}`
+41. `bsref://lab/COMMANDINJECTION/31`
+42. `bsref://lab/COMMANDINJECTION/32`
+43. `bsref://lab/COMMANDINJECTION/33`
+44. `bsref://lab/COMMANDINJECTION/34`
+45. `bsref://lab/COMMANDINJECTION/35`
+46. `bsref://lab/COMMANDINJECTION/36`
+47. `bsref://lab/COMMANDINJECTION/37`
+48. `bsref://lab/COMMANDINJECTION/38`
+49. `bsref://lab/COMMANDINJECTION/39`
+50. `bsref://lab/COMMANDINJECTION/40`
+
 
 
 ## Detection / Review

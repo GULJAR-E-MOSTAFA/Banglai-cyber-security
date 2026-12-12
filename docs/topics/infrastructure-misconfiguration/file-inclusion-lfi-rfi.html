@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: ../../../../etc/hostname</p>
 <p>Altered marker:  php://filter/...</p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> শুধু lab fixture বা allowlisted sample; OS/private file access নয়।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-FILEINCLUSIONLFIRFI-01<code></li>
+<li></code>'bsref-FILEINCLUSIONLFIRFI-02'<code></li>
+<li></code>"bsref-FILEINCLUSIONLFIRFI-03"<code></li>
+<li></code><bsref-FILEINCLUSIONLFIRFI-04><code></li>
+<li></code>&lt;bsref-FILEINCLUSIONLFIRFI-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-FILEINCLUSIONLFIRFI-06%26gt%3B<code></li>
+<li></code>bsref-FILEINCLUSIONLFIRFI-07%00<code></li>
+<li></code>bsref+FILEINCLUSIONLFIRFI+08<code></li>
+<li></code>bsref%20FILEINCLUSIONLFIRFI%2009<code></li>
+<li></code>..%2Fbsref-FILEINCLUSIONLFIRFI-10<code></li>
+<li></code>{{bsref-FILEINCLUSIONLFIRFI-11}}<code></li>
+<li></code>{{bsref-FILEINCLUSIONLFIRFI-12}}<code></li>
+<li></code>{{bsref-FILEINCLUSIONLFIRFI-13}}<code></li>
+<li></code>{{bsref-FILEINCLUSIONLFIRFI-14}}<code></li>
+<li></code>{{bsref-FILEINCLUSIONLFIRFI-15}}<code></li>
+<li></code>{{bsref-FILEINCLUSIONLFIRFI-16}}<code></li>
+<li></code>{{bsref-FILEINCLUSIONLFIRFI-17}}<code></li>
+<li></code>{{bsref-FILEINCLUSIONLFIRFI-18}}<code></li>
+<li></code>{{bsref-FILEINCLUSIONLFIRFI-19}}<code></li>
+<li></code>{{bsref-FILEINCLUSIONLFIRFI-20}}<code></li>
+<li></code>${bsref-FILEINCLUSIONLFIRFI-21}<code></li>
+<li></code>${bsref-FILEINCLUSIONLFIRFI-22}<code></li>
+<li></code>${bsref-FILEINCLUSIONLFIRFI-23}<code></li>
+<li></code>${bsref-FILEINCLUSIONLFIRFI-24}<code></li>
+<li></code>${bsref-FILEINCLUSIONLFIRFI-25}<code></li>
+<li></code>${bsref-FILEINCLUSIONLFIRFI-26}<code></li>
+<li></code>${bsref-FILEINCLUSIONLFIRFI-27}<code></li>
+<li></code>${bsref-FILEINCLUSIONLFIRFI-28}<code></li>
+<li></code>${bsref-FILEINCLUSIONLFIRFI-29}<code></li>
+<li></code>${bsref-FILEINCLUSIONLFIRFI-30}<code></li>
+<li></code>[FILEINCLUSIONLFIRFI-21]<code></li>
+<li></code>{FILEINCLUSIONLFIRFI-22}<code></li>
+<li></code>(bsref:FILEINCLUSIONLFIRFI:23)<code></li>
+<li></code>{"marker":"FILEINCLUSIONLFIRFI-24"}<code></li>
+<li></code>[FILEINCLUSIONLFIRFI-25]<code></li>
+<li></code>{FILEINCLUSIONLFIRFI-26}<code></li>
+<li></code>(bsref:FILEINCLUSIONLFIRFI:27)<code></li>
+<li></code>{"marker":"FILEINCLUSIONLFIRFI-28"}<code></li>
+<li></code>[FILEINCLUSIONLFIRFI-29]<code></li>
+<li></code>{FILEINCLUSIONLFIRFI-30}<code></li>
+<li></code>bsref://lab/FILEINCLUSIONLFIRFI/31<code></li>
+<li></code>bsref://lab/FILEINCLUSIONLFIRFI/32<code></li>
+<li></code>bsref://lab/FILEINCLUSIONLFIRFI/33<code></li>
+<li></code>bsref://lab/FILEINCLUSIONLFIRFI/34<code></li>
+<li></code>bsref://lab/FILEINCLUSIONLFIRFI/35<code></li>
+<li></code>bsref://lab/FILEINCLUSIONLFIRFI/36<code></li>
+<li></code>bsref://lab/FILEINCLUSIONLFIRFI/37<code></li>
+<li></code>bsref://lab/FILEINCLUSIONLFIRFI/38<code></li>
+<li></code>bsref://lab/FILEINCLUSIONLFIRFI/39<code></li>
+<li></code>bsref://lab/FILEINCLUSIONLFIRFI/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

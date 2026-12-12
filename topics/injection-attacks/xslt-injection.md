@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-XSLTINJECTION-01`
+02. `'bsref-XSLTINJECTION-02'`
+03. `"bsref-XSLTINJECTION-03"`
+04. `<bsref-XSLTINJECTION-04>`
+05. `&lt;bsref-XSLTINJECTION-05&gt;`
+06. `%26lt%3Bbsref-XSLTINJECTION-06%26gt%3B`
+07. `bsref-XSLTINJECTION-07%00`
+08. `bsref+XSLTINJECTION+08`
+09. `bsref%20XSLTINJECTION%2009`
+10. `..%2Fbsref-XSLTINJECTION-10`
+11. `{{bsref-XSLTINJECTION-11}}`
+12. `{{bsref-XSLTINJECTION-12}}`
+13. `{{bsref-XSLTINJECTION-13}}`
+14. `{{bsref-XSLTINJECTION-14}}`
+15. `{{bsref-XSLTINJECTION-15}}`
+16. `{{bsref-XSLTINJECTION-16}}`
+17. `{{bsref-XSLTINJECTION-17}}`
+18. `{{bsref-XSLTINJECTION-18}}`
+19. `{{bsref-XSLTINJECTION-19}}`
+20. `{{bsref-XSLTINJECTION-20}}`
+21. `${bsref-XSLTINJECTION-21}`
+22. `${bsref-XSLTINJECTION-22}`
+23. `${bsref-XSLTINJECTION-23}`
+24. `${bsref-XSLTINJECTION-24}`
+25. `${bsref-XSLTINJECTION-25}`
+26. `${bsref-XSLTINJECTION-26}`
+27. `${bsref-XSLTINJECTION-27}`
+28. `${bsref-XSLTINJECTION-28}`
+29. `${bsref-XSLTINJECTION-29}`
+30. `${bsref-XSLTINJECTION-30}`
+31. `[XSLTINJECTION-21]`
+32. `{XSLTINJECTION-22}`
+33. `(bsref:XSLTINJECTION:23)`
+34. `{"marker":"XSLTINJECTION-24"}`
+35. `[XSLTINJECTION-25]`
+36. `{XSLTINJECTION-26}`
+37. `(bsref:XSLTINJECTION:27)`
+38. `{"marker":"XSLTINJECTION-28"}`
+39. `[XSLTINJECTION-29]`
+40. `{XSLTINJECTION-30}`
+41. `bsref://lab/XSLTINJECTION/31`
+42. `bsref://lab/XSLTINJECTION/32`
+43. `bsref://lab/XSLTINJECTION/33`
+44. `bsref://lab/XSLTINJECTION/34`
+45. `bsref://lab/XSLTINJECTION/35`
+46. `bsref://lab/XSLTINJECTION/36`
+47. `bsref://lab/XSLTINJECTION/37`
+48. `bsref://lab/XSLTINJECTION/38`
+49. `bsref://lab/XSLTINJECTION/39`
+50. `bsref://lab/XSLTINJECTION/40`
+
 
 
 ## Detection / Review

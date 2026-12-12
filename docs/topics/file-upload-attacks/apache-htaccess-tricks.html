@@ -53,7 +53,7 @@
 <p>``<code>text</p>
 <p>Baseline marker: test-marker</p>
 <p>Altered marker:  baseline-vs-altered-request</p>
-<p></code>``</p>
+<p></code>`<code></p>
 <p><strong>ব্যাখ্যা:</strong> inert marker, disposable account এবং টার্গেট-নির্দিষ্ট authorized scope ব্যবহার করুন।</p>
 <p><strong>নির্দেশনা</strong></p>
 <ul>
@@ -61,6 +61,60 @@
 <li>secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।</li>
 <li>WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।</li>
 </ul>
+<h2>৫০টি Inert Lab Payload / Validation Vector</h2>
+<p>নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।</p>
+<ol>
+<li></code>bsref-APACHEHTACCESSTRICKS-01<code></li>
+<li></code>'bsref-APACHEHTACCESSTRICKS-02'<code></li>
+<li></code>"bsref-APACHEHTACCESSTRICKS-03"<code></li>
+<li></code><bsref-APACHEHTACCESSTRICKS-04><code></li>
+<li></code>&lt;bsref-APACHEHTACCESSTRICKS-05&gt;<code></li>
+<li></code>%26lt%3Bbsref-APACHEHTACCESSTRICKS-06%26gt%3B<code></li>
+<li></code>bsref-APACHEHTACCESSTRICKS-07%00<code></li>
+<li></code>bsref+APACHEHTACCESSTRICKS+08<code></li>
+<li></code>bsref%20APACHEHTACCESSTRICKS%2009<code></li>
+<li></code>..%2Fbsref-APACHEHTACCESSTRICKS-10<code></li>
+<li></code>{{bsref-APACHEHTACCESSTRICKS-11}}<code></li>
+<li></code>{{bsref-APACHEHTACCESSTRICKS-12}}<code></li>
+<li></code>{{bsref-APACHEHTACCESSTRICKS-13}}<code></li>
+<li></code>{{bsref-APACHEHTACCESSTRICKS-14}}<code></li>
+<li></code>{{bsref-APACHEHTACCESSTRICKS-15}}<code></li>
+<li></code>{{bsref-APACHEHTACCESSTRICKS-16}}<code></li>
+<li></code>{{bsref-APACHEHTACCESSTRICKS-17}}<code></li>
+<li></code>{{bsref-APACHEHTACCESSTRICKS-18}}<code></li>
+<li></code>{{bsref-APACHEHTACCESSTRICKS-19}}<code></li>
+<li></code>{{bsref-APACHEHTACCESSTRICKS-20}}<code></li>
+<li></code>${bsref-APACHEHTACCESSTRICKS-21}<code></li>
+<li></code>${bsref-APACHEHTACCESSTRICKS-22}<code></li>
+<li></code>${bsref-APACHEHTACCESSTRICKS-23}<code></li>
+<li></code>${bsref-APACHEHTACCESSTRICKS-24}<code></li>
+<li></code>${bsref-APACHEHTACCESSTRICKS-25}<code></li>
+<li></code>${bsref-APACHEHTACCESSTRICKS-26}<code></li>
+<li></code>${bsref-APACHEHTACCESSTRICKS-27}<code></li>
+<li></code>${bsref-APACHEHTACCESSTRICKS-28}<code></li>
+<li></code>${bsref-APACHEHTACCESSTRICKS-29}<code></li>
+<li></code>${bsref-APACHEHTACCESSTRICKS-30}<code></li>
+<li></code>[APACHEHTACCESSTRICKS-21]<code></li>
+<li></code>{APACHEHTACCESSTRICKS-22}<code></li>
+<li></code>(bsref:APACHEHTACCESSTRICKS:23)<code></li>
+<li></code>{"marker":"APACHEHTACCESSTRICKS-24"}<code></li>
+<li></code>[APACHEHTACCESSTRICKS-25]<code></li>
+<li></code>{APACHEHTACCESSTRICKS-26}<code></li>
+<li></code>(bsref:APACHEHTACCESSTRICKS:27)<code></li>
+<li></code>{"marker":"APACHEHTACCESSTRICKS-28"}<code></li>
+<li></code>[APACHEHTACCESSTRICKS-29]<code></li>
+<li></code>{APACHEHTACCESSTRICKS-30}<code></li>
+<li></code>bsref://lab/APACHEHTACCESSTRICKS/31<code></li>
+<li></code>bsref://lab/APACHEHTACCESSTRICKS/32<code></li>
+<li></code>bsref://lab/APACHEHTACCESSTRICKS/33<code></li>
+<li></code>bsref://lab/APACHEHTACCESSTRICKS/34<code></li>
+<li></code>bsref://lab/APACHEHTACCESSTRICKS/35<code></li>
+<li></code>bsref://lab/APACHEHTACCESSTRICKS/36<code></li>
+<li></code>bsref://lab/APACHEHTACCESSTRICKS/37<code></li>
+<li></code>bsref://lab/APACHEHTACCESSTRICKS/38<code></li>
+<li></code>bsref://lab/APACHEHTACCESSTRICKS/39<code></li>
+<li></code>bsref://lab/APACHEHTACCESSTRICKS/40`</li>
+</ol>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>

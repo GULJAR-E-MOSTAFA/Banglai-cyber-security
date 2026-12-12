@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-NOSQLINJECTION-01`
+02. `'bsref-NOSQLINJECTION-02'`
+03. `"bsref-NOSQLINJECTION-03"`
+04. `<bsref-NOSQLINJECTION-04>`
+05. `&lt;bsref-NOSQLINJECTION-05&gt;`
+06. `%26lt%3Bbsref-NOSQLINJECTION-06%26gt%3B`
+07. `bsref-NOSQLINJECTION-07%00`
+08. `bsref+NOSQLINJECTION+08`
+09. `bsref%20NOSQLINJECTION%2009`
+10. `..%2Fbsref-NOSQLINJECTION-10`
+11. `{{bsref-NOSQLINJECTION-11}}`
+12. `{{bsref-NOSQLINJECTION-12}}`
+13. `{{bsref-NOSQLINJECTION-13}}`
+14. `{{bsref-NOSQLINJECTION-14}}`
+15. `{{bsref-NOSQLINJECTION-15}}`
+16. `{{bsref-NOSQLINJECTION-16}}`
+17. `{{bsref-NOSQLINJECTION-17}}`
+18. `{{bsref-NOSQLINJECTION-18}}`
+19. `{{bsref-NOSQLINJECTION-19}}`
+20. `{{bsref-NOSQLINJECTION-20}}`
+21. `${bsref-NOSQLINJECTION-21}`
+22. `${bsref-NOSQLINJECTION-22}`
+23. `${bsref-NOSQLINJECTION-23}`
+24. `${bsref-NOSQLINJECTION-24}`
+25. `${bsref-NOSQLINJECTION-25}`
+26. `${bsref-NOSQLINJECTION-26}`
+27. `${bsref-NOSQLINJECTION-27}`
+28. `${bsref-NOSQLINJECTION-28}`
+29. `${bsref-NOSQLINJECTION-29}`
+30. `${bsref-NOSQLINJECTION-30}`
+31. `[NOSQLINJECTION-21]`
+32. `{NOSQLINJECTION-22}`
+33. `(bsref:NOSQLINJECTION:23)`
+34. `{"marker":"NOSQLINJECTION-24"}`
+35. `[NOSQLINJECTION-25]`
+36. `{NOSQLINJECTION-26}`
+37. `(bsref:NOSQLINJECTION:27)`
+38. `{"marker":"NOSQLINJECTION-28"}`
+39. `[NOSQLINJECTION-29]`
+40. `{NOSQLINJECTION-30}`
+41. `bsref://lab/NOSQLINJECTION/31`
+42. `bsref://lab/NOSQLINJECTION/32`
+43. `bsref://lab/NOSQLINJECTION/33`
+44. `bsref://lab/NOSQLINJECTION/34`
+45. `bsref://lab/NOSQLINJECTION/35`
+46. `bsref://lab/NOSQLINJECTION/36`
+47. `bsref://lab/NOSQLINJECTION/37`
+48. `bsref://lab/NOSQLINJECTION/38`
+49. `bsref://lab/NOSQLINJECTION/39`
+50. `bsref://lab/NOSQLINJECTION/40`
+
 
 
 ## Detection / Review

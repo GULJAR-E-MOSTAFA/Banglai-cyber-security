@@ -47,6 +47,61 @@ Altered marker:  {{7*7}}
 - secret, private file বা অন্য ব্যবহারকারীর data পড়ার চেষ্টা করবেন না।
 - WAF, parser বা encoding behavior পরীক্ষা করতে HTTP response—not exploit chain—রেকর্ড করুন।
 
+## ৫০টি Inert Lab Payload / Validation Vector
+
+নিচের ভেক্টরগুলো মূলত benign marker এবং parser boundary পরীক্ষা জন্য। প্রতিটি payload আপনার নিজস্ব lab fixture-তে পাঠান এবং অন্য কোনো বাস্তব সিস্টেমে চালাবেন না।
+
+01. `bsref-GRAPHQLINJECTION-01`
+02. `'bsref-GRAPHQLINJECTION-02'`
+03. `"bsref-GRAPHQLINJECTION-03"`
+04. `<bsref-GRAPHQLINJECTION-04>`
+05. `&lt;bsref-GRAPHQLINJECTION-05&gt;`
+06. `%26lt%3Bbsref-GRAPHQLINJECTION-06%26gt%3B`
+07. `bsref-GRAPHQLINJECTION-07%00`
+08. `bsref+GRAPHQLINJECTION+08`
+09. `bsref%20GRAPHQLINJECTION%2009`
+10. `..%2Fbsref-GRAPHQLINJECTION-10`
+11. `{{bsref-GRAPHQLINJECTION-11}}`
+12. `{{bsref-GRAPHQLINJECTION-12}}`
+13. `{{bsref-GRAPHQLINJECTION-13}}`
+14. `{{bsref-GRAPHQLINJECTION-14}}`
+15. `{{bsref-GRAPHQLINJECTION-15}}`
+16. `{{bsref-GRAPHQLINJECTION-16}}`
+17. `{{bsref-GRAPHQLINJECTION-17}}`
+18. `{{bsref-GRAPHQLINJECTION-18}}`
+19. `{{bsref-GRAPHQLINJECTION-19}}`
+20. `{{bsref-GRAPHQLINJECTION-20}}`
+21. `${bsref-GRAPHQLINJECTION-21}`
+22. `${bsref-GRAPHQLINJECTION-22}`
+23. `${bsref-GRAPHQLINJECTION-23}`
+24. `${bsref-GRAPHQLINJECTION-24}`
+25. `${bsref-GRAPHQLINJECTION-25}`
+26. `${bsref-GRAPHQLINJECTION-26}`
+27. `${bsref-GRAPHQLINJECTION-27}`
+28. `${bsref-GRAPHQLINJECTION-28}`
+29. `${bsref-GRAPHQLINJECTION-29}`
+30. `${bsref-GRAPHQLINJECTION-30}`
+31. `[GRAPHQLINJECTION-21]`
+32. `{GRAPHQLINJECTION-22}`
+33. `(bsref:GRAPHQLINJECTION:23)`
+34. `{"marker":"GRAPHQLINJECTION-24"}`
+35. `[GRAPHQLINJECTION-25]`
+36. `{GRAPHQLINJECTION-26}`
+37. `(bsref:GRAPHQLINJECTION:27)`
+38. `{"marker":"GRAPHQLINJECTION-28"}`
+39. `[GRAPHQLINJECTION-29]`
+40. `{GRAPHQLINJECTION-30}`
+41. `bsref://lab/GRAPHQLINJECTION/31`
+42. `bsref://lab/GRAPHQLINJECTION/32`
+43. `bsref://lab/GRAPHQLINJECTION/33`
+44. `bsref://lab/GRAPHQLINJECTION/34`
+45. `bsref://lab/GRAPHQLINJECTION/35`
+46. `bsref://lab/GRAPHQLINJECTION/36`
+47. `bsref://lab/GRAPHQLINJECTION/37`
+48. `bsref://lab/GRAPHQLINJECTION/38`
+49. `bsref://lab/GRAPHQLINJECTION/39`
+50. `bsref://lab/GRAPHQLINJECTION/40`
+
 
 
 ## Detection / Review
