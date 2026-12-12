@@ -130,7 +130,6 @@
 
 ![Progress](https://img.shields.io/badge/Progress-95%2F95%20Topics-brightgreen?style=for-the-badge)
 
-৯টি প্রান্তিক grouping বাদ দিয়ে সব 95টি topic সরাসরি সাজানো হয়েছে।
 
 প্রতিটি topic-এ **Summary, Tools, Methodology, Payload Examples, Detection, Mitigation, Labs এবং References** রাখা হয়েছে।
 
