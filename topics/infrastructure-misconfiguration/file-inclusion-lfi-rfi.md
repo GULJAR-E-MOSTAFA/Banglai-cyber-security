@@ -150,6 +150,8 @@ Altered marker:  php://filter/...
 
 
 
+
+
 ## Detection / Review
 
 - Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।

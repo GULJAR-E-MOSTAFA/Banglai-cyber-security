@@ -147,6 +147,8 @@ Altered marker:  credentials: include
 50. `bsref://lab/CORSMISCONFIGURATION/40`
 
 
+
+
 ## CORS Misconfiguration — সম্পূর্ণ Methodology
 
 অনেক সাইটেই API domain একটি অভ্যন্তরীণ Origin whitelist ছাড়া `Access-Control-Allow-Origin` এবং `Access-Control-Allow-Credentials` সহ external origin থেকে credentialed request অনুমতি দেয়। রিপোর্টে attacker's domain, victim origin এবং private response-এর পরিবর্তে synthetic account ও marker ডেটা ব্যবহার করুন।

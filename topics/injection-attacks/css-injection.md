@@ -149,6 +149,8 @@ Altered marker:  {{7*7}}
 
 
 
+
+
 ## CSS Injection Payload Types
 
 - [CSS Selectors](#css-selectors)

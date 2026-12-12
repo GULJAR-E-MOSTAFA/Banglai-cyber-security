@@ -150,6 +150,8 @@ Altered marker:  ' OR '1'='1
 
 
 
+
+
 ## Detection / Review
 
 - Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।

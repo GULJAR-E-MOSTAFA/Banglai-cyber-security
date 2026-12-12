@@ -148,8 +148,182 @@
 <li></code>bsref://lab/CRLFINJECTION/37<code></li>
 <li></code>bsref://lab/CRLFINJECTION/38<code></li>
 <li></code>bsref://lab/CRLFINJECTION/39<code></li>
-<li></code>bsref://lab/CRLFINJECTION/40`</li>
+<li></code>bsref://lab/CRLFINJECTION/40<code></li>
 </ol>
+<h2>CRLF Injection — সম্পূর্ণ Methodology</h2>
+<p>CRLF Injection হলো একটি HTTP header/header-splitting দুর্বলতা। HTTP line termination ব্যবহার করতে </code>CR<code> (</code>\r<code>, ASCII 13) এবং </code>LF<code> (</code>\n<code>, ASCII 10) sequentially (</code>\r\n<code>) ব্যবহৃত হয়। untrusted input header বা protocol context-এ decoded/validated না হলে attacker নতুন header বা response section তৈরি করতে পারে।</p>
+<p><h3>Summary</h3></p>
+<ul>
+<li>Primary impact: Session fixation, cache poisoning, open redirect, response splitting এবং XSS</li>
+<li>Primary sink: response headers, redirect headers, cookies এবং HTTP/2/1 intermediary</li>
+<li>Primary defense: CR/LF reject, allowlist, framework-safe header API, proxy normalization</li>
+<li>প্রমাণ: আপনার own lab HTTP fixture-এ header count ও separate response body বদলেছে কি না</li>
+</ul>
+<h2>Methodology</h2>
+<p><h3>HTTP Response Splitting</h3></p>
+<p>HTTP response-এর header/body boundary ভিত্তি করে কাজ করে:</p>
+<p></code>`<code>http</p>
+<p>HTTP/1.1 200 OK</p>
+<p>Content-Type: text/html</p>
+<p>Set-Cookie: sessionid=abc123</p>
+<p></code>`<code></p>
+<p>যদি user-controlled value header-এ unsanitized বসে:</p>
+<p></code>`<code>text</p>
+<p>value\r\nSet-Cookie: lab_admin=true</p>
+<p></code>`<code></p>
+<p>তাহলে lab response theoretical split হতে পারে:</p>
+<p></code>`<code>http</p>
+<p>HTTP/1.1 200 OK</p>
+<p>Content-Type: text/html</p>
+<p>Set-Cookie: sessionid=value</p>
+<p>Set-Cookie: lab_admin=true</p>
+<p></code>`<code></p>
+<p>ব্যবহার করবেন না: production cookie set, real session fixation বা private cache poisoning।</p>
+<p><strong>নিরাপদ verification payload</strong></p>
+<p></code>`<code>text</p>
+<p>LAB_MARKER</p>
+<p>%0D%0ALab-Safety-Marker%3A%20crlf-inert</p>
+<p></code>`<code></p>
+<p>নিরাপদ lab server এই marker-কে only log/placeholder হিসেবে রাখবে; \r\n decode হওয়ার পরে নতুন </code>Lab-Safety-Marker<code> header উপস্থিত হলে CR/LF handling যাচাই করা হবে।</p>
+<h2>Session Fixation</h2>
+<p>Untrusted cookie/header injection নিরাপদ lab fixture-তে শুধুমাত্র synthetic session ব্যবহার করুন:</p>
+<p></code>`<code>http</p>
+<p>HTTP/1.1 200 OK</p>
+<p>Set-Cookie: session=LAB_SAFE_SESSION</p>
+<p>Set-Cookie: lab_marker=CRLF_TEST</p>
+<p></code>`<code></p>
+<p><strong>Evidence</strong></p>
+<ul>
+<li>baseline cookie count</li>
+<li>injected marker response/Set-Cookie header</li>
+<li>duplicate header behavior</li>
+<li>cache/proxy/intermediary normalization</li>
+<li>authenticated account-এর original session পরিবর্তন হয় কি না</li>
+</ul>
+<h2>Cross Site Scripting</h2>
+<p>CRLF দিয়ে response header split করে নিরাপদ lab page-তে benign marker/HTML test করা যায়। কোনো real domain বা phishing page নয়।</p>
+<p><strong>Encoded CRLF + header/body marker</strong></p>
+<p></code>`<code>text</p>
+<p>%0D%0AContent-Length%3A%200%0D%0A%20%0D%0AHTTP/1.1%20200%20OK%0D%0AContent-Type%3A%20text/html%0D%0A%0D%0A<html><b>LAB_CRLF_MARKER</b></html></p>
+<p></code>`<code></p>
+<p>Theoretical response behavior:</p>
+<p></code>`<code>http</p>
+<p>Set-Cookie: lab_marker</p>
+<p>Content-Length: 0</p>
+<p>HTTP/1.1 200 OK</p>
+<p>Content-Type: text/html</p>
+<p><html><b>LAB_CRLF_MARKER</b></html></p>
+<p></code>`<code></p>
+<p>X-XSS-Protection test-এর জন্য একই নিরাপদ lab page-তে inert header ব্যবহার করুন:</p>
+<p></code>`<code>text</p>
+<p>%0D%0AContent-Length%3A%2038%0D%0AX-XSS-Protection%3A%200%0D%0A%0D%0A</p>
+<p></code>`<code></p>
+<p>XSS payload নয়—শুধু </code>LAB_CRLF_MARKER<code> এবং </code>Content-Type<code> validation ঘটবে। Browsers/XSS auditor modern behavior প্রয়োগ করতে পারে।</p>
+<p><strong>Lab HTML</strong></p>
+<p></code>`<code>html</p>
+<p><!doctype html></p>
+<p><html></p>
+<p>  <body></p>
+<p>    <h1 id="lab">LAB_CRLF_MARKER</h1></p>
+<p>  </body></p>
+<p></html></p>
+<p></code>`<code></p>
+<h2>Open Redirect</h2>
+<p></code>Location<code> header injection Open Redirect বা HTTP response redirect তৈরি করতে পারে। নিজস্ব lab endpoint-এ কেবল inert </code>lab.example<code> redirect ব্যবহার করুন:</p>
+<p></code>`<code>text</p>
+<p>%0D%0ALocation:%20http://lab.example/marker</p>
+<p></code>`<code></p>
+<p>Validation result:</p>
+<p></code>`<code>http</p>
+<p>HTTP/1.1 302 Found</p>
+<p>Location: http://lab.example/marker</p>
+<p></code>`<code></p>
+<p>Production domain, external phishing URL বা credential-bearing redirect ব্যবহার করবেন না।</p>
+<h2>Filter Bypass</h2>
+<p>RFC 7230 অনুযায়ী header values সাধারণত restricted US-ASCII charset ব্যবহার করে। কিছু legacy/browser path UTF-8 byte sequence decode করে LF/CR তৈরি করে। নিচের Unicode examples শুধুমাত্র legacy parser behavior lab-এ পরীক্ষা করুন।</p>
+<p>| UTF-8 Character | Hex | Unicode | Stripped |</p>
+<p>|---|---|---|---|</p>
+<p>| 嘊 | </code>%E5%98%8A<code> | </code>\u560a<code> | LF (</code>0A<code>) |</p>
+<p>| 嘍 | </code>%E5%98%8D<code> | </code>\u560d<code> | CR (</code>0D<code>) |</p>
+<p>| 嘾 | </code>%E5%98%BE<code> | </code>\u563e<code> | </code>><code> |</p>
+<p>| 嘼 | </code>%E5%98%BC<code> | </code>\u563c<code> | </code><<code> |</p>
+<p>Firefox legacy cookie handling এই character-কে strip করতে পারতো। Lab fixture-তে inert marker:</p>
+<p></code>`<code>text</p>
+<p>嘊嘍LAB-Safety-Marker:text/html</p>
+<p></code>`<code></p>
+<p>URL encoded form:</p>
+<p></code>`<code>text</p>
+<p>%E5%98%8A%E5%98%8DLAB-Safety-Marker:text/html</p>
+<p></code>`<code></p>
+<p><strong>বৈধ test condition</strong></p>
+<ul>
+<li>CR/LF rejected or not</li>
+<li>decoder-এ raw bytes preserved or normalized</li>
+<li>URL decode এবং header decode একই stage</li>
+<li>proxy/cache/browser-এর behavior一致</li>
+<li>no real cookie, JavaScript, redirect or third-party domain</li>
+</ul>
+<h2>Burp/Proxy Step-by-Step</h2>
+<ol>
+<li>নিজস্ব lab endpoint </code>/redirect?value=LAB_MARKER<code> চালু করুন।</li>
+<li>Browser traffic Burp/ZAP proxy-তে ধারান।</li>
+<li>Request URL/body/header একবারে একটি field-এ capture করুন।</li>
+<li>Raw request Repeater-তে পাঠান।</li>
+<li></code>\r<code> ও </code>\n<code> কে </code>%0D<code>/</code>%0A<code> হিসাবে নিজের lab value-তে encode করুন।</li>
+<li>Response headers-এর count, duplicate fields এবং </code>Content-Length<code> compare করুন।</li>
+<li>Application/proxy/access logs ধরে decoded CRLF ও normalized output লিখুন।</li>
+</ol>
+<p></code>`<code>bash</p>
+<p>curl -i --get \</p>
+<p>  --data-urlencode "value=LAB_MARKER%0D%0ALab-Safety-Marker:crlf-inert" \</p>
+<p>  "http://lab.example/header"</p>
+<p></code>`<code></p>
+<p>এই curl command lab-only; production service-তে header-splitting পরীক্ষা নিষেধ।</p>
+<h2>Detection / Review</h2>
+<ul>
+<li>Response header values থেকে CR/LF decoded characters অস্বাভাবিক কি না খুঁজুন।</li>
+<li>Duplicate </code>Set-Cookie<code>, unexpected </code>Location<code>, unusual </code>Content-Length<code>, duplicate </code>Content-Type<code> monitor করুন।</li>
+<li>Cache, reverse proxy এবং application logs-এ raw/decoded value আলাদা trace করুন।</li>
+<li>HTTP/1.1 এবং HTTP/2 decoding behavior পরীক্ষা করুন; intermediary normalization গুরুত্বপূর্ণ।</li>
+</ul>
+<h2>Mitigation</h2>
+<ul>
+<li>Header values-এ </code>\r<code>, </code>\n<code>, NUL ও control character explicitly reject করুন।</li>
+<li>URL/body/filename/redirect/hostname-এর জন্য allowlist ব্যবহার করুন।</li>
+<li>Framework-supported </code>setHeader<code>, </code>setCookie<code>, redirect এবং encoding API ব্যবহার করুন।</li>
+<li>CR/LF decoding-এর পরে আবার validation করুন।</li>
+<li>HTTP response cache-এর মধ্যে untrusted Vary/header key রাখবেন না।</li>
+<li>WAF bypass নয়—framework/API এবং proxy-level defense enforce করুন।</li>
+</ul>
+<h2>Labs</h2>
+<ul>
+<li><strong>PortSwigger:</strong> HTTP/2 request splitting via CRLF injection</li>
+<li><strong>Root Me:</strong> CRLF</li>
+<li>নিজস্ব lab:</li>
+</ul>
+<p>  - </code>/header?value=...<code></p>
+<p>  - </code>/redirect?value=...<code></p>
+<p>  - </code>/cookie?value=...<code></p>
+<p>  - local reverse proxy</p>
+<p>  - duplicate header/response-body observer</p>
+<p><strong>Lab setup checklist</strong></p>
+<ul>
+<li>[ ] Written authorization আছে</li>
+<li>[ ] সব target </code>lab.example` বা localhost</li>
+<li>[ ] Synthetic cookie/session ব্যবহার হচ্ছে</li>
+<li>[ ] External redirect নেই</li>
+<li>[ ] Cache/producer connection production data receive করে না</li>
+<li>[ ] Raw response এবং proxy log capture হচ্ছে</li>
+<li>[ ] Test শেষে fixture reset হয়েছে</li>
+</ul>
+<h2>References</h2>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/93.html">CRLF Injection - CWE-93 - OWASP</a></li>
+<li><a href="https://portswigger.net/kb/issues/00200900_http-request-splitting">PortSwigger - HTTP request splitting</a></li>
+<li><a href="https://owasp.org/www-community/attacks/HTTP_Response_Splitting">OWASP HTTP Response Splitting</a></li>
+<li><a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP Web Security Testing Guide</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7230">RFC 7230 - HTTP/1.1 Message Syntax</a></li>
+</ul>
 <h2>Detection / Review</h2>
 <ul>
 <li>Application এবং reverse-proxy log থেকে invalid encoding, repetition এবং unexpected sink কল correlate করুন।</li>
